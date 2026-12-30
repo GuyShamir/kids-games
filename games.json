@@ -1,96 +1,13 @@
 {
-  "updated": "2026-12-30T19:25:25Z",
+  "updated": "2026-12-30T20:24:28Z",
   "games": [
-    {
-      "id": "tamar-history",
-      "kid": "tamar",
-      "title": "ההיסטוריה של תמר",
-      "subject": "היסטוריה",
-      "description": "מיציאת מצרים ועד ערב המרד החשמונאי: 11 פרקים קצרים, כרטיסיות ומבחן",
-      "emoji": "🏛️",
-      "path": "games/tamar/history/",
-      "created": "2026-12-18",
-      "updated": "2026-12-23",
-      "source": "legacy",
-      "request_id": null
-    },
-    {
-      "id": "tamar-korean",
-      "kid": "tamar",
-      "title": "הקוריאנית של תמר",
-      "subject": "קוריאנית",
-      "description": "קריאה, 80 מילים ודקדוק בסיסי, עם השמעה ומבחן מסכם",
-      "emoji": "🇰🇷",
-      "path": "games/tamar/korean/",
-      "created": "2026-12-18",
-      "updated": "2026-12-18",
-      "source": "legacy",
-      "request_id": null
-    },
-    {
-      "id": "hillel-english-vocab",
-      "kid": "hillel",
-      "title": "האנגלית של הלל",
-      "subject": "אנגלית",
-      "description": "בעיטות לשער עם 37 מילים: קודם מילים, אחר כך משפטים וטקסט",
-      "emoji": "⚽",
-      "path": "games/hillel/english-vocab/",
-      "created": "2026-12-16",
-      "updated": "2026-12-16",
-      "source": "legacy",
-      "request_id": null
-    },
-    {
-      "id": "natan-english-argentina",
-      "kid": "natan",
-      "title": "נתן וארגנטינה",
-      "subject": "אנגלית",
-      "description": "בועטים לשער עם מילים, צלילים ומשפטים באנגלית",
-      "emoji": "🇦🇷",
-      "path": "games/natan/english-argentina/",
-      "created": "2026-12-16",
-      "updated": "2026-12-16",
-      "source": "legacy",
-      "request_id": null
-    },
-    {
-      "id": "natan-english-unit1",
-      "kid": "natan",
-      "title": "האנגלית של נתן",
-      "subject": "אנגלית",
-      "description": "מסלול תחנות עם ינשוף המילים: מילים, משפטים ושאלות מ‑Unit 1",
-      "emoji": "🦉",
-      "path": "games/natan/english-unit1/",
-      "created": "2026-12-13",
-      "updated": "2026-12-13",
-      "source": "legacy",
-      "request_id": null
-    },
-    {
-      "id": "hillel-torah-shebeal-pe",
-      "kid": "hillel",
-      "title": "שרשרת התורה שבעל פה",
-      "subject": "תושב״ע",
-      "description": "סיכום לפי הסדר, חידון ותרגיל של סידור השרשרת",
-      "emoji": "📜",
-      "path": "games/hillel/torah-shebeal-pe/",
-      "created": "2026-10-04",
-      "updated": "2026-10-04",
-      "source": "legacy",
-      "request_id": null
-    },
-    {
-      "id": "natan-who-at-the-park-846f",
-      "kid": "natan",
-      "title": "מי בפארק?",
-      "subject": "אנגלית",
-      "description": "מילים, פעלים ומשפטים מהסיפור Who Is at the Park, עם תמונות והקראה",
-      "emoji": "🪁",
-      "path": "games/natan/who-at-the-park-846f/",
-      "created": "2026-12-30",
-      "updated": "2026-12-30",
-      "source": "request",
-      "request_id": "846f0df8-7d2e-4867-82e9-5cf004c35d9c"
-    }
+    { "id": "tamar-history", "kid": "tamar", "title": "ההיסטוריה של תמר", "subject": "היסטוריה", "description": "מיציאת מצרים ועד ערב המרד החשמונאי: 11 פרקים קצרים, כרטיסיות ומבחן", "emoji": "🏛️", "path": "games/tamar/history/", "created": "2026-12-18", "updated": "2026-12-23", "source": "legacy", "request_id": null },
+    { "id": "tamar-korean", "kid": "tamar", "title": "הקוריאנית של תמר", "subject": "קוריאנית", "description": "קריאה, 80 מילים ודקדוק בסיסי, עם השמעה ומבחן מסכם", "emoji": "🇰🇷", "path": "games/tamar/korean/", "created": "2026-12-18", "updated": "2026-12-18", "source": "legacy", "request_id": null },
+    { "id": "hillel-english-vocab", "kid": "hillel", "title": "האנגלית של הלל", "subject": "אנגלית", "description": "בעיטות לשער עם 37 מילים: קודם מילים, אחר כך משפטים וטקסט", "emoji": "⚽", "path": "games/hillel/english-vocab/", "created": "2026-12-16", "updated": "2026-12-16", "source": "legacy", "request_id": null },
+    { "id": "natan-english-argentina", "kid": "natan", "title": "נתן וארגנטינה", "subject": "אנגלית", "description": "בועטים לשער עם מילים, צלילים ומשפטים באנגלית", "emoji": "🇦🇷", "path": "games/natan/english-argentina/", "created": "2026-12-16", "updated": "2026-12-16", "source": "legacy", "request_id": null },
+    { "id": "natan-english-unit1", "kid": "natan", "title": "האנגלית של נתן", "subject": "אנגלית", "description": "מסלול תחנות עם ינשוף המילים: מילים, משפטים ושאלות מ‑Unit 1", "emoji": "🦉", "path": "games/natan/english-unit1/", "created": "2026-12-13", "updated": "2026-12-13", "source": "legacy", "request_id": null },
+    { "id": "hillel-torah-shebeal-pe", "kid": "hillel", "title": "שרשרת התורה שבעל פה", "subject": "תושב״ע", "description": "סיכום לפי הסדר, חידון ותרגיל של סידור השרשרת", "emoji": "📜", "path": "games/hillel/torah-shebeal-pe/", "created": "2026-10-04", "updated": "2026-10-04", "source": "legacy", "request_id": null },
+    { "id": "natan-who-at-the-park-846f", "kid": "natan", "title": "מי בפארק?", "subject": "אנגלית", "description": "מילים, פעלים ומשפטים מהסיפור Who Is at the Park, עם תמונות והקראה", "emoji": "🪁", "path": "games/natan/who-at-the-park-846f/", "created": "2026-12-30", "updated": "2026-12-30", "source": "request", "request_id": "846f0df8-7d2e-4867-82e9-5cf004c35d9c" },
+    { "id": "natan-first-five-words-784d", "kid": "natan", "title": "בדיקת מערכת", "subject": "אנגלית", "description": "לומד חמש מילים באנגלית עם תמונה והשמעה ומזהה את התמונה המתאימה", "emoji": "🐶", "path": "games/natan/first-five-words-784d/", "created": "2026-12-30", "updated": "2026-12-30", "source": "request", "request_id": "784dc5e7-98f3-4bb9-a52a-f957f274e8b1" }
   ]
 }
