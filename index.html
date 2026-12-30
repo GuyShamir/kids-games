@@ -185,7 +185,7 @@ textarea{min-height:168px;resize:vertical;line-height:1.5}
     <button class="btn go new" id="newbtn" type="button">＋ משחק חדש</button>
     <div class="reqs">
       <h2>הבקשות שלי</h2>
-      <p class="how">המחשב שבונה את המשחקים בודק בקשות חדשות כל חצי שעה, ובנייה לוקחת בערך 10 עד 20 דקות. הוא עובד רק כשהוא דלוק, אז לפעמים צריך לחכות יותר.</p>
+      <p class="how">המחשב שבונה את המשחקים מתחיל לעבוד על בקשה חדשה בתוך כמה דקות, והמשחק מוכן בדרך כלל בתוך 5 עד 15 דקות. הוא עובד רק כשהוא דלוק, אז לפעמים צריך לחכות יותר.</p>
       <ul class="reqlist" id="reqlist"></ul>
       <p class="state" id="reqstate" hidden></p>
       <button class="linkbtn" id="more" type="button" hidden></button>
@@ -619,7 +619,7 @@ function showSent(made, total) {
   const pics = !total ? '' : made === total ? (total === 1 ? 'התמונה עלתה.' : `כל ${total} התמונות עלו.`) : `עלו ${made} מתוך ${total} תמונות. אם חסר משהו חשוב, אפשר לשלוח אותו אחר כך כבקשת שינוי.`;
   dlg.replaceChildren(el('div', { class: 'sheet' }, el('div', { class: 'sbody' }, el('div', { class: 'sent' },
     el('h3', { id: 'dtitle', tabindex: '-1', style: 'outline:0' }, 'הבקשה נשלחה'), pics && el('p', {}, pics),
-    el('p', {}, 'המשחק ייבנה לפי התור. כשהמחשב שבונה אותו דלוק, הוא בדרך כלל מוכן בתוך שעה. אפשר לסגור את הדף ולחזור אחר כך. המצב מופיע תחת ״הבקשות שלי״.'),
+    el('p', {}, 'המשחק ייבנה לפי התור. כשהמחשב שבונה אותו דלוק, הוא בדרך כלל מוכן בתוך 5 עד 15 דקות. אפשר לסגור את הדף ולחזור אחר כך. המצב מופיע תחת ״הבקשות שלי״.'),
     el('button', { class: 'btn go', type: 'button', onclick: closeForm }, 'חזרה למשחקים')))));
   $('dtitle').focus();
 }
