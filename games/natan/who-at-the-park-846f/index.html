@@ -1,0 +1,473 @@
+<!DOCTYPE html><!-- kg:846f0df8-7d2e-4867-82e9-5cf004c35d9c -->
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8" data-kg="charset"><meta name="robots" data-kg="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" data-kg="csp" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script data-kg="guard">(()=>{const K=["kgg_846f0df8"];for(const n of['localStorage','sessionStorage']){let s=null;try{s=window[n]}catch(e){}const f={};for(const m of['getItem','setItem','removeItem'])f[m]=(k,v)=>!s||!K.includes(String(k))?null:m==='setItem'?s.setItem(k,v):s[m](k);Object.defineProperty(window,n,{value:Object.freeze(f)})}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מי בפארק?</title>
+<style>
+:root{--bg:#bfe3f8;--card:#fff;--ink:#10243f;--soft:#46607c;--main:#17548c;--go:#f9bd1c;--line:#9cc4e0;
+  --good:#13854a;--good-bg:#d6f5e2;--bad:#b3203a;--bad-bg:#fde4e8;--opt:#e6f1fa;
+  --body:system-ui,"Arial Hebrew",Arial,sans-serif;--en:"Trebuchet MS",Verdana,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:4px solid var(--main);outline-offset:2px}
+h1,h2,p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px 64px}
+.en{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+.all{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;font-size:17px;font-weight:600;color:inherit;opacity:.85;text-decoration:none}
+/* home */
+.hero{border-radius:20px;overflow:hidden;padding:16px;display:grid;grid-template-columns:1fr 124px;gap:12px;align-items:center;background:repeating-linear-gradient(90deg,#fff 0 34px,#8fcdf2 34px 68px)}
+.hero>div{background:#fff;border-radius:14px;padding:12px}
+.hero svg{display:block;width:100%;border-radius:14px}
+h1{font-size:36px;line-height:1.1;font-weight:800}
+.sub{color:var(--soft);margin-top:4px;line-height:1.35}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:8px 20px;margin-top:14px;border-radius:14px;background:var(--go);font-weight:800;font-size:21px}
+.btn.alt{background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:600;font-size:18px}
+.map{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.lvl{width:100%;min-height:68px;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:var(--card);text-align:start}
+.lvl:disabled{opacity:.6;cursor:default;color:inherit}
+.lvl .n{font-size:26px;font-weight:800;text-align:center;color:var(--main)}
+.lvl b{display:block;line-height:1.3}.lvl small{font-size:17px;color:var(--soft);display:block;line-height:1.3}
+.stars{color:#a86200;white-space:nowrap}
+.foot{margin-top:20px;font-size:17px;color:var(--soft);text-align:center}
+/* play */
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.exit{width:48px;height:48px;flex:none;border-radius:12px;background:var(--card);font-size:20px}
+.prog{flex:1;height:14px;border-radius:9px;background:var(--card);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.goals{font-weight:800;font-size:20px;white-space:nowrap}
+.card{background:var(--card);border-radius:20px;padding:16px 14px;text-align:center}
+.ask{color:var(--soft);font-weight:600}
+.pic{display:flex;justify-content:center;align-items:center;margin:6px 0}
+.pic svg,.opt svg,.w svg{display:block;width:100%;border-radius:12px}
+.pic .art{width:min(250px,78%)}
+.pic.mid .art{width:180px}
+.art{display:block;position:relative}
+.emo{font-size:120px;line-height:1.2;white-space:nowrap}
+.emo.two{font-size:92px;letter-spacing:-6px}
+.pic.mid .emo{font-size:100px}.pic.mid .emo.two{font-size:84px}
+.tag{position:absolute;bottom:4px;left:4px;background:#fff;border:2px solid var(--ink);border-radius:9px;padding:0 8px;font-size:20px;font-weight:700;line-height:1.4}
+.word{font-size:38px;font-weight:700;line-height:1.3}
+.sen{font-family:var(--en);font-size:27px;font-weight:700;line-height:1.4;direction:ltr}
+.sen mark{background:#ffe486;color:inherit;border-radius:6px;padding:0 4px}
+.sen s{color:var(--bad);text-decoration-thickness:4px}
+.gap{display:inline-block;width:84px;border-bottom:4px solid var(--main);height:.9em}
+.he{font-size:25px;font-weight:700;line-height:1.35}
+.spk{width:60px;height:60px;flex:none;border-radius:50%;background:var(--main);color:#fff;display:inline-grid;place-items:center;margin:8px;padding:0}
+.spk svg{width:30px;height:30px}
+.spk.huge{width:112px;height:112px}.spk.huge svg{width:58px;height:58px}
+.spk.sm{width:52px;height:52px;margin:0;background:#fff;color:var(--main);box-shadow:inset 0 0 0 2px var(--line)}.spk.sm svg{width:26px;height:26px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opts.rows{grid-template-columns:1fr;direction:ltr}
+.opts.three{display:flex;flex-wrap:wrap;justify-content:center}
+.opts.three .opt{width:calc(50% - 5px)}
+.opts.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.opts.grid .opt{width:calc(33.33% - 6px)}
+.row{display:flex;gap:8px;align-items:center}
+.row .opt{flex:1}
+.opt{position:relative;min-height:60px;padding:8px;border-radius:14px;background:var(--opt);font-size:24px;font-weight:600;line-height:1.3}
+.opt.pics{min-height:112px;padding:5px;display:grid;place-items:center}
+.opt .art{width:100%}
+.opt .emo{font-size:76px}.opt .emo.two{font-size:58px}
+.opts.grid .tag{bottom:1px;left:1px;border-width:1px;line-height:1.2;font-size:17px;padding:0 5px}
+.opt.ok{background:var(--good-bg);box-shadow:inset 0 0 0 5px var(--good)}
+.opt.no{background:var(--bad-bg);box-shadow:inset 0 0 0 5px var(--bad)}
+.opt.ok::after,.opt.no::after{position:absolute;right:4px;bottom:4px;width:30px;height:30px;border-radius:50%;color:#fff;font:800 19px/30px var(--body);text-align:center}
+.opt.ok::after{content:"✓";background:var(--good)}
+.opt.no::after{content:"✗";background:var(--bad)}
+.opt:disabled{cursor:default;color:inherit}
+.slot,.pool{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.slot{min-height:72px;padding:8px;border-bottom:4px solid var(--line)}
+.chip{min-height:52px;padding:6px 14px;border-radius:12px;background:var(--opt);box-shadow:inset 0 0 0 2px var(--line);font:600 24px/1.3 var(--en)}
+.chip:disabled{color:inherit;cursor:default}
+/* feedback */
+.fb{margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--good-bg)}
+.fb.bad{background:var(--bad-bg)}
+.fb b{font-size:22px;display:block}
+.fb .en{display:block;font-size:24px;font-weight:700;line-height:1.35}
+.fb small{font-size:17px;display:block;color:var(--soft)}
+.fb small .en{display:inline;font-size:18px}
+.fb .net{display:block;width:190px;margin:0 auto 4px;border-radius:10px}
+.shot{animation:shot .55s ease-out}
+@keyframes shot{0%{transform:translate(-50px,60px)}100%{transform:none}}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.8)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+.big{font-size:52px;line-height:1.2}
+.rev{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rev .en{font-weight:700;font-size:22px}
+/* word list and the reading page */
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.w{background:#fff;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.3}
+.w .art{width:100px}.w .emo{font-size:70px}.w .emo.two{font-size:56px}
+.w .en{font-size:24px;font-weight:700}
+.lines{display:grid;gap:8px;margin-top:10px;direction:ltr}
+.ln{display:block;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;background:var(--opt);text-align:left;font:600 24px/1.35 var(--en)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+
+<script>
+{
+const KEY = 'kgg_846f0df8';
+const TITLE = 'מי בפארק?', LINE = 'נתן, כל תשובה נכונה היא גול!';
+
+/* ===== DRAWINGS: thick simple figures, one action in each ===== */
+const ln = (p, c, w) => `<polyline points="${p.map(q => q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot = (p, r, c) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}"/>`;
+const ballAt = (x, y, k) => `<g transform="translate(${x},${y}) scale(${k})"><circle r="16" fill="#fff" stroke="#10243f" stroke-width="2.5"/><path d="M0-7L6.7-2.2 4.1 5.7H-4.1L-6.7-2.2Z" fill="#10243f"/><path d="M0-7V-15M6.7-2.2L14.5-5M4.1 5.7L9 13M-4.1 5.7L-9 13M-6.7-2.2L-14.5-5" stroke="#10243f" stroke-width="2.5"/></g>`;
+const FRINGE = 'M-25 1A25 25 0 0 1 25 1Q15-13 0-12Q-15-13-25 1Z';
+const HAIR = {   // [behind the head, over the head]
+  pony: c => [`<ellipse cx="-31" cy="-8" rx="9" ry="19" transform="rotate(28 -31 -8)" fill="${c}"/>`, `<path d="${FRINGE}" fill="${c}"/>`],
+  short: c => ['', `<path d="${FRINGE}" fill="${c}"/>`],
+  spiky: c => ['', `<path d="M-25 1L-29-20-17-20-13-36 0-25 12-37 17-21 30-22 25 1Q0-17-25 1Z" fill="${c}"/>`],
+  curly: c => ['', [[-23, -5], [-18, -18], [-6, -25], [8, -25], [19, -17], [24, -5]].map(p => dot(p, 10, c)).join('')],
+  long: c => [`<rect x="-29" y="-20" width="58" height="62" rx="18" fill="${c}"/>`, `<path d="${FRINGE}" fill="${c}"/>`],
+  old: c => [dot([-24, 3], 9, c) + dot([24, 3], 9, c), `<path d="M-6 9Q5 3 17 9Q5 15-6 9Z" fill="${c}"/><g fill="none" stroke="#10243f" stroke-width="2"><circle cx="-4" cy="-2" r="6.5"/><circle cx="12" cy="-2" r="6.5"/></g>`]
+};
+function kid(o) {
+  const skin = '#f8cba6', d = o.d || 1, sh = o.sh, hip = o.hip, hr = HAIR[o.hair](o.hc);
+  const leg = (l, i) => ln([[hip[0] + (i ? 7 : -7), hip[1] + 12], l[0], l[1]], o.pants, 15) + ln([l[1], [l[1][0] + 9 * d, l[1][1]]], '#27364a', 11);
+  const arm = a => ln([sh, a[0]], o.shirt, 14) + ln([a[0], a[1]], skin, 10) + dot(a[1], 7, skin);
+  return o.legs.map(leg).join('') + arm(o.arms[0]) + ln([sh, hip], o.shirt, 36)
+    + `<g transform="translate(${o.head}) scale(${d},1)">${hr[0]}<circle r="24" fill="${skin}"/>${dot([-4, -2], 2.8, '#10243f')}${dot([12, -2], 2.8, '#10243f')}<path d="M-3 9Q5 17 13 9" fill="none" stroke="#10243f" stroke-width="2.8" stroke-linecap="round"/>${hr[1]}</g>`
+    + (o.hold || '') + arm(o.arms[1]);
+}
+const scene = s => `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0H200V200H0Z" fill="#cdeafc"/><path d="M0 164H200V200H0Z" fill="#8fd16f"/>${s}</svg>`;
+const ART = {
+  emma: scene(kid({ hair: 'pony', hc: '#7a4a24', shirt: '#ef6fa3', pants: '#a98b66', head: [84, 46], sh: [82, 88], hip: [80, 118],
+    arms: [[[58, 104], [44, 90]], [[106, 102], [122, 88]]], legs: [[[72, 152], [70, 176]], [[110, 144], [132, 156]]] }) + ballAt(170, 160, 1.15)),
+  ben: scene(ln([[8, 78], [40, 78]], '#4a8fc0', 6) + ln([[4, 100], [34, 100]], '#4a8fc0', 6) + ln([[10, 122], [36, 122]], '#4a8fc0', 6)
+    + kid({ hair: 'spiky', hc: '#6b3f1d', shirt: '#fbb91e', pants: '#2f5fa8', head: [124, 48], sh: [114, 88], hip: [102, 116],
+      arms: [[[86, 98], [68, 84]], [[132, 108], [154, 94]]], legs: [[[78, 148], [48, 142]], [[138, 138], [136, 170]]] })),
+  pete: scene('<path d="M96 60Q122 84 152 46" fill="none" stroke="#10243f" stroke-width="2.5"/><path d="M152 84Q142 98 154 108T152 134" fill="none" stroke="#10243f" stroke-width="2.5"/><path d="M152 104l-10-7v14zM152 104l10-7v14zM153 128l-10-7v14zM153 128l10-7v14z" fill="#e2483d"/>'
+    + '<path d="M152 8V46H122Z" fill="#f9d423"/><path d="M152 8V46H182Z" fill="#ef6fa3"/><path d="M152 86V46H122Z" fill="#2c9fd6"/><path d="M152 86V46H182Z" fill="#3aa655"/><path d="M152 8L182 46 152 86 122 46Z" fill="none" stroke="#10243f" stroke-width="3" stroke-linejoin="round"/>'
+    + kid({ hair: 'short', hc: '#e58a2b', shirt: '#4aa8e0', pants: '#b7a078', head: [52, 50], sh: [52, 91], hip: [52, 120],
+      arms: [[[30, 108], [24, 128]], [[80, 84], [96, 60]]], legs: [[[42, 154], [36, 176]], [[64, 154], [68, 176]]] })),
+  nick: scene('<g transform="translate(-55,8) scale(1.6)">' + kid({ hair: 'short', hc: '#7a4a24', shirt: '#3f86d1', pants: '#445', head: [92, 46], sh: [92, 90], hip: [92, 124],
+    arms: [[[66, 110], [64, 132]], [[126, 108], [122, 76]]], legs: [[[86, 160], [86, 180]], [[100, 160], [100, 180]]],
+    hold: '<ellipse cx="98" cy="57" rx="6" ry="6" fill="#7c2330"/>' + ln([[139, 65], [150, 56]], '#2f9e44', 5) + ln([[139, 66], [152, 66]], '#2f9e44', 5) + ln([[138, 68], [149, 76]], '#2f9e44', 5)
+      + '<path d="M97 56L136 55Q146 66 133 77Z" fill="#f47b16" stroke="#f47b16" stroke-width="3" stroke-linejoin="round"/><path d="M112 57v5M124 57v6M116 67l-3 4" stroke="#b85407" stroke-width="2.5" stroke-linecap="round"/>' }) + '</g>'),
+  jean: scene('<path d="M42 178Q54 150 48 90H72Q66 150 80 178Z" fill="#8a5a33"/>' + [[34, 66], [86, 66], [60, 40], [60, 80], [40, 44], [82, 44]].map(p => dot(p, 27, '#3a9d47')).join('')
+    + kid({ hair: 'long', hc: '#22222e', shirt: '#f286b2', pants: '#3a6fb8', head: [152, 52], sh: [152, 93], hip: [152, 120],
+      arms: [[[130, 110], [130, 130]], [[174, 110], [174, 130]]], legs: [[[145, 154], [145, 176]], [[159, 154], [159, 176]]] })),
+  eve: scene(ln([[158, 116], [162, 176]], '#7a4a24', 7) + ln([[150, 114], [162, 114]], '#7a4a24', 7)
+    + kid({ hair: 'old', hc: '#e9edf2', shirt: '#4d8f8f', pants: '#6f7787', head: [132, 58], sh: [120, 97], hip: [114, 122],
+      arms: [[[100, 114], [106, 130]], [[142, 116], [156, 114]]], legs: [[[106, 154], [102, 176]], [[126, 154], [126, 176]]] })
+    + kid({ hair: 'pony', hc: '#ee8a2a', shirt: '#e2483d', pants: '#3a6fb8', head: [54, 54], sh: [52, 95], hip: [50, 121],
+      arms: [[[34, 112], [32, 130]], [[78, 114], [102, 112]]], legs: [[[42, 154], [38, 176]], [[58, 154], [62, 176]]] })),
+  steve: scene(ln([[30, 84], [18, 180]], '#9aa3ad', 6) + ln([[20, 82], [40, 85]], '#5b6470', 9) + ln([[18, 124], [32, 126]], '#5b6470', 6)
+    + ln([[54, 98], [54, 178]], '#9a6233', 8) + ln([[54, 152], [128, 152]], '#9a6233', 10) + ln([[120, 154], [120, 178]], '#9a6233', 8)
+    + kid({ hair: 'curly', hc: '#f3cf4a', shirt: '#8a63b8', pants: '#2f9e60', head: [90, 52], sh: [88, 94], hip: [86, 124],
+      arms: [[[112, 112], [126, 104]], [[108, 120], [128, 116]]], legs: [[[124, 140], [128, 176]], [[136, 142], [144, 176]]],
+      hold: '<path d="M122 78L148 86 174 78V116L148 124 122 116Z" fill="#1f7fd0" stroke="#10243f" stroke-width="3" stroke-linejoin="round"/><path d="M125 76L148 83 171 76" fill="none" stroke="#fff" stroke-width="5"/><path d="M148 86V124" stroke="#10243f" stroke-width="2.5"/><path d="M154 101Q162 112 169 97" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="157" cy="94" r="2.5" fill="#fff"/><circle cx="166" cy="91" r="2.5" fill="#fff"/>' })),
+  park: scene(dot([30, 30], 16, '#fbc62b') + '<path d="M60 200Q90 180 104 164H124Q112 186 100 200Z" fill="#ecd9a8"/>'
+    + ln([[44, 72], [24, 170]], '#5b6470', 7) + ln([[38, 98], [54, 98]], '#5b6470', 5) + ln([[33, 120], [56, 120]], '#5b6470', 5) + ln([[29, 142], [58, 142]], '#5b6470', 5) + ln([[58, 82], [60, 170]], '#5b6470', 7)
+    + ln([[44, 72], [60, 78], [90, 156], [106, 162]], '#e2483d', 13)
+    + ln([[130, 54], [116, 172]], '#17548c', 8) + ln([[182, 54], [194, 172]], '#17548c', 8) + ln([[128, 54], [184, 54]], '#17548c', 8)
+    + ln([[144, 56], [144, 130]], '#10243f', 3) + ln([[168, 56], [168, 130]], '#10243f', 3) + ln([[142, 132], [170, 132]], '#f47b16', 9))
+};
+const net = ok => `<svg class="net" viewBox="0 0 240 84" aria-hidden="true"><path d="M0 0H240V84H0Z" fill="#8fd0f5"/><path d="M0 68H240V84H0Z" fill="#5cb85c"/><path d="M60 14V68M80 14V68M100 14V68M120 14V68M140 14V68M160 14V68M180 14V68M50 28H190M50 42H190M50 56H190" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M50 70V12H190V70" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <g class="shot">${ballAt(ok ? 162 : 120, ok ? 34 : 42, .85)}</g>${ok ? '' : '<text x="120" y="66" font-size="28" text-anchor="middle">🧤</text>'}</svg>`;
+
+/* ===== CONTENT: the words and the sentences of the page ===== */
+// id: [english, hebrew, picture (an emoji, or @drawing)]
+const W = {
+  football: ['football', 'כדורגל', '⚽'], carrot: ['carrot', 'גזר', '🥕'], kite: ['kite', 'עפיפון', '🪁'],
+  tree: ['tree', 'עץ', '🌳'], book: ['book', 'ספר', '📕'], park: ['park', 'פארק', '@park'],
+  playing: ['playing', 'משחק', '@emma'], running: ['running', 'רץ', '@ben'], eating: ['eating', 'אוכל', '@nick'],
+  reading: ['reading', 'קורא', '@steve'], flying: ['flying', 'מעיף (עפיפון)', '@pete'],
+  helping: ['helping', 'עוזר', '@eve'], standing: ['standing', 'עומד', '@jean'],
+  boys: ['boys', 'בנים', '👦👦'], girls: ['girls', 'בנות', '👧👧'], oldman: ['old man', 'איש זקן', '👴'],
+  spring: ['spring', 'אביב', '🌸🦋'], fast: ['fast', 'מהר', '🚀'], funny: ['funny', 'מצחיק', '😂'],
+  near: ['near', 'ליד', '@jean'], cant: ["can't", 'לא יכול', '🚫']
+};
+const WORDS = Object.keys(W);
+const NOPIC = ['fast', 'funny', 'near', 'cant'];                       // these are asked by meaning, not by picture
+const CLASH = [['standing', 'helping'], ['standing', 'flying'], ['park', 'tree']];   // never together in one question
+// The sentences are correct according to the picture in the book.
+const P = {
+  emma:  { name: 'Emma',  pred: 'is playing football.', key: 'playing', he: 'אמה משחקת כדורגל.', who: 'Who is playing football?' },
+  ben:   { name: 'Ben',   pred: 'is running fast.', key: 'running', he: 'בן רץ מהר.', who: 'Who is running fast?' },
+  nick:  { name: 'Nick',  pred: 'is eating a carrot.', key: 'eating', he: 'ניק אוכל גזר.', who: 'Who is eating a carrot?' },
+  pete:  { name: 'Pete',  pred: 'is flying a kite.', key: 'flying', he: 'פיט מעיף עפיפון.', who: 'Who is flying a kite?' },
+  steve: { name: 'Steve', pred: 'is reading a funny book.', key: 'reading', he: 'סטיב קורא ספר מצחיק.', who: 'Who is reading a funny book?' },
+  eve:   { name: 'Eve',   pred: 'is helping an old man.', key: 'helping', he: 'איב עוזרת לאיש זקן.', who: 'Who is helping an old man?' },
+  jean:  { name: 'Jean',  pred: 'is standing near a tree.', key: 'standing', he: 'ג׳ין עומדת ליד עץ.', who: 'Who is standing near a tree?' }
+};
+const KIDS = Object.keys(P);
+const STEVE = ["Steve can't play. He is reading a funny book.", 'סטיב לא יכול לשחק. הוא קורא ספר מצחיק.'];
+// picture id, sentence with a gap, the answer, wrong words, hebrew
+const GAPS1 = [
+  ['@emma', 'Emma is ___ football.', 'playing', ['eating', 'reading', 'helping'], P.emma.he],
+  ['@ben', 'Ben is ___ fast.', 'running', ['reading', 'eating', 'standing'], P.ben.he],
+  ['@nick', 'Nick is ___ a carrot.', 'eating', ['reading', 'flying', 'playing'], P.nick.he],
+  ['@pete', 'Pete is ___ a kite.', 'flying', ['eating', 'reading', 'running'], P.pete.he],
+  ['@steve', 'Steve is ___ a funny book.', 'reading', ['eating', 'flying', 'running'], P.steve.he],
+  ['@eve', 'Eve is ___ an old man.', 'helping', ['eating', 'reading', 'flying'], P.eve.he],
+  ['@jean', 'Jean is ___ near a tree.', 'standing', ['eating', 'running', 'flying'], P.jean.he]
+];
+const GAPS2 = [
+  ['🌸🦋', "It's ___.", 'spring', ['boys', 'near', 'girls'], 'עכשיו אביב.'],
+  ['@park', 'The boys and girls are at the ___.', 'park', ['carrot', 'kite', 'book'], 'הבנים והבנות בפארק.'],
+  ['@jean', 'Jean is standing ___ a tree.', 'near', ['funny', 'fast', "can't"], P.jean.he],
+  ['@steve', 'Steve is reading a ___ book.', 'funny', ['near', "can't", 'fast'], P.steve.he],
+  ['@eve', 'Eve is helping an ___.', 'old man', ['carrot', 'tree', 'kite'], P.eve.he]
+];
+// The exercise of the page: the printed sentences, three are right and four are not. [subject, printed text, who it really is]
+const PAGE = [
+  ['steve', P.emma.pred, 'emma'], ['ben', P.ben.pred, 'ben'], ['pete', P.pete.pred, 'pete'], ['eve', P.nick.pred, 'nick'],
+  ['jean', P.jean.pred, 'jean'], ['emma', P.eve.pred, 'eve'], ['nick', "can't play. He is reading a funny book.", 'steve']
+];
+const TEXT = ["It's spring. The boys and girls are at the park.", ...['emma', 'ben', 'pete', 'nick', 'jean', 'eve'].map(k => P[k].name + ' ' + P[k].pred), STEVE[0]];
+
+/* ===== HELPERS ===== */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const en = (t, c = '') => `<span class="en ${c}" dir="ltr" lang="en">${esc(t)}</span>`;
+const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const full = k => P[k].name + ' ' + P[k].pred;
+const draw = (p, tag) => p[0] === '@' ? `<span class="art">${ART[p.slice(1)]}${tag ? en(tag, 'tag') : ''}</span>` : `<span class="emo${[...p].length > 1 ? ' two' : ''}">${p}</span>`;
+const info = id => P[id] ? [full(id), P[id].he] : W[id];
+
+/* ===== LEVELS ===== */
+// Gradual: teach a few, practise them at once, then the next few.
+function teach(groups, test) {
+  const s = []; let seen = [];
+  groups.forEach(g => {
+    g.forEach(id => s.push({ t: P[id] ? 'learnS' : 'learn', id }));
+    seen = [...seen, ...g];
+    const pool = seen;
+    shuffle(g).forEach(id => s.push({ t: test(id), id, pool }));
+  });
+  return s;
+}
+const ask = (t, ids, pool) => shuffle(ids).map(id => ({ t, id, pool }));
+const L1 = ['football', 'carrot', 'kite', 'tree', 'book', 'park'];
+const L2 = ['playing', 'running', 'eating', 'reading', 'flying', 'helping', 'standing'];
+const L3 = ['boys', 'girls', 'oldman', 'spring', 'fast', 'funny', 'near', 'cant'];
+const LEVELS = [
+  { name: 'מילים ראשונות', about: 'שש מילים עם תמונות', steps: () => [...teach([L1.slice(0, 3), L1.slice(3)], () => 'pic'), ...ask('hear', L1, L1).slice(0, 3), ...ask('word', L1, L1)] },
+  { name: 'מה הם עושים?', about: 'שבעה פעלים', steps: () => [...teach([L2.slice(0, 3), L2.slice(3, 5), L2.slice(5)], () => 'pic'), ...ask('hear', L2, L2).slice(0, 3), ...ask('word', L2, L2)] },
+  { name: 'עוד מילים', about: 'אנשים ומילים קטנות', steps: () => [...teach([L3.slice(0, 3), L3.slice(3, 6), L3.slice(6)], id => NOPIC.includes(id) || id === 'spring' ? 'mean' : 'pic'), ...ask('word', L3, L3)] },
+  { name: 'משפטים', about: 'משפט ותמונה', steps: () => [...teach([['emma', 'ben', 'nick'], ['pete', 'steve'], ['eve', 'jean']], () => 'spic'), ...ask('who', KIDS, KIDS).slice(0, 4), ...ask('psen', KIDS, KIDS).slice(0, 4)] },
+  { name: 'משלימים ובונים', about: 'המילה שחסרה במשפט', steps: () => [...shuffle(GAPS1).map(g => ({ t: 'gap', g })), ...shuffle(GAPS2).map(g => ({ t: 'gap', g })), ...ask('build', KIDS, KIDS).slice(0, 4)] },
+  { name: 'מתקנים טעויות', about: 'כמו בספר', steps: () => [
+    ...shuffle(PAGE).map(x => ({ t: 'tf', id: x[0], x })),
+    ...shuffle(PAGE.filter(x => x[0] !== x[2])).map(x => ({ t: 'fix', id: x[2], x })),
+    { t: 'grid', id: 'jean', q: 'Who is near a tree?' }, { t: 'grid', id: 'steve', q: "Who can't play?" }, { t: 'read' }] }
+];
+
+/* ===== PROGRESS ===== */
+const S = { best: {} };                    // level index → stars
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (d && d.best && typeof d.best === 'object') LEVELS.forEach((_, i) => { const n = Math.floor(+d.best[i]); if (n >= 1 && n <= 3) S.best[i] = n; });
+} catch (e) { /* start fresh */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* play without saving */ } };
+
+/* ===== SPEECH ===== */
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voice = null;
+const findVoice = () => { const v = speechSynthesis.getVoices().filter(x => /^en[-_]/i.test(x.lang)); voice = v.find(x => /Samantha|Google US|Aria|Jenny/.test(x.name)) || v.find(x => /^en[-_]US/i.test(x.lang)) || v[0] || null; };
+if (TTS) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
+const hush = () => { if (TTS) speechSynthesis.cancel(); };
+function say(text) {
+  if (!TTS) return;
+  hush();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+const ear = (t, c = '') => TTS ? `<button class="spk ${c}" data-say="${esc(t)}" aria-label="לשמוע"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>` : '';
+
+/* ===== HOME ===== */
+let G = null;                              // the running level
+function home() {
+  G = null; hush();
+  const open = LEVELS.findIndex((_, i) => !S.best[i]), next = Math.max(0, open);
+  const label = open < 0 ? 'משחקים שוב' : Object.keys(S.best).length ? 'ממשיכים' : 'מתחילים';
+  app.innerHTML = `<a class="all" href="../../../" target="_top">→ כל המשחקים</a>
+    <header class="hero"><div><h1>${esc(TITLE)}</h1><p class="sub">${esc(LINE)}</p></div>${ART.emma}</header>
+    <button class="btn" data-level="${next}">⚽ ${label}</button>
+    <ol class="map">${LEVELS.map((l, i) => `<li><button class="lvl" data-level="${i}" ${i && !S.best[i - 1] && !S.best[i] ? 'disabled' : ''}>
+      <span class="n">${i + 1}</span><span><b>${esc(l.name)}</b><small>${esc(l.about)}</small></span>
+      <span class="stars" role="img" aria-label="${S.best[i] || 0} כוכבים מתוך 3">${stars(S.best[i] || 0)}</span></button></li>`).join('')}</ol>
+    <button class="btn alt" data-words>כל המילים</button>
+    <p class="foot">כדאי לוודא שהצליל במכשיר פועל.</p>`;
+  scrollTo(0, 0);
+}
+function wordList() {
+  app.innerHTML = `<div class="bar"><button class="exit" data-home aria-label="חזרה למפה">✕</button><h2>לוחצים ושומעים</h2></div>
+    <div class="words">${WORDS.map(id => `<button class="w" data-say="${esc(W[id][0])}">${draw(W[id][2])}${en(W[id][0])}<span>${esc(W[id][1])}</span></button>`).join('')}</div>
+    <button class="btn alt" data-home>למפה</button>`;
+  scrollTo(0, 0);
+}
+
+/* ===== ENGINE: a list of steps. A wrong step returns at the end until it is right ===== */
+const isAsk = s => !/^(learn|learnS|read)$/.test(s.t);
+function start(i) {
+  const list = LEVELS[i].steps();
+  list.forEach((s, k) => { s.k = k; });
+  G = { i, list, p: 0, goals: 0, asked: list.filter(isAsk).length, miss: new Set(), done: false };
+  step();
+}
+const clash = (a, b) => CLASH.some(c => c.includes(a) && c.includes(b));
+const choose = (id, pool, n) => shuffle([id, ...shuffle(pool.filter(x => x !== id && !clash(x, id))).slice(0, n - 1)]);
+const picOpts = (ids, right, tags) => ids.map((id, k) => ({ ok: id === right, id, html: draw(P[id] ? '@' + id : W[id][2], tags && P[id] ? P[id].name : ''), label: 'תמונה ' + (k + 1) + (tags && P[id] ? ', ' + P[id].name : '') }));
+function optsHtml(kind) {
+  const o = G.opts;
+  if (kind === 'rows') return `<div class="opts rows">${o.map((x, k) => `<div class="row"><button class="opt" data-opt="${k}">${en(x.text)}</button>${ear(x.text, 'sm')}</div>`).join('')}</div>`;
+  if (kind === 'he') return `<div class="opts">${o.map((x, k) => `<button class="opt" data-opt="${k}">${esc(x.text)}</button>`).join('')}</div>`;
+  return `<div class="opts ${kind === 'grid' ? 'grid' : o.length === 3 ? 'three' : ''}">${o.map((x, k) => `<button class="opt pics" data-opt="${k}" aria-label="${esc(x.label)}">${x.html}</button>`).join('')}</div>`;
+}
+function step() {
+  if (G.p >= G.list.length) return results();
+  const s = G.list[G.p], w = W[s.id], k = P[s.id];
+  G.done = false; G.built = []; G.words = []; G.opts = []; hush();
+  let h = '', speak = '';
+  G.good = s.id ? info(s.id).slice(0, 2) : ['', ''];
+  switch (s.t) {
+    case 'learn':
+      h = `<div class="pic pop">${draw(w[2])}</div><p class="word">${en(w[0])}</p><p class="he">${esc(w[1])}</p>${ear(w[0])}<button class="btn" data-next>הבנתי</button>`;
+      speak = w[0]; break;
+    case 'learnS':
+      h = `<div class="pic pop">${draw('@' + s.id, k.name)}</div><p class="sen" lang="en">${esc(full(s.id)).replace(k.key, '<mark>$&</mark>')}</p><p class="he">${esc(k.he)}</p>${ear(full(s.id))}<button class="btn" data-next>הבנתי</button>`;
+      speak = full(s.id); break;
+    case 'pic':
+      G.opts = picOpts(choose(s.id, s.pool, 4), s.id);
+      h = `<p class="ask">איזו תמונה מתאימה?</p><p class="word">${en(w[0])}</p>${ear(w[0])}${optsHtml()}`;
+      speak = w[0]; break;
+    case 'hear':
+      G.opts = picOpts(choose(s.id, s.pool, 4), s.id);
+      h = voice ? `<p class="ask">מקשיבים ובוחרים תמונה</p>${ear(w[0], 'huge')}<p class="word" id="hid" hidden>${en(w[0])}</p><button class="btn alt" data-show>לראות את המילה</button>${optsHtml()}`
+        : `<p class="ask">איזו תמונה מתאימה?</p><p class="word">${en(w[0])}</p>${ear(w[0])}${optsHtml()}`;
+      speak = w[0]; break;
+    case 'mean':
+      G.opts = choose(s.id, s.pool, 4).map(id => ({ ok: id === s.id, id, text: W[id][1] }));
+      h = `<p class="ask">מה זה בעברית?</p><p class="word">${en(w[0])}</p>${ear(w[0])}${optsHtml('he')}`;
+      speak = w[0]; break;
+    case 'word':
+      G.opts = choose(s.id, s.pool, 4).map(id => ({ ok: id === s.id, id, text: W[id][0] }));
+      h = `<p class="ask">איך אומרים באנגלית?</p>${NOPIC.includes(s.id) ? `<p class="word">${esc(w[1])}</p>` : `<div class="pic mid">${draw(w[2])}</div>`}${optsHtml('rows')}`;
+      break;
+    case 'spic':
+      G.opts = picOpts(choose(s.id, s.pool, 4), s.id);
+      h = `<p class="ask">איזו תמונה מתאימה?</p><p class="sen">${en(full(s.id))}</p>${ear(full(s.id))}${optsHtml()}`;
+      speak = full(s.id); break;
+    case 'who':
+      G.opts = picOpts(choose(s.id, s.pool, 4), s.id, true);
+      h = `<p class="ask">מי זה?</p><p class="sen">${en(k.who)}</p>${ear(k.who)}${optsHtml()}`;
+      speak = k.who; break;
+    case 'psen':
+      G.opts = choose(s.id, s.pool, 3).map(id => ({ ok: id === s.id, text: k.name + ' ' + P[id].pred }));
+      h = `<p class="ask">איזה משפט מתאים?</p><div class="pic mid">${draw('@' + s.id, k.name)}</div>${optsHtml('rows')}`;
+      break;
+    case 'gap': {
+      const [pic, text, right, wrong, he] = s.g, parts = text.split('___');
+      G.good = [text.replace('___', right), he];
+      G.opts = shuffle([right, ...wrong]).map(t => ({ ok: t === right, text: t }));
+      h = `<p class="ask">איזו מילה חסרה?</p><div class="pic mid">${draw(pic)}</div><p class="sen" lang="en">${esc(parts[0])}<span class="gap" role="img" aria-label="blank"></span>${esc(parts[1])}</p>${optsHtml('rows')}`;
+      break;
+    }
+    case 'build':
+      G.words = shuffle(full(s.id).replace('.', '').split(' '));
+      if (G.words.join(' ') === full(s.id).replace('.', '')) G.words.reverse();
+      h = `<p class="ask">בונים את המשפט</p><div class="pic mid">${draw('@' + s.id, k.name)}</div><p class="he">${esc(k.he)}</p>${ear(full(s.id))}<div class="slot" id="slot"></div><div class="pool" id="pool"></div>`;
+      break;
+    case 'tf': {
+      const text = k.name + ' ' + s.x[1], yes = s.x[0] === s.x[2];
+      G.opts = [{ ok: yes, text: 'כן' }, { ok: !yes, text: 'לא' }];
+      h = `<p class="ask">המשפט נכון?</p><div class="pic mid">${draw('@' + s.id, k.name)}</div><p class="sen">${en(text)}</p>${ear(text)}${optsHtml('he')}`;
+      break;
+    }
+    case 'fix':
+      G.opts = picOpts(KIDS, s.id, true);
+      if (s.id === 'steve') G.good = STEVE;
+      h = `<p class="ask">השם לא נכון. מי זה באמת?</p><p class="sen" lang="en"><s>${esc(P[s.x[0]].name)}</s> ${esc(s.x[1])}</p>${ear(s.x[1])}${optsHtml('grid')}`;
+      break;
+    case 'grid':
+      G.opts = picOpts(KIDS, s.id, true);
+      if (s.id === 'steve') G.good = STEVE;
+      h = `<p class="ask">מי זה?</p><p class="sen">${en(s.q)}</p>${ear(s.q)}${optsHtml('grid')}`;
+      speak = s.q; break;
+    case 'read':
+      h = `<p class="ask">קוראים את הסיפור המתוקן</p><h2>${en('Who Is at the Park?')}</h2><div class="lines">${TEXT.map(t => `<button class="ln" lang="en" data-say="${esc(t)}">${esc(t)}</button>`).join('')}</div><button class="btn" data-next>קראתי</button>`;
+      break;
+  }
+  app.innerHTML = `<div class="bar"><button class="exit" data-home aria-label="יציאה למפה">✕</button>
+    <div class="prog" aria-hidden="true"><i style="width:${Math.round(G.p / G.list.length * 100)}%"></i></div><span class="goals" role="img" aria-label="${G.goals} גולים">⚽ ${G.goals}</span></div>
+    <section class="card">${h}<div id="fb" role="status"></div></section>`;
+  if (s.t === 'build') chips();
+  if (speak) say(speak);
+  scrollTo(0, 0);
+}
+function chips() {
+  const chip = (k, on) => `<button class="chip" lang="en" data-chip="${k}" data-on="${on}">${esc(G.words[k])}</button>`;
+  document.getElementById('slot').innerHTML = G.built.map(k => chip(k, 1)).join('');
+  document.getElementById('pool').innerHTML = G.words.map((_, k) => G.built.includes(k) ? '' : chip(k, 0)).join('');
+}
+function answer(ok, chosen) {
+  if (G.done) return; G.done = true;
+  const s = G.list[G.p];
+  if (ok) G.goals++;
+  else {
+    G.miss.add(s.k);
+    const last = G.list.length - 1;        // the reading page always stays last
+    if (G.list[last].t === 'read') G.list.splice(last, 0, s); else G.list.push(s);
+  }
+  app.querySelectorAll('.opt,.chip,[data-show]').forEach(b => { b.disabled = true; });
+  const mine = !ok && chosen && W[chosen.id] ? `<small>בחרת ${en(W[chosen.id][0])}, זה ${esc(W[chosen.id][1])}.</small>` : '';
+  document.getElementById('fb').innerHTML = `<div class="fb pop${ok ? '' : ' bad'}">${net(ok)}<b>${ok ? '✓ ' + pick(['גול!', 'בפנים!', 'איזה גול!', 'יפה מאוד!']) : '✗ השוער עצר. התשובה:'}</b>${en(G.good[0])}<span>${esc(G.good[1])}</span>${mine}</div><button class="btn" data-next>הלאה</button>`;
+  app.querySelector('.goals').textContent = '⚽ ' + G.goals;
+  say(G.good[0]);
+  const n = app.querySelector('#fb [data-next]'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' });
+}
+function results() {
+  hush();
+  const bad = G.miss.size / G.asked, n = bad <= .1 ? 3 : bad <= .35 ? 2 : 1, i = G.i;
+  S.best[i] = Math.max(S.best[i] || 0, n); save();
+  const seen = new Map();
+  G.list.forEach(s => { if (G.miss.has(s.k)) { const r = s.g ? [s.g[1].replace('___', s.g[2]), s.g[4]] : info(s.id); seen.set(r[0], r[1]); } });
+  app.innerHTML = `<section class="card"><div class="pic pop"><span class="emo">🏆</span></div><p class="big stars" role="img" aria-label="${n} כוכבים מתוך 3">${stars(n)}</p>
+    <h2>${G.asked - G.miss.size} מתוך ${G.asked} בבעיטה הראשונה</h2>
+    ${seen.size ? `<p class="ask">שווה לחזור על:</p><ul class="rev">${[...seen].map(r => `<li>${en(r[0])}<br>${esc(r[1])}</li>`).join('')}</ul>` : '<p class="ask">בלי אף טעות. אלוף!</p>'}
+    ${LEVELS[i + 1] ? `<button class="btn" data-level="${i + 1}">לשלב הבא</button>` : '<p class="he">סיימת את כל השלבים!</p>'}
+    <button class="btn alt" data-level="${i}">שוב</button><button class="btn alt" data-home>למפה</button></section>`;
+  scrollTo(0, 0);
+}
+
+/* ===== ONE CLICK HANDLER ===== */
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.say) say(d.say);
+  else if ('home' in d) home();
+  else if ('words' in d) wordList();
+  else if (d.level) start(+d.level);
+  else if ('next' in d) { G.p++; step(); }
+  else if ('show' in d) { document.getElementById('hid').hidden = false; b.hidden = true; }
+  else if (d.opt) {
+    const o = G.opts[+d.opt];
+    app.querySelector(`[data-opt="${G.opts.findIndex(x => x.ok)}"]`).classList.add('ok');
+    if (!o.ok) b.classList.add('no');
+    answer(o.ok, o);
+  } else if (d.chip) {
+    const k = +d.chip;
+    if (d.on === '1') G.built = G.built.filter(x => x !== k);
+    else { G.built = [...G.built, k]; say(G.words[k]); }
+    chips();
+    if (G.built.length === G.words.length) answer(G.built.map(x => G.words[x]).join(' ') === full(G.list[G.p].id).replace('.', ''));
+  }
+});
+home();
+}
+</script>
+</body>
+</html>
