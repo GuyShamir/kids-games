@@ -110,7 +110,9 @@ dialog::backdrop{background:rgba(15,22,42,.6)}
 dialog.login{width:min(420px,calc(100% - 32px));height:fit-content;margin:auto;border-radius:24px;padding:24px}
 dialog.login h2{margin:0 0 6px}
 dialog.login label{display:block;margin:16px 0 6px;font-weight:700}
-.lbtns{display:flex;gap:10px;margin-top:20px}
+dialog.login label.show{display:flex;align-items:center;gap:10px;font-weight:400;margin:8px 0 0;min-height:44px}
+dialog.login label.show input{width:22px;height:22px;accent-color:var(--go)}
+.lbtns{display:flex;gap:10px;margin-top:14px}
 .lbtns .btn{flex:1}
 .sheet{height:100%;display:flex;flex-direction:column}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
@@ -206,6 +208,7 @@ textarea{min-height:168px;resize:vertical;line-height:1.5}
     <input type="text" id="luser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">
     <label for="lpass">סיסמה</label>
     <input type="password" id="lpass" name="password" autocomplete="current-password" dir="ltr">
+    <label class="show" for="lshow"><input type="checkbox" id="lshow"> להציג את הסיסמה</label>
     <div class="lbtns"><button class="btn go" id="lgo" type="submit">כניסה</button><button class="btn line" id="lcancel" type="button">ביטול</button></div>
   </form>
 </dialog>
@@ -318,12 +321,13 @@ function setParent(on) {
 function dropCode() { store.del('kg_code'); setParent(false); say('כדי לבקש משחקים חדשים צריך להיכנס שוב, ב״כניסת הורים״ בתחתית הדף.'); }
 
 function openLogin(user) {
-  $('lerr').hidden = true; if (user) $('luser').value = user; $('lpass').value = '';
+  $('lerr').hidden = true; if (user) $('luser').value = user; $('lpass').value = ''; $('lshow').checked = false; $('lpass').type = 'password';
   if (!$('login').open) $('login').showModal();
   ($('luser').value ? $('lpass') : $('luser')).focus();
 }
 $('enter').onclick = () => openLogin('');
 $('lcancel').onclick = () => $('login').close();
+$('lshow').onchange = () => { $('lpass').type = $('lshow').checked ? 'text' : 'password'; };
 $('lform').onsubmit = async ev => {
   ev.preventDefault();
   const fail = t => { $('lerr').textContent = t; $('lerr').hidden = false; };
