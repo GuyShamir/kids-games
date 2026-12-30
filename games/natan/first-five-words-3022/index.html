@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- kg:302299c1-259e-4d7b-828e-ca8a93547d96 -->
+<!DOCTYPE html><!-- kg:bbfb39f4-d659-4659-874e-b86c413b74e6 -->
 <html lang="he" dir="rtl">
 <head><meta charset="utf-8" data-kg="charset"><meta name="robots" data-kg="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" data-kg="csp" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script data-kg="guard">(()=>{const K=["kgg_302299c1"];for(const n of['localStorage','sessionStorage']){let s=null;try{s=window[n]}catch(e){}const f={};for(const m of['getItem','setItem','removeItem'])f[m]=(k,v)=>!s||!K.includes(String(k))?null:m==='setItem'?s.setItem(k,v):s[m](k);Object.defineProperty(window,n,{value:Object.freeze(f)})}})()</script>
 <meta charset="utf-8">
@@ -85,7 +85,7 @@ h1{font-size:36px;line-height:1.15;font-weight:800}
 {
 /* ===== CONTENT ===== */
 const KEY = 'kgg_302299c1';
-const TITLE = 'בדיקת מערכת', LINE = 'חמש מילים באנגלית';
+const TITLE = 'בדיקת מערכת', LINE = 'שש מילים באנגלית';
 // id: [english, hebrew, picture]
 const W = {
   dog:  ['dog', 'כלב', '🐶'],
@@ -93,12 +93,13 @@ const W = {
   sun:  ['sun', 'שמש', '☀️'],
   tree: ['tree', 'עץ', '🌳'],
   ball: ['ball', 'כדור', '⚽'],
+  book: ['book', 'ספר', '📕'],
 };
 const IDS = Object.keys(W);
 const LEVELS = [
   { name: 'לומדים מילים', about: 'רואים, שומעים וזוכרים', learn: true, steps: () => IDS.map(id => ({ t: 'learn', id })) },
-  // Every word once: three times word to picture, then twice picture to word.
-  { name: 'מזהים תמונה', about: 'חמש בעיטות לשער', learn: false, steps: () => shuffle(IDS).map((id, k) => ({ t: k < 3 ? 'pic' : 'word', id })) },
+  // Every word once: three times word to picture, then three times picture to word.
+  { name: 'מזהים תמונה', about: 'שש בעיטות לשער', learn: false, steps: () => shuffle(IDS).map((id, k) => ({ t: k < 3 ? 'pic' : 'word', id })) },
 ];
 
 /* ===== HELPERS ===== */
