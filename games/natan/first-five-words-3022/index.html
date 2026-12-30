@@ -1,0 +1,259 @@
+<!DOCTYPE html><!-- kg:302299c1-259e-4d7b-828e-ca8a93547d96 -->
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8" data-kg="charset"><meta name="robots" data-kg="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" data-kg="csp" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script data-kg="guard">(()=>{const K=["kgg_302299c1"];for(const n of['localStorage','sessionStorage']){let s=null;try{s=window[n]}catch(e){}const f={};for(const m of['getItem','setItem','removeItem'])f[m]=(k,v)=>!s||!K.includes(String(k))?null:m==='setItem'?s.setItem(k,v):s[m](k);Object.defineProperty(window,n,{value:Object.freeze(f)})}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת מערכת</title>
+<style>
+:root{--bg:#cfeafb;--card:#fff;--ink:#10243f;--soft:#425a75;--main:#17548c;--sky:#6fbdec;--go:#f6b40e;--line:#7fa9c8;
+  --good:#13854a;--good-bg:#d6f5e2;--bad:#b3203a;--bad-bg:#fde4e8;--opt:#e6f1fa;
+  --body:system-ui,"Arial Hebrew",Arial,sans-serif;--en:Verdana,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:4px solid var(--main);outline-offset:2px}
+h1,h2,p{margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:12px 16px 56px}
+.en{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+.all{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;font-size:17px;font-weight:600;color:inherit;text-decoration:none}
+
+/* home */
+.hero{border-radius:20px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--sky) 0 34px,#fff 34px 68px);padding:20px 16px}
+.hero div{background:#fff;border-radius:14px;padding:14px 12px;text-align:center}
+h1{font-size:36px;line-height:1.15;font-weight:800}
+.sub{color:var(--soft);margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;padding:8px 20px;margin-top:14px;border-radius:14px;background:var(--go);font-weight:800;font-size:21px}
+.btn.alt{min-height:54px;background:transparent;box-shadow:inset 0 0 0 2px var(--line);font-weight:600;font-size:18px}
+.map{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.lvl{width:100%;min-height:72px;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:var(--card);text-align:start}
+.lvl:disabled{opacity:.65;cursor:default}
+.lvl .n{font-size:28px;font-weight:800;text-align:center;color:var(--main)}
+.lvl b,.lvl small{display:block}
+.lvl small{font-size:17px;color:var(--soft)}
+.stars{color:#8a5600;white-space:nowrap}
+.done{color:var(--good);font-weight:800;white-space:nowrap}
+
+/* play */
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.exit{flex:none;width:48px;height:48px;padding:0;border-radius:12px;background:var(--card);font-size:20px}
+.prog{flex:1;height:14px;border-radius:9px;background:var(--card);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--good)}
+.card{background:var(--card);border-radius:20px;padding:18px 16px;text-align:center}
+.ask{color:var(--soft);font-weight:600}
+.pic{font-size:112px;line-height:1.25}
+.t-learn .pic{font-size:140px}
+.word{font-size:42px;font-weight:700;line-height:1.3}
+.he{font-size:26px;font-weight:700}
+.spk{flex:none;width:60px;height:60px;padding:0;border-radius:50%;background:var(--main);color:#fff;display:inline-grid;place-items:center;margin:8px}
+.spk svg{width:30px;height:30px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts.pics{grid-template-columns:1fr 1fr}
+.opt{position:relative;width:100%;min-height:64px;padding:8px;border-radius:14px;background:var(--opt);font-size:26px;font-weight:600}
+.pics .opt{min-height:116px;font-size:72px;line-height:1.2}
+.line{display:flex;align-items:center;gap:10px}
+.line .opt{flex:1}
+.line .spk{width:52px;height:52px;margin:0}
+.opt.ok{background:var(--good-bg);box-shadow:inset 0 0 0 4px var(--good)}
+.opt.no{background:var(--bad-bg);box-shadow:inset 0 0 0 4px var(--bad)}
+.opt.ok::after,.opt.no::after{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 17px/1 var(--body)}
+.opt.ok::after{content:"✓";background:var(--good)}
+.opt.no::after{content:"✗";background:var(--bad)}
+.opt:disabled{cursor:default;color:inherit}
+.fb{margin-top:14px;padding:12px;border-radius:14px;background:var(--good-bg)}
+.fb.bad{background:var(--bad-bg)}
+.fb b{display:block;font-size:22px}
+.fb .ans{font-size:24px;font-weight:700}
+.goal{display:block;width:100%;max-width:300px;margin:0 auto 6px;border-radius:10px}
+.shot{animation:shot .5s ease-out}
+@keyframes shot{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(0,0)}}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.big{font-size:52px;line-height:1.2}
+.rev{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.rev li{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:8px;min-height:60px;padding:4px 8px;border-radius:12px;background:var(--opt);text-align:start;font-weight:600}
+.rev .e{font-size:42px;line-height:1.2;text-align:center}
+.rev .en{font-size:24px;font-weight:700}
+.rev .spk{width:52px;height:52px;margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+
+<script>
+{
+/* ===== CONTENT ===== */
+const KEY = 'kgg_302299c1';
+const TITLE = 'בדיקת מערכת', LINE = 'חמש מילים באנגלית';
+// id: [english, hebrew, picture]
+const W = {
+  dog:  ['dog', 'כלב', '🐶'],
+  cat:  ['cat', 'חתול', '🐱'],
+  sun:  ['sun', 'שמש', '☀️'],
+  tree: ['tree', 'עץ', '🌳'],
+  ball: ['ball', 'כדור', '⚽'],
+};
+const IDS = Object.keys(W);
+const LEVELS = [
+  { name: 'לומדים מילים', about: 'רואים, שומעים וזוכרים', learn: true, steps: () => IDS.map(id => ({ t: 'learn', id })) },
+  // Every word once: three times word to picture, then twice picture to word.
+  { name: 'מזהים תמונה', about: 'חמש בעיטות לשער', learn: false, steps: () => shuffle(IDS).map((id, k) => ({ t: k < 3 ? 'pic' : 'word', id })) },
+];
+
+/* ===== HELPERS ===== */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const en = t => `<span class="en" dir="ltr" lang="en">${esc(t)}</span>`;
+const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+
+/* ===== PROGRESS: level index → stars. Works without storage too ===== */
+const best = [0, 0];
+try {
+  const old = JSON.parse(localStorage.getItem(KEY) || '[]');
+  if (Array.isArray(old)) best.forEach((_, i) => { if ([1, 2, 3].includes(old[i])) best[i] = old[i]; });
+} catch (e) { /* start fresh */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) { /* play without saving */ } };
+
+/* ===== SPEECH ===== */
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voice = null;
+const findVoice = () => {
+  const all = speechSynthesis.getVoices(), us = all.filter(x => /^en[-_]US/i.test(x.lang));
+  voice = us.find(x => /Samantha|Google US|Aria|Jenny/.test(x.name)) || us[0] || all.find(x => /^en/i.test(x.lang)) || null;
+};
+if (TTS) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
+function say(text) {
+  if (!TTS) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+const ear = t => TTS ? `<button class="spk" data-say="${esc(t)}" aria-label="לשמוע את המילה ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>` : '';
+
+/* ===== The goal: the ball lands in the net, or in the keeper's hands ===== */
+function goalPic(ok) {
+  let net = '';
+  for (let x = 60; x < 250; x += 16) net += `M${x} 14V92`;
+  for (let y = 28; y < 92; y += 14) net += `M46 ${y}H254`;
+  const keeper = ok ? 'translate(196 62) rotate(58)' : 'translate(150 60)';
+  const ball = ok ? 'translate(82 38)' : 'translate(150 27)';
+  const from = ok ? '--fx:68px;--fy:74px' : '--fx:0px;--fy:84px';
+  return `<svg class="goal" viewBox="0 0 300 120" aria-hidden="true">
+    <rect width="300" height="92" fill="#bfe3f8"/><rect y="92" width="300" height="28" fill="#4fae62"/>
+    <path d="${net}" stroke="#fff" stroke-width="1.5" fill="none"/>
+    <path d="M46 94V12H254V94" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round"/>
+    <g transform="${keeper}" stroke-linecap="round" fill="none">
+      <path d="M-5 14L-8 32M5 14L8 32" stroke="#10243f" stroke-width="7"/>
+      <path d="M-7 -4L-12 -26M7 -4L12 -26" stroke="#f6b40e" stroke-width="6"/>
+      <path d="M0 -2V12" stroke="#f6b40e" stroke-width="18"/>
+      <circle cy="-18" r="8" fill="#e9b48c"/>
+    </g>
+    <g transform="${ball}"><g class="shot" style="${from}"><circle r="10" fill="#fff" stroke="#10243f" stroke-width="2"/><path d="M0 -5L5 -1L3 5H-3L-5 -1Z" fill="#10243f"/></g></g>
+  </svg>`;
+}
+
+/* ===== HOME ===== */
+let G = null;
+function home() {
+  G = null; if (TTS) speechSynthesis.cancel();
+  const open = best.findIndex(n => !n), next = open < 0 ? 1 : open;
+  const label = open < 0 ? 'משחקים שוב' : open ? 'ממשיכים' : 'מתחילים';
+  app.innerHTML = `<a class="all" href="../../../" target="_top">→ כל המשחקים</a>
+    <header class="hero"><div><h1>${esc(TITLE)}</h1><p class="sub">${esc(LINE)}</p></div></header>
+    <button class="btn" data-level="${next}">⚽ ${label}</button>
+    <ol class="map">${LEVELS.map((l, i) => `<li><button class="lvl" data-level="${i}" ${i && !best[i - 1] ? 'disabled' : ''}>
+      <span class="n">${i + 1}</span><span><b>${esc(l.name)}</b><small>${esc(l.about)}</small></span>
+      ${i && !best[i - 1] ? '<span aria-label="נעול">🔒</span>'
+        : l.learn ? (best[i] ? '<span class="done">✓ סיימת</span>' : '<span></span>')
+        : `<span class="stars" role="img" aria-label="${best[i]} כוכבים מתוך 3">${stars(best[i])}</span>`}</button></li>`).join('')}</ol>`;
+  scrollTo(0, 0);
+}
+
+/* ===== ENGINE: a wrong question goes to the end of the list and returns until it is right ===== */
+function start(i) {
+  const list = LEVELS[i].steps();
+  G = { i, list, total: list.length, p: 0, right: 0, miss: new Set(), done: false, opts: [] };
+  step();
+}
+const options = id => shuffle([id, ...shuffle(IDS.filter(x => x !== id)).slice(0, 3)]);
+function step() {
+  if (G.p >= G.list.length) return results();
+  const s = G.list[G.p], w = W[s.id];
+  G.done = false;
+  let h = '';
+  if (s.t === 'learn') {
+    h = `<div class="pic pop">${w[2]}</div><p class="word">${en(w[0])}</p><p class="he">${esc(w[1])}</p>${ear(w[0])}<button class="btn" data-next>הבנתי</button>`;
+  } else if (s.t === 'pic') {              // word → choose the picture
+    G.opts = options(s.id);
+    h = `<p class="ask">איזו תמונה מתאימה?</p><p class="word">${en(w[0])}</p>${ear(w[0])}
+      <div class="opts pics">${G.opts.map((id, k) => `<button class="opt" data-opt="${k}" aria-label="תמונה: ${esc(W[id][1])}">${W[id][2]}</button>`).join('')}</div>`;
+  } else {                                 // picture → choose the word
+    G.opts = options(s.id);
+    h = `<p class="ask">מה רואים בתמונה?</p><div class="pic">${w[2]}</div>
+      <div class="opts">${G.opts.map((id, k) => `<div class="line"><button class="opt" data-opt="${k}">${en(W[id][0])}</button>${ear(W[id][0])}</div>`).join('')}</div>`;
+  }
+  const done = s.t === 'learn' ? G.p : G.right;
+  app.innerHTML = `<div class="bar"><button class="exit" data-home aria-label="יציאה למפה">✕</button>
+    <div class="prog" aria-hidden="true"><i style="width:${Math.round(done / G.total * 100)}%"></i></div></div>
+    <section class="card t-${s.t}">${h}<div id="fb" role="status"></div></section>`;
+  if (s.t === 'word') { if (TTS) speechSynthesis.cancel(); } else say(w[0]);
+  scrollTo(0, 0);
+}
+function answer(k) {
+  if (G.done) return;
+  G.done = true;
+  const s = G.list[G.p], w = W[s.id], mine = G.opts[k], ok = mine === s.id;
+  const btn = n => app.querySelector(`[data-opt="${n}"]`);
+  btn(G.opts.indexOf(s.id)).classList.add('ok');
+  if (ok) G.right++;
+  else { btn(k).classList.add('no'); G.miss.add(s.id); G.list.push(s); }
+  app.querySelectorAll('.opt').forEach(b => { b.disabled = true; });
+  document.getElementById('fb').innerHTML = `<div class="fb pop${ok ? '' : ' bad'}">${goalPic(ok)}
+    <b>${ok ? '✓ ' + pick(['גול!', 'בפנים!', 'איזה יופי!']) : 'השוער עצר. התשובה:'}</b>
+    <p class="ans">${en(w[0])} = ${esc(w[1])}</p>
+    ${ok ? '' : `<p>בחרת ${en(W[mine][0])}, זה ${esc(W[mine][1])}</p>`}</div>
+    <button class="btn" data-next>הלאה</button>`;
+  say(w[0]);
+  const n = app.querySelector('#fb [data-next]');
+  n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' });
+}
+const wordList = ids => `<ul class="rev">${ids.map(id => `<li><span class="e">${W[id][2]}</span><span>${en(W[id][0])} = ${esc(W[id][1])}</span>${ear(W[id][0])}</li>`).join('')}</ul>`;
+function results() {
+  const i = G.i;
+  let h;
+  if (LEVELS[i].learn) {
+    best[i] = 3;
+    h = `<h2>כל הכבוד! למדת ${G.total} מילים</h2>${wordList(IDS)}`;
+  } else {
+    const bad = G.miss.size / G.total, n = bad <= .1 ? 3 : bad <= .35 ? 2 : 1, first = G.total - G.miss.size;
+    best[i] = Math.max(best[i], n);
+    h = `<div class="pic pop">🏆</div><p class="big stars" role="img" aria-label="${n} כוכבים מתוך 3">${stars(n)}</p>
+      <h2>${first} מתוך ${G.total} בניסיון הראשון</h2>
+      ${G.miss.size ? `<p class="ask">שווה לחזור על:</p>${wordList([...G.miss])}` : '<p class="ask">אתה יודע את כל המילים!</p>'}`;
+  }
+  save();
+  app.innerHTML = `<section class="card">${h}
+    ${LEVELS[i + 1] ? `<button class="btn" data-level="${i + 1}">לשלב הבא</button>` : ''}
+    <button class="btn alt" data-level="${i}">שוב</button><button class="btn alt" data-home>למפה</button></section>`;
+  scrollTo(0, 0);
+}
+
+/* ===== ONE CLICK HANDLER ===== */
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.say) say(d.say);
+  else if ('home' in d) home();
+  else if (d.level) start(+d.level);
+  else if ('next' in d) { G.p++; step(); }
+  else if (d.opt) answer(+d.opt);
+});
+home();
+}
+</script>
+</body>
+</html>
