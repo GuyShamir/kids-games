@@ -107,6 +107,11 @@ footer{color:var(--soft);font-size:16px;padding-top:4px}
 /* form sheet */
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;background:#fff;color:var(--ink)}
 dialog::backdrop{background:rgba(15,22,42,.6)}
+dialog.login{width:min(420px,calc(100% - 32px));height:fit-content;margin:auto;border-radius:24px;padding:24px}
+dialog.login h2{margin:0 0 6px}
+dialog.login label{display:block;margin:16px 0 6px;font-weight:700}
+.lbtns{display:flex;gap:10px;margin-top:20px}
+.lbtns .btn{flex:1}
 .sheet{height:100%;display:flex;flex-direction:column}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
 .shead h2{font-size:25px;font-weight:600}
@@ -130,8 +135,8 @@ dialog::backdrop{background:rgba(15,22,42,.6)}
 .chips .opt input:checked+span{background:var(--go);border-color:var(--go);color:#fff}
 .opt input:focus-visible+span{outline:3px solid #1557ff;outline-offset:7px}
 .chips .opt input:focus-visible+span{outline-offset:3px}
-input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;font-size:18px}
-input[type=text]:focus,textarea:focus{border-color:var(--go);outline:0;box-shadow:0 0 0 3px var(--go-soft)}
+input[type=text],input[type=password],textarea{width:100%;border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;font-size:18px}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--go);outline:0;box-shadow:0 0 0 3px var(--go-soft)}
 textarea{min-height:168px;resize:vertical;line-height:1.5}
 ::placeholder{color:#68728a;opacity:1}
 .gap{margin-top:10px}
@@ -187,10 +192,23 @@ textarea{min-height:168px;resize:vertical;line-height:1.5}
 
   <main id="kids"><p class="state">טוענים את המשחקים…</p></main>
   <noscript><p>כדי לראות את המשחקים צריך להפעיל JavaScript בדפדפן.</p></noscript>
-  <footer><button class="linkbtn" id="leave" type="button" hidden>להסתיר את כלי ההורים במכשיר הזה</button></footer>
+  <footer><button class="linkbtn" id="enter" type="button">כניסת הורים</button><button class="linkbtn" id="leave" type="button" hidden>להסתיר את כלי ההורים במכשיר הזה</button></footer>
 </div>
 
 <dialog id="dlg" aria-labelledby="dtitle"></dialog>
+
+<dialog id="login" class="login" aria-labelledby="ltitle">
+  <form id="lform" novalidate>
+    <h2 id="ltitle">כניסת הורים</h2>
+    <p class="hint">אחרי הכניסה אפשר לבקש משחק חדש או שינוי במשחק קיים.</p>
+    <div id="lerr" class="err" role="alert" hidden></div>
+    <label for="luser">שם משתמש</label>
+    <input type="text" id="luser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">
+    <label for="lpass">סיסמה</label>
+    <input type="password" id="lpass" name="password" autocomplete="current-password" dir="ltr">
+    <div class="lbtns"><button class="btn go" id="lgo" type="submit">כניסה</button><button class="btn line" id="lcancel" type="button">ביטול</button></div>
+  </form>
+</dialog>
 
 <script src="config.js"></script>
 <script>
@@ -245,7 +263,7 @@ const sendImage = (id, n, blob) => request(API + '/kg-submit?action=image&id=' +
 const FIELD = { kid: 'צריך לבחור ילד.', subject: 'צריך לבחור מקצוע.', title: 'השם ארוך מדי. כדאי לקצר אותו.', instructions: 'צריך לכתוב מה ללמוד, או לצרף תמונה.' };
 function explain(e) {
   switch (e.code) {
-    case 'bad_code': return 'הקישור האישי לא תקף יותר. כדאי לבקש מגיא קישור חדש.';
+    case 'bad_code': return 'צריך להיכנס שוב, ב״כניסת הורים״ בתחתית הדף.';
     case 'rate_limited': return 'היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד שעה.';
     case 'daily_limit': return 'הגענו למספר הבקשות המרבי ליום אחד. אפשר לשלוח שוב מחר.';
     case 'invalid': return FIELD[e.field] || 'משהו בטופס לא התקבל. כדאי לבדוק את הפרטים ולשלוח שוב.';
@@ -293,14 +311,44 @@ function renderGames() {
 
 /* ---------- parent mode ---------- */
 function setParent(on) {
-  parent = on; $('parent').hidden = $('leave').hidden = !on;
+  parent = on; $('parent').hidden = $('leave').hidden = !on; $('enter').hidden = on;
   if (gamesLoaded) renderGames();
   if (on) loadRequests(); else { clearTimeout(timer); reqs = null; }
 }
-function dropCode() { store.del('kg_code'); setParent(false); say('הקישור האישי לא תקף יותר, אז אפשר רק לשחק. כדי לבקש משחקים חדשים כדאי לבקש מגיא קישור חדש.'); }
+function dropCode() { store.del('kg_code'); setParent(false); say('כדי לבקש משחקים חדשים צריך להיכנס שוב, ב״כניסת הורים״ בתחתית הדף.'); }
+
+function openLogin(user) {
+  $('lerr').hidden = true; if (user) $('luser').value = user; $('lpass').value = '';
+  if (!$('login').open) $('login').showModal();
+  ($('luser').value ? $('lpass') : $('luser')).focus();
+}
+$('enter').onclick = () => openLogin('');
+$('lcancel').onclick = () => $('login').close();
+$('lform').onsubmit = async ev => {
+  ev.preventDefault();
+  const fail = t => { $('lerr').textContent = t; $('lerr').hidden = false; };
+  const user = $('luser').value.trim().toLowerCase(), pass = $('lpass').value;
+  if (!user || !pass) return fail('צריך למלא שם משתמש וסיסמה.');
+  const code = user + ':' + pass;
+  if (!/^[\x21-\x7e]+$/.test(code)) return fail('שם המשתמש או הסיסמה לא נכונים.');
+  $('lgo').disabled = true;
+  try {
+    await post('kg-submit', { action: 'check' }, code);
+    store.set('kg_code', code); $('lpass').value = ''; $('login').close(); setParent(true);
+    say('הכניסה הצליחה. מעכשיו אפשר לבקש משחקים מהמכשיר הזה.', true);
+  } catch (e) { fail(e.status === 401 ? 'שם המשתמש או הסיסמה לא נכונים.' : explain(e)); }
+  finally { $('lgo').disabled = false; }
+};
 
 async function readKey() {
   const m = location.hash.match(/^#(?:.*&)?k=([^&]+)/);
+  // A personal ending such as #name opens the sign-in with that user name filled in.
+  const bare = location.hash.slice(1);
+  if (!m && /^[\w-]{3,40}$/.test(bare) && !['tamar', 'hillel', 'natan'].includes(bare) && !document.getElementById(bare)) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    if (!store.get('kg_code')) openLogin(bare.toLowerCase());
+    return false;
+  }
   if (!m) return false;
   let code = m[1]; try { code = decodeURIComponent(code); } catch (e) {}
   code = code.trim();
@@ -317,7 +365,7 @@ async function readKey() {
   return true;
 }
 $('leave').onclick = () => {
-  if (!confirm('להסתיר את כלי ההורים במכשיר הזה? כדי להחזיר אותם צריך לפתוח שוב את הקישור האישי.')) return;
+  if (!confirm('להסתיר את כלי ההורים במכשיר הזה? כדי להחזיר אותם צריך להיכנס שוב עם שם המשתמש והסיסמה.')) return;
   store.del('kg_code'); setParent(false); scrollTo(0, 0);
 };
 
