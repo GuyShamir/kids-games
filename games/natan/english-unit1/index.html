@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>האנגלית של נתן</title>
+<meta name="claude:search" content="An English practice game for young beginners with instructions in Hebrew: picture cards that speak each word aloud, listening and reading quizzes, letter sounds, spelling with letter tiles, sentence building and question-and-answer practice. Stations sit along a winding road on a sunny yellow map with an owl guide and stars to collect. A second game, in sky blue and white, is a football shootout where right answers score goals. Similar to a children's vocabulary flashcard and quiz app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd84d;--card:#fff;--ink:#1d1a2f;--soft:#585370;--edge:#1d1a2f;--blue:#3a63f5;--coral:#ff5a36;--ok:#14965a;--okbg:#c9f2d9;--star:#d23a17;--road:#fff;--hl:#ffd84d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1838;--card:#2b2752;--ink:#f6f3ff;--soft:#bdb7dc;--edge:#0b0920;--blue:#5b7cff;--okbg:#1d4d36;--star:#ffc53d;--road:#2b2752;--hl:#5a4bd1;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b1838;--card:#2b2752;--ink:#f6f3ff;--soft:#bdb7dc;--edge:#0b0920;--blue:#5b7cff;--okbg:#1d4d36;--star:#ffc53d;--road:#2b2752;--hl:#5a4bd1;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.en{font-family:Andika,"Comic Sans MS",system-ui,sans-serif}
+.emo{direction:ltr;display:inline-flex;align-items:center;justify-content:center;gap:.06em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.art svg{width:1.3em;height:1em;display:block}
+
+/* map */
+.hero{max-width:900px;margin:0 auto;padding:clamp(20px,4vw,44px) max(5vw,16px) 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,3vw,28px);align-items:center}
+.hero .owl{width:clamp(92px,22vw,168px);height:auto;display:block}
+h1{font-weight:800;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0}
+.sub{margin:6px 0 12px;font-weight:600;color:var(--soft)}
+.bubble{background:var(--card);border:3px solid var(--edge);border-radius:20px;padding:12px 16px;box-shadow:0 5px 0 var(--edge);font-size:16px;max-width:520px;margin:0}
+.total{margin-top:14px;font-weight:800;font-size:19px}
+.stc{color:var(--star)}
+#path{position:relative;max-width:620px;margin:0 auto;padding:0 16px}
+#path svg{position:absolute;top:0;left:0;overflow:visible}
+.r1{fill:none;stroke:var(--edge);stroke-width:30;stroke-linecap:round}
+.r2{fill:none;stroke:var(--road);stroke-width:23;stroke-linecap:round}
+.r3{fill:none;stroke:var(--coral);stroke-width:3;stroke-dasharray:10 14;stroke-linecap:round}
+.stop{position:absolute;transform:translateX(-50%);width:160px;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0}
+.ball{position:relative;width:84px;height:84px;border-radius:50%;background:var(--card);border:4px solid var(--edge);box-shadow:0 6px 0 var(--edge);display:grid;place-items:center;font-size:42px}
+.nm{background:var(--card);border:2.5px solid var(--edge);border-radius:12px;padding:1px 10px;font-weight:800;font-size:16px;white-space:nowrap}
+.meta{font-size:13px;font-weight:600;background:var(--bg);padding:0 6px;border-radius:8px;white-space:nowrap}
+.meta .stc{font-size:16px;letter-spacing:1px}
+.locked .ball{filter:grayscale(1);opacity:.55}
+.locked .nm{opacity:.65}
+.lock{position:absolute;bottom:-6px;inset-inline-end:-6px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center}
+.next .ball{border-color:var(--coral);animation:pulse 1.6s ease-in-out infinite}
+.foot{max-width:900px;margin:0 auto;padding:8px max(5vw,16px) 48px;font-size:15px;color:var(--soft)}
+.foot p{margin:0 0 10px}
+.warn{max-width:900px;margin:8px auto 0;padding:0 max(5vw,16px)}
+.warn p{margin:0;background:var(--card);border:3px solid var(--coral);border-radius:14px;padding:10px 14px;font-weight:600}
+
+/* game */
+.bar{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:14px 16px 6px}
+.prog{flex:1;height:18px;border:3px solid var(--edge);border-radius:99px;background:var(--card);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.ttl{max-width:760px;margin:6px auto 10px;padding:0 16px;font-size:22px;font-weight:800;text-align:center;line-height:1.2}
+#stage{max-width:720px;margin:0 auto;padding:0 16px 48px}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:26px;box-shadow:0 7px 0 var(--edge);padding:clamp(16px,4vw,28px);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border:3px solid var(--edge);border-radius:16px;background:var(--blue);color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 var(--edge);transition:transform .08s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:active,.opt:active,.tile:active,.spk-big:active,.mini:active{transform:translateY(3px)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:16px}
+.btn[aria-pressed=true]{background:var(--coral);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:16px}
+.cnt{font-size:14px;font-weight:600;color:var(--soft)}
+.ask{font-size:19px;font-weight:800;margin:0 0 12px}
+.tip{font-size:15px;color:var(--soft);margin:14px 0 0}
+.hero-pic{display:block;background:none;border:0;padding:4px;font-size:clamp(96px,30vw,150px);line-height:1;margin:6px auto}
+.hero-pic.sm{font-size:clamp(70px,20vw,104px)}
+.word{font-size:clamp(44px,12vw,72px);font-weight:700;line-height:1.15;margin:4px 0}
+.word b,.lbl b{color:var(--coral)}
+.he{font-size:22px;font-weight:600;margin:2px 0}
+.he.sm{font-size:16px;font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.col,.opts.scenes{grid-template-columns:minmax(0,1fr)}
+@media (min-width:620px){.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}.opts.scenes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 var(--edge);min-height:108px;padding:8px;font-size:clamp(50px,14vw,72px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .08s}
+.opts.scenes .opt{font-size:clamp(40px,11vw,52px);min-height:88px}
+.opt.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 5px 0 var(--ok)}
+.opt.no{opacity:.35;animation:shake .4s}
+.opt.txt{min-height:60px;font-size:19px;font-weight:600;padding:12px 16px}
+.opt.txt.en{font-size:22px;font-weight:700}
+.opt.wo{font-size:clamp(30px,8vw,44px);font-weight:700;min-height:84px}
+.opt.wo .emo{font-size:.9em}
+.opt.tall{font-size:clamp(46px,12vw,60px);cursor:pointer}
+.lbl{font-size:24px;font-weight:700;line-height:1.2}
+.spk-big{width:84px;height:84px;border-radius:50%;background:var(--blue);color:#fff;border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge);display:inline-grid;place-items:center;padding:0}
+.spk-big svg{width:42px;height:42px}
+.gap{display:inline-block;min-width:1.3em;border-bottom:5px solid var(--coral);color:transparent}
+.digraph{font-size:clamp(72px,20vw,110px);font-weight:700;color:var(--coral);line-height:1;margin:4px 0}
+.scene{font-size:clamp(56px,16vw,92px);margin:6px 0}
+.scene.sm{font-size:clamp(44px,12vw,62px)}
+.sent{font-size:clamp(24px,6vw,34px);font-weight:700;line-height:1.55;margin:10px 0}
+.sent.sm{font-size:clamp(20px,5vw,26px)}
+.wd{background:none;border:0;padding:0 3px;border-radius:8px;font:inherit;transition:background .1s}
+.wd.hi{background:var(--hl)}
+.slots,.line{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 6px}
+.slot{width:44px;height:56px;border-bottom:4px solid var(--edge);font-size:36px;font-weight:700;display:grid;place-items:center}
+.ph{min-width:52px;height:48px;border-bottom:4px solid var(--edge);font-size:26px;font-weight:700;padding:0 4px;display:grid;place-items:center}
+.slot.in,.ph.in{color:var(--blue);border-bottom-color:var(--blue)}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.tile{min-width:54px;min-height:56px;padding:4px 12px;background:var(--card);border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--edge);font-size:30px;font-weight:700}
+.tile.wt{font-size:24px}
+.tile.used{display:none}
+.tile.shake{animation:shake .4s}
+.reveal{font-size:24px;font-weight:700;min-height:1.5em;margin:14px 0 0}
+.ans{margin-top:16px;padding-top:12px;border-top:3px dashed var(--soft)}
+.lbl2{font-size:14px;font-weight:800;color:var(--soft)}
+.arow{display:flex;gap:8px;align-items:stretch}
+.arow .opt{flex:1}
+.mini{width:56px;flex:none;border:3px solid var(--edge);border-radius:16px;background:var(--card);box-shadow:0 5px 0 var(--edge);display:grid;place-items:center;padding:0}
+.mini svg{width:26px;height:26px}
+.phase .owl{width:120px;height:auto}
+.phase h2{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:8px 0}
+.phase p{font-size:19px;margin:0 0 6px}
+.bigstars{font-size:58px;letter-spacing:6px;color:var(--star);line-height:1.1}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center;z-index:5}
+#toast.on{opacity:1}
+.cf{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:9;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.newg{max-width:900px;margin:14px auto 0;padding:0 max(5vw,16px)}
+.newg button{width:100%;display:flex;align-items:center;gap:14px;text-align:start;padding:14px 18px;border:3px solid #1d1a2f;border-radius:20px;box-shadow:0 5px 0 #1d1a2f;color:#10243f;background:repeating-linear-gradient(90deg,#a9d9f6 0 34px,#fff 34px 68px)}
+.newg .tx{background:#fff;border-radius:12px;padding:6px 12px;flex:1}
+.newg b{display:block;font-weight:800;font-size:21px;line-height:1.2}
+.newg .emo{font-size:44px}
+#fb{position:fixed;inset:0;z-index:20;background:#a9d9f6}
+#fb iframe{display:block;width:100%;height:100%;border:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="map">
+<a href="../../../" target="_top" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:inherit;opacity:.8;text-decoration:none">→ כל המשחקים</a>
+  <header class="hero">
+    <div id="owlhome"></div>
+    <div>
+      <h1>האנגלית של נתן</h1>
+      <p class="sub">חזרה על Unit 1, כיתה ד׳</p>
+      <p class="bubble">היי נתן! אני ינשוף המילים. נעבור יחד על דף החזרה: קודם מילים, אחר כך משפטים ובסוף שאלות. על כל מילה אפשר ללחוץ ולשמוע אותה.</p>
+      <div class="total" id="total"></div>
+    </div>
+  </header>
+  <div class="warn" id="notts" hidden><p>במכשיר הזה אין השמעה. אפשר לשחק, אבל בלי קול. כדאי לנסות בדפדפן אחר (Chrome או Safari).</p></div>
+  <div class="newg"><button id="gofb"><span class="emo" aria-hidden="true">⚽</span><span class="tx"><b>משחק חדש: נתן וארגנטינה</b>בועטים לשער עם המילים החדשות מהספר</span></button></div>
+  <div id="path"></div>
+  <footer class="foot">
+    <p>להורים: המשחק בנוי על דף החזרה של Teacher Rivkie. ההשמעה היא הקול האנגלי של המכשיר, אז כדאי לוודא שהצליל פועל ושהטלפון לא במצב שקט.</p>
+    <div class="row" style="justify-content:flex-start;margin-top:0">
+      <button class="btn alt sm" id="openall" aria-pressed="false">פתיחת כל התחנות</button>
+      <button class="btn alt sm" id="reset">איפוס ההתקדמות</button>
+    </div>
+  </footer>
+</div>
+
+<div id="game" hidden>
+  <div class="bar">
+    <button class="btn alt sm" id="back">→ למפה</button>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <button class="btn alt sm" id="spd" aria-pressed="true">לאט</button>
+  </div>
+  <h2 class="ttl" id="ttl"></h2>
+  <main id="stage"></main>
+</div>
+
+<div id="fb" hidden></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const NAME='נתן',NAME_EN='Natan',KEY='natan-english-v1';
+
+const W={
+  teacher:['🧑‍🏫','מורה'],board:['svg:board','לוח'],book:['📕','ספר'],pencil:['✏️','עיפרון'],pen:['🖊️','עט'],eraser:['svg:eraser','מחק'],
+  class:['🏫','כיתה'],lesson:['📖','שיעור'],paper:['📄','נייר'],computer:['💻','מחשב'],homework:['📝','שיעורי בית'],math:['svg:math','חשבון'],English:['🔤','אנגלית'],
+  family:['👨‍👩‍👧‍👦','משפחה'],mom:['👩‍👦','אמא'],brother:['👦','אח'],sister:['👧','אחות'],friend:['🧑‍🤝‍🧑','חבר'],pupils:['🧑‍🎓','תלמידים'],me:['🙋','אני, אותי'],
+  house:['🏠','בית'],town:['🏙️','עיר'],address:['📬','כתובת'],phone:['📱','טלפון'],number:['🔢','מספר'],bird:['🐦','ציפור'],pet:['🐶','חיית מחמד'],
+  talk:['🗣️','לדבר'],see:['👀','לראות'],fly:['🕊️','לעוף'],write:['✍️','לכתוב'],learn:['📚','ללמוד'],meet:['🤝','להיפגש'],
+  please:['🥺','בבקשה'],thanks:['🙏','תודה'],happy:['😄','שמח'],nice:['👍','נחמד, יפה'],new:['✨','חדש'],favorite:['❤️','הכי אהוב'],
+  red:['🔴','אדום'],day:['☀️','יום'],week:['🗓️','שבוע'],lunch:['🥪','ארוחת צהריים'],food:['🍎','אוכל'],
+  three:['3️⃣','שלוש'],elephant:['🐘','פיל'],photo:['📷','תמונה'],dolphin:['🐬','דולפין'],fish:['🐟','דג'],ship:['🚢','ספינה'],shoe:['👟','נעל'],chair:['🪑','כיסא'],chicken:['🐔','תרנגולת']
+};
+
+const ART={
+  board:`<svg viewBox="0 0 130 100" aria-hidden="true"><rect x="22" y="80" width="7" height="16" rx="2" fill="#8a5a2b"/><rect x="101" y="80" width="7" height="16" rx="2" fill="#8a5a2b"/><rect x="4" y="6" width="122" height="78" rx="8" fill="#8a5a2b"/><rect x="12" y="14" width="106" height="62" rx="4" fill="#2e6b4f"/><path d="M12 14h106v20Q70 22 12 40z" fill="#3a7d5e"/><text x="65" y="56" text-anchor="middle" font-family="Andika,sans-serif" font-size="27" font-weight="700" fill="#f4f1e8">ABC</text><rect x="78" y="70" width="24" height="5" rx="2" fill="#f4f1e8"/></svg>`,
+  math:`<svg viewBox="0 0 130 100" aria-hidden="true"><rect x="8" y="8" width="114" height="84" rx="16" fill="#fff" stroke="#1d1a2f" stroke-width="5"/><text x="65" y="66" text-anchor="middle" font-family="Andika,sans-serif" font-size="42" font-weight="700"><tspan fill="#3a63f5">2</tspan><tspan fill="#ff5a36">+</tspan><tspan fill="#3a63f5">3</tspan></text></svg>`,
+  eraser:`<svg viewBox="0 0 130 100" aria-hidden="true"><ellipse cx="66" cy="88" rx="46" ry="6" fill="#000" opacity=".14"/><g transform="rotate(-14 65 50)"><rect x="16" y="32" width="98" height="40" rx="8" fill="#ff8fab"/><rect x="16" y="32" width="44" height="40" rx="8" fill="#4d7cfe"/><rect x="52" y="32" width="8" height="40" fill="#4d7cfe"/><rect x="16" y="62" width="98" height="10" rx="5" fill="#000" opacity=".15"/><rect x="22" y="36" width="86" height="6" rx="3" fill="#fff" opacity=".35"/></g></svg>`
+};
+
+const ST=[
+  {n:'בכיתה',p:'🎒',k:'words',w:['teacher','board','book','pencil','pen','eraser']},
+  {n:'שיעורים',p:'🏫',k:'words',w:['class','lesson','paper','computer','homework','math','English']},
+  {n:'אנשים',p:'👨‍👩‍👧',k:'words',w:['family','mom','brother','sister','friend','pupils','me']},
+  {n:'בית ועיר',p:'🏠',k:'words',w:['house','town','address','phone','number','bird','pet']},
+  {n:'פעולות',p:'🏃',k:'words',w:['talk','see','fly','write','learn','meet']},
+  {n:'מילים טובות',p:'😊',k:'words',w:['please','thanks','happy','nice','new','favorite']},
+  {n:'צבע, זמן ואוכל',p:'🍎',k:'words',w:['red','day','week','lunch','food']},
+  {n:'זוגות מילים',p:'👯',k:'pairs',f:'III'},
+  {n:'צלילים',p:'👂',k:'sounds',f:'V'},
+  {n:'מאייתים מילים',p:'🔡',k:'spell',f:'II'},
+  {n:'משפטים א׳',p:'💬',k:'sent',s:0,f:'I'},
+  {n:'משפטים ב׳',p:'🗨️',k:'sent',s:1,f:'VI'},
+  {n:'שאלות ותשובות',p:'❓',k:'qs',f:'IV'},
+  {n:'אתגר הסיום',p:'🏆',k:'final'}
+];
+
+const PAIRS=[['please','thanks'],['address','lunch'],['week','food'],['new','happy'],['day','friend']];
+const SND={
+  th:{he:'מוציאים קצת את הלשון בין השיניים.',w:['thanks','brother','math','three']},
+  ph:{he:'נשמע כמו ף, כמו בטלפון.',w:['phone','elephant','photo','dolphin']},
+  sh:{he:'נשמע כמו ש׳.',w:['fish','ship','shoe','English']},
+  ch:{he:'נשמע כמו צ׳.',w:['teacher','lunch','chair','chicken']}
+};
+const DG=['th','ph','sh','ch'];
+const SPELL=['me','see','fly','talk','class','board','paper','family','teacher','computer'];
+const SEN=[[
+  {e:'The pupils are in a math lesson.',h:'התלמידים בשיעור חשבון.',p:['🧑‍🎓','svg:math']},
+  {e:'I need a book and a pencil, please.',h:'אני צריך ספר ועיפרון, בבקשה.',p:['📕','✏️','🥺']},
+  {e:'Dan lives in a nice town.',h:'דן גר בעיר נחמדה.',p:['👦','🏙️']},
+  {e:'Do you have homework?',h:'יש לך שיעורי בית?',p:['📝','❓']},
+  {e:'Tal has a brother, a sister and a bird.',h:'לטל יש אח, אחות וציפור.',p:['👦','👧','🐦']}
+],[
+  {e:'The pupils are learning English.',h:'התלמידים לומדים אנגלית.',p:['🧑‍🎓','🔤']},
+  {e:'Mom, I want an eraser, please.',h:'אמא, אני רוצה מחק, בבקשה.',p:['👩‍👦','svg:eraser']},
+  {e:'I live in a nice house.',h:'אני גר בבית יפה.',p:['🏠','✨']},
+  {e:'Please write your phone number.',h:'בבקשה תכתוב את מספר הטלפון שלך.',p:['✍️','📱','🔢']},
+  {e:'Amit and Noam are meeting.',h:'עמית ונועם נפגשים.',p:['👦','🤝','👧']}
+]];
+const QS=[
+  {e:'Where do you live?',h:'איפה אתה גר?',a:'I live in a nice town.',ah:'אני גר בעיר נחמדה.',p:'🏙️'},
+  {e:'How old are you?',h:'בן כמה אתה?',a:'I am nine years old.',ah:'אני בן תשע.',p:'🎂'},
+  {e:"What's your favorite lesson?",h:'מה השיעור הכי אהוב עליך?',a:'My favorite lesson is English.',ah:'השיעור הכי אהוב עליי הוא אנגלית.',p:'📖'},
+  {e:'Do you have a red pen?',h:'יש לך עט אדום?',a:'Yes, I do.',ah:'כן, יש לי.',p:['🔴','🖊️']},
+  {e:"What's your favorite pet?",h:'מה חיית המחמד הכי אהובה עליך?',a:'My favorite pet is a dog.',ah:'חיית המחמד הכי אהובה עליי היא כלב.',p:'🐶'}
+];
+const QUIZ=new Set(['pic','pairQ','snd','spell','sentPic','build','qHeb','qAns']);
+
+const SPK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const LOCK=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+const owl=h=>`<svg class="owl" viewBox="0 0 120 134" aria-hidden="true">
+<ellipse cx="60" cy="128" rx="36" ry="5" fill="#000" opacity=".18"/>
+<path d="M26 104Q4 84 24 62Z" fill="#5a3fd6" stroke="#1d1a2f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M94 104Q116 84 96 62Z" fill="#5a3fd6" stroke="#1d1a2f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M22 64Q22 28 60 28Q98 28 98 64L98 96Q98 124 60 124Q22 124 22 96Z" fill="#7b5cff" stroke="#1d1a2f" stroke-width="3"/>
+<path d="M76 31Q98 38 98 64L98 96Q98 118 76 123Q88 100 86 64Q85 42 76 31Z" fill="#6a4cf0"/>
+<ellipse cx="60" cy="100" rx="24" ry="20" fill="#d6cbff"/>
+<path d="M48 92q4 4 8 0M64 92q4 4 8 0M56 104q4 4 8 0" stroke="#a796f5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="44" cy="62" r="15" fill="#fff" stroke="#1d1a2f" stroke-width="3"/><circle cx="76" cy="62" r="15" fill="#fff" stroke="#1d1a2f" stroke-width="3"/>
+${h?`<path d="M37 64q7-9 14 0M69 64q7-9 14 0" stroke="#1d1a2f" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<circle cx="46" cy="64" r="7" fill="#1d1a2f"/><circle cx="74" cy="64" r="7" fill="#1d1a2f"/><circle cx="48.5" cy="61" r="2.4" fill="#fff"/><circle cx="76.5" cy="61" r="2.4" fill="#fff"/>`}
+<path d="M53 76L67 76L60 87Z" fill="#ffb627" stroke="#1d1a2f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M40 36L40 44Q60 52 80 44L80 36Z" fill="#1d1a2f"/>
+<path d="M26 31L60 17L94 31L60 45Z" fill="#1d1a2f"/><path d="M34 30L60 20" stroke="#4a4466" stroke-width="2"/>
+<path d="M94 31L94 50" stroke="#ff5a36" stroke-width="3"/><circle cx="94" cy="52" r="4.5" fill="#ff5a36"/>
+<path d="M47 122v6M53 123v6M67 123v6M73 122v6" stroke="#ffb627" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+
+const S={done:{},stars:{},open:false,fast:false};
+let G=null,lastW=0;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const opts=(pool,x,n)=>shuf([x,...shuf(pool.filter(y=>y!==x)).slice(0,n-1)]);
+const shufNot=a=>{if(a.length<2)return a;let b;do{b=shuf(a)}while(b.every((x,i)=>x.c===a[i].c));return b};
+const clean=w=>w.replace(/[.,?!]/g,'');
+const one=p=>p.indexOf('svg:')===0?`<span class="art">${ART[p.slice(4)]}</span>`:p;
+const pic=p=>`<span class="emo">${(Array.isArray(p)?p:[p]).map(one).join('')}</span>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const hl=(w,d)=>{const i=w.indexOf(d);return esc(w.slice(0,i))+`<b>${d}</b>`+esc(w.slice(i+d.length))};
+const words=t=>t.split(' ').map((x,j)=>`<button class="wd" data-j="${j}" data-s="${esc(clean(x))}">${esc(x)}</button>`).join(' ');
+const stage=h=>{$('stage').innerHTML=h};
+const card=()=>document.querySelector('#stage .card');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function later(fn,ms){const g=G,i=G&&G.i;setTimeout(()=>{if(G&&G===g&&G.i===i)fn()},ms)}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)}
+
+/* speech */
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+const PREF=['Samantha','Ava','Allison','Susan','Nicky','Alex','Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Zira','Karen','Moira','Tessa','Daniel','Google UK English Female','English United States'];
+let voice=null;
+function pickVoice(){if(!TTS)return;const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=PREF.map(n=>vs.find(v=>v.name.indexOf(n)>-1)).find(Boolean)||null}
+if(TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){speechSynthesis.onvoiceschanged=pickVoice}}
+function utt(t,o){o=o||{};const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=S.fast?(o.slow?.55:.85):(o.slow?.42:.55);if(o.b)u.onboundary=o.b;if(o.end){u.onend=o.end;u.onerror=o.end}return u}
+function speak(list){if(!TTS)return;const ss=speechSynthesis;const go=()=>{try{ss.resume()}catch(e){}list.forEach(x=>ss.speak(x))};if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,90)}else go()}
+const say=(t,o)=>speak([utt(t,o)]);
+const sayList=a=>speak(a.map(t=>utt(t)));
+function sayHi(text,slow){const ws=[...document.querySelectorAll('#stage .sent .wd')],st=[];let c=0;text.split(' ').forEach(w=>{st.push(c);c+=w.length+1});
+  const clr=()=>ws.forEach(x=>x.classList.remove('hi'));
+  say(text,{slow,b:e=>{if(e.name&&e.name!=='word')return;let j=0;st.forEach((s,k)=>{if(e.charIndex>=s)j=k});clr();if(ws[j])ws[j].classList.add('hi')},end:clr})}
+let ac=null;
+function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;(ok?[523,784]:[196,165]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.11;o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(ok?.22:.14,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.28);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.3)})}catch(e){}}
+
+/* steps */
+function build(st){const s=[],ph=(h,p)=>s.push({t:'phase',h,p});
+  if(st.k==='words'){const w=st.w,n=w.length;
+    ph('לומדים מילים חדשות','מקשיבים לכל מילה ואומרים אותה בקול.');
+    w.forEach((x,i)=>s.push({t:'learn',w:x,i,n}));
+    ph('מקשיבים ובוחרים','שומעים מילה ולוחצים על התמונה הנכונה.');
+    shuf(w).forEach(x=>s.push({t:'pic',m:'l',w:x,o:opts(w,x,3)}));
+    ph('קוראים ובוחרים','קוראים את המילה ולוחצים על התמונה הנכונה.');
+    shuf(w).forEach(x=>s.push({t:'pic',m:'r',w:x,o:opts(w,x,3)}));
+  }else if(st.k==='pairs'){
+    ph('זוגות מילים','בחלק III בדף יש זוגות של מילים. קודם מכירים אותן.');
+    PAIRS.forEach((pr,i)=>s.push({t:'pairL',pr,i,n:PAIRS.length}));
+    ph('איזו מילה שמעת?','שומעים מילה ובוחרים אותה מתוך הזוג.');
+    shuf(PAIRS.flatMap(pr=>pr.map(w=>({pr,w})))).forEach(x=>s.push({t:'pairQ',pr:x.pr,w:x.w}));
+  }else if(st.k==='sounds'){
+    ph('צלילים של שתי אותיות','לפעמים שתי אותיות יחד עושות צליל אחד: th, ph, sh, ch.');
+    DG.forEach((d,i)=>s.push({t:'sndL',d,i}));
+    ph('איזה צליל חסר?','שומעים את המילה ובוחרים את שתי האותיות שחסרות.');
+    shuf(DG.flatMap(d=>shuf(SND[d].w).slice(0,3).map(w=>({w,d})))).forEach(x=>s.push({t:'snd',w:x.w,d:x.d}));
+  }else if(st.k==='spell'){
+    ph('מאייתים מילים','שומעים מילה מחלק II ובונים אותה מהאותיות. מתחילים מהקצרות.');
+    SPELL.forEach((w,i)=>s.push({t:'spell',w,i,n:SPELL.length}));
+  }else if(st.k==='sent'){const L=SEN[st.s],n=L.length;
+    ph('מקשיבים למשפטים','שומעים כל משפט, רואים מה הוא אומר, ואומרים אותו בקול.');
+    L.forEach((x,i)=>s.push({t:'sentL',s:x,i,n}));
+    ph('מה שמעת?','שומעים משפט ובוחרים את התמונה שמתאימה לו.');
+    shuf(L).forEach(x=>s.push({t:'sentPic',s:x,o:opts(L,x,3)}));
+    ph('בונים משפט','שומעים את המשפט ומסדרים את המילים לפי הסדר.');
+    L.forEach((x,i)=>s.push({t:'build',s:x,i,n}));
+  }else if(st.k==='qs'){const n=QS.length;
+    ph('שאלות ותשובות','בחלק IV בדף שואלים אותך שאלות. נשמע כל שאלה ותשובה לדוגמה.');
+    QS.forEach((q,i)=>s.push({t:'qL',q,i,n}));
+    ph('מה פירוש השאלה?','שומעים שאלה באנגלית ובוחרים מה היא אומרת בעברית.');
+    shuf(QS).forEach(q=>s.push({t:'qHeb',q,o:opts(QS,q,3)}));
+    ph('מה עונים?','שומעים שאלה ובוחרים את התשובה המתאימה.');
+    shuf(QS).forEach(q=>s.push({t:'qAns',q,o:opts(QS,q,3)}));
+  }else{
+    const aw=ST.filter(x=>x.k==='words').flatMap(x=>x.w),as=SEN[0].concat(SEN[1]),ad=DG.flatMap(d=>SND[d].w.map(w=>({w,d})));
+    ph('אתגר הסיום','קצת מכל דבר: מילים, צלילים, משפטים ושאלות. בהצלחה!');
+    shuf(aw).slice(0,3).forEach(w=>s.push({t:'pic',m:'l',w,o:opts(aw,w,3)}));
+    shuf(aw).slice(0,3).forEach(w=>s.push({t:'pic',m:'r',w,o:opts(aw,w,3)}));
+    shuf(PAIRS).slice(0,2).forEach(pr=>s.push({t:'pairQ',pr,w:pr[Math.random()<.5?0:1]}));
+    shuf(ad).slice(0,2).forEach(x=>s.push({t:'snd',w:x.w,d:x.d}));
+    shuf(as).slice(0,2).forEach(x=>s.push({t:'sentPic',s:x,o:opts(as,x,3)}));
+    s.push({t:'build',s:shuf(as)[0],i:0,n:1});
+    shuf(QS).slice(0,2).forEach(q=>s.push({t:'qAns',q,o:opts(QS,q,3)}));
+  }
+  return s}
+
+function nextBtn(){card().insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="nx">הבא ←</button></div>`);$('nx').onclick=next;$('nx').focus({preventScroll:true})}
+function choose(ans,okFx,badFx,ms){if(ms===undefined)ms=1400;
+  document.querySelectorAll('#stage .opt').forEach(b=>b.onclick=()=>{if(G.lock||b.disabled)return;
+    if(b.dataset.w===ans){G.lock=true;b.classList.add('ok');tone(1);if(okFx)okFx(b);ms?later(next,ms):nextBtn()}
+    else{b.classList.add('no');b.disabled=true;G.miss++;tone(0);if(badFx)later(badFx,350)}})}
+function shake(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+
+const R={
+  phase(st){stage(`<div class="card phase">${owl(1)}<h2>${st.h}</h2><p>${st.p}</p><div class="row"><button class="btn" id="go">יאללה!</button></div></div>`);$('go').onclick=next},
+
+  learn(st){const [p,he]=W[st.w];
+    stage(`<div class="card"><div class="cnt">מילה ${st.i+1} מתוך ${st.n}</div>
+      <button class="hero-pic" data-s="${st.w}" aria-label="להשמיע את המילה">${pic(p)}</button>
+      <div class="word en" dir="ltr" lang="en">${st.w}</div><div class="he">${he}</div>
+      <div class="row"><button class="btn alt" data-s="${st.w}">${SPK} לשמוע שוב</button><button class="btn" id="nx">הבא ←</button></div>
+      <p class="tip">עכשיו תגיד את המילה בקול!</p></div>`);
+    $('nx').onclick=next;say(st.w)},
+
+  pic(st){const L=st.m==='l';
+    stage(`<div class="card"><p class="ask">${L?'מה שמעת? לוחצים על התמונה':'קוראים את המילה ולוחצים על התמונה'}</p>
+      ${L?`<button class="spk-big" data-s="${st.w}" aria-label="לשמוע שוב">${SPK}</button>`:`<div class="word en" dir="ltr" lang="en">${st.w}</div><button class="btn alt sm" data-s="${st.w}">${SPK} רמז: לשמוע</button>`}
+      <div class="opts">${st.o.map(w=>`<button class="opt" data-w="${w}" aria-label="תמונה">${pic(W[w][0])}</button>`).join('')}</div></div>`);
+    choose(st.w,()=>say(st.w),L?()=>say(st.w):null);if(L)say(st.w)},
+
+  pairL(st){const pr=st.pr;
+    stage(`<div class="card"><div class="cnt">זוג ${st.i+1} מתוך ${st.n}</div><p class="ask">לוחצים על כל מילה כדי לשמוע אותה</p>
+      <div class="opts two">${pr.map(w=>`<button class="opt tall" data-s="${w}">${pic(W[w][0])}<span class="lbl en" dir="ltr">${w}</span><span class="he sm">${W[w][1]}</span></button>`).join('')}</div>
+      <div class="row"><button class="btn" id="nx">הבא ←</button></div></div>`);
+    $('nx').onclick=next;sayList(pr)},
+
+  pairQ(st){
+    stage(`<div class="card"><p class="ask">איזו מילה שמעת?</p><button class="spk-big" data-s="${st.w}" aria-label="לשמוע שוב">${SPK}</button>
+      <div class="opts two">${shuf(st.pr).map(w=>`<button class="opt wo en" dir="ltr" data-w="${w}">${w}</button>`).join('')}</div></div>`);
+    choose(st.w,b=>{b.insertAdjacentHTML('beforeend',pic(W[st.w][0]));say(st.w)},()=>say(st.w));say(st.w)},
+
+  sndL(st){const d=st.d,o=SND[d];
+    stage(`<div class="card"><div class="cnt">צליל ${st.i+1} מתוך ${DG.length}</div><div class="digraph en" dir="ltr">${d}</div><p class="he">${o.he}</p>
+      <div class="opts four">${o.w.map(w=>`<button class="opt tall" data-s="${w}">${pic(W[w][0])}<span class="lbl en" dir="ltr">${hl(w,d)}</span></button>`).join('')}</div>
+      <div class="row"><button class="btn alt" id="all">${SPK} לשמוע את כולן</button><button class="btn" id="nx">הבא ←</button></div></div>`);
+    $('all').onclick=()=>sayList(o.w);$('nx').onclick=next;sayList(o.w)},
+
+  snd(st){const w=st.w,d=st.d,i=w.indexOf(d);
+    stage(`<div class="card"><p class="ask">איזה צליל חסר במילה?</p><button class="hero-pic sm" data-s="${w}" aria-label="לשמוע את המילה">${pic(W[w][0])}</button>
+      <div class="word en" dir="ltr" id="wd">${esc(w.slice(0,i))}<span class="gap">${d}</span>${esc(w.slice(i+d.length))}</div>
+      <button class="btn alt sm" data-s="${w}">${SPK} לשמוע</button>
+      <div class="opts four">${DG.map(x=>`<button class="opt wo en" dir="ltr" data-w="${x}">${x}</button>`).join('')}</div></div>`);
+    choose(d,()=>{$('wd').innerHTML=hl(w,d);say(w)});say(w)},
+
+  spell(st){const w=st.w,L=w.split('');let k=0;const T=shufNot(L.map(c=>({c})));
+    stage(`<div class="card"><div class="cnt">מילה ${st.i+1} מתוך ${st.n}</div><p class="ask">שומעים את המילה ובונים אותה מהאותיות</p>
+      <button class="hero-pic sm" data-s="${w}" aria-label="לשמוע את המילה">${pic(W[w][0])}</button><div class="he">${W[w][1]}</div>
+      <div class="slots en" dir="ltr">${L.map(()=>`<span class="slot"></span>`).join('')}</div>
+      <div class="tiles en" dir="ltr">${T.map(t=>`<button class="tile" data-c="${t.c}">${t.c}</button>`).join('')}</div>
+      <div class="row"><button class="btn alt sm" data-s="${w}">${SPK} לשמוע</button><button class="btn alt sm" id="hint">רמז</button></div></div>`);
+    const sl=[...document.querySelectorAll('#stage .slot')];
+    const put=b=>{sl[k].textContent=L[k];sl[k].classList.add('in');b.classList.add('used');b.disabled=true;k++;
+      if(k===L.length){G.lock=true;tone(1);say(w);later(next,1600)}};
+    document.querySelectorAll('#stage .tile').forEach(b=>b.onclick=()=>{if(G.lock||b.disabled)return;if(b.dataset.c===L[k])put(b);else{G.miss++;tone(0);shake(b)}});
+    $('hint').onclick=()=>{if(G.lock)return;const b=[...document.querySelectorAll('#stage .tile:not(.used)')].find(x=>x.dataset.c===L[k]);if(b){G.miss++;put(b)}};
+    say(w)},
+
+  sentL(st){const s=st.s;
+    stage(`<div class="card"><div class="cnt">משפט ${st.i+1} מתוך ${st.n}</div><div class="scene">${pic(s.p)}</div>
+      <div class="sent en" dir="ltr" lang="en">${words(s.e)}</div><div class="he">${s.h}</div>
+      <div class="row"><button class="btn alt" id="again">${SPK} לשמוע</button><button class="btn alt" id="slow">לאט</button><button class="btn" id="nx">הבא ←</button></div>
+      <p class="tip">לוחצים על מילה כדי לשמוע אותה, ואז אומרים את כל המשפט בקול.</p></div>`);
+    $('again').onclick=()=>sayHi(s.e);$('slow').onclick=()=>sayHi(s.e,1);$('nx').onclick=next;sayHi(s.e)},
+
+  sentPic(st){const s=st.s;
+    stage(`<div class="card"><p class="ask">מה שמעת? לוחצים על התמונה המתאימה</p>
+      <div class="row" style="margin-top:0"><button class="spk-big" id="hear" aria-label="לשמוע שוב">${SPK}</button><button class="btn alt" id="slow">לאט</button></div>
+      <div class="opts scenes">${st.o.map((x,j)=>`<button class="opt" data-w="${j}" aria-label="תמונה ${j+1}">${pic(x.p)}</button>`).join('')}</div>
+      <p class="reveal en" dir="ltr" id="rv"></p></div>`);
+    $('hear').onclick=()=>say(s.e);$('slow').onclick=()=>say(s.e,{slow:1});
+    choose(String(st.o.indexOf(s)),()=>{$('rv').textContent=s.e;say(s.e)},null,0);say(s.e)},
+
+  build(st){const s=st.s,ws=s.e.split(' '),tg=ws.map(clean);let k=0;const T=shufNot(tg.map(c=>({c})));
+    stage(`<div class="card">${st.n>1?`<div class="cnt">משפט ${st.i+1} מתוך ${st.n}</div>`:''}<p class="ask">שומעים ומסדרים את המילים לפי הסדר</p>
+      <div class="scene sm">${pic(s.p)}</div><div class="he">${s.h}</div>
+      <div class="row"><button class="btn alt sm" id="hear">${SPK} לשמוע</button><button class="btn alt sm" id="slow">לאט</button><button class="btn alt sm" id="hint">רמז</button></div>
+      <div class="line en" dir="ltr">${ws.map(()=>`<span class="ph"></span>`).join('')}</div>
+      <div class="tiles en" dir="ltr">${T.map(t=>`<button class="tile wt" data-c="${esc(t.c)}">${esc(t.c)}</button>`).join('')}</div></div>`);
+    const P=[...document.querySelectorAll('#stage .ph')];
+    const put=b=>{P[k].textContent=ws[k];P[k].classList.add('in');b.classList.add('used');b.disabled=true;k++;
+      if(k===ws.length){G.lock=true;tone(1);say(s.e);nextBtn()}};
+    document.querySelectorAll('#stage .tile').forEach(b=>b.onclick=()=>{if(G.lock||b.disabled)return;if(b.dataset.c===tg[k])put(b);else{G.miss++;tone(0);shake(b)}});
+    $('hint').onclick=()=>{if(G.lock)return;const b=[...document.querySelectorAll('#stage .tile:not(.used)')].find(x=>x.dataset.c===tg[k]);if(b){G.miss++;put(b)}};
+    $('hear').onclick=()=>say(s.e);$('slow').onclick=()=>say(s.e,{slow:1});say(s.e)},
+
+  qL(st){const q=st.q;
+    stage(`<div class="card"><div class="cnt">שאלה ${st.i+1} מתוך ${st.n}</div><div class="scene sm">${pic(q.p)}</div>
+      <div class="sent en" dir="ltr" lang="en">${words(q.e)}</div><div class="he">${q.h}</div>
+      <div class="ans"><div class="lbl2">תשובה לדוגמה</div><div class="sent sm en" dir="ltr" lang="en">${words(q.a)}</div><div class="he sm">${q.ah}</div></div>
+      <div class="row"><button class="btn alt" id="hq">${SPK} השאלה</button><button class="btn alt" id="ha">${SPK} התשובה</button><button class="btn" id="nx">הבא ←</button></div>
+      <p class="tip">עונים בקול. אפשר לשנות את התשובה כך שתתאים לך.</p></div>`);
+    $('hq').onclick=()=>say(q.e);$('ha').onclick=()=>say(q.a);$('nx').onclick=next;sayList([q.e,q.a])},
+
+  qHeb(st){const q=st.q;
+    stage(`<div class="card"><p class="ask">מה פירוש השאלה?</p><button class="spk-big" data-s="${esc(q.e)}" aria-label="לשמוע שוב">${SPK}</button>
+      <div class="sent en" dir="ltr" lang="en">${esc(q.e)}</div>
+      <div class="opts col">${st.o.map((x,j)=>`<button class="opt txt" data-w="${j}">${x.h}</button>`).join('')}</div></div>`);
+    choose(String(st.o.indexOf(q)),()=>say(q.e));say(q.e)},
+
+  qAns(st){const q=st.q;
+    stage(`<div class="card"><p class="ask">מה עונים על השאלה?</p><button class="spk-big" data-s="${esc(q.e)}" aria-label="לשמוע שוב">${SPK}</button>
+      <div class="sent en" dir="ltr" lang="en">${esc(q.e)}</div>
+      <div class="opts col">${st.o.map((x,j)=>`<div class="arow"><button class="mini" data-s="${esc(x.a)}" aria-label="לשמוע תשובה">${SPK}</button><button class="opt txt en" dir="ltr" data-w="${j}">${esc(x.a)}</button></div>`).join('')}</div></div>`);
+    choose(String(st.o.indexOf(q)),()=>say(q.a),null,0);say(q.e)}
+};
+
+/* flow */
+function startStation(i){G={si:i,steps:build(ST[i]),i:0,miss:0,lock:false};$('map').hidden=true;$('game').hidden=false;$('ttl').textContent=ST[i].n;render()}
+function render(){const st=G.steps[G.i];$('prog').style.width=(G.i/G.steps.length*100)+'%';G.lock=false;R[st.t](st);window.scrollTo(0,0)}
+function next(){if(!G)return;G.i++;if(G.i>=G.steps.length)finish();else render()}
+function finish(){const g=G,s=ST[g.si],q=g.steps.filter(x=>QUIZ.has(x.t)).length,m=g.miss;
+  const n=m<=Math.ceil(q*.1)?3:m<=Math.ceil(q*.3)?2:1;
+  S.done[g.si]=1;S.stars[g.si]=Math.max(S.stars[g.si]||0,n);save();
+  $('prog').style.width='100%';G.i=-1;
+  const last=g.si===ST.length-1;
+  stage(`<div class="card phase">${owl(1)}<h2>כל הכבוד, ${NAME}!</h2><div class="bigstars" role="img" aria-label="${n} כוכבים מתוך 3">${stars(n)}</div>
+    <p>${last?'סיימת את כל התחנות. אתה מוכן למבחן!':`סיימת את התחנה ״${s.n}״.`}</p>${n<3?'<p class="tip">רוצה לנסות שוב ולקבל שלושה כוכבים?</p>':''}
+    <div class="row">${last?'':'<button class="btn" id="nxs">לתחנה הבאה ←</button>'}<button class="btn alt" id="rep">עוד פעם</button><button class="btn alt" id="tomap">למפה</button></div></div>`);
+  if(!last)$('nxs').onclick=()=>startStation(g.si+1);
+  $('rep').onclick=()=>startStation(g.si);$('tomap').onclick=()=>showMap(true);
+  confetti();say(`Great job, ${NAME_EN}!`)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff5a36','#3a63f5','#ffd84d','#14965a','#7b5cff'];
+  for(let i=0;i<36;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';d.style.animationDuration=(1.8+Math.random()*1.2)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+
+/* map */
+const isOpen=i=>S.open||i===0||!!S.done[i-1];
+const fromTxt=s=>s.f?`חלק ${s.f} בדף`:s.k==='final'?'חזרה על הכול':`${s.w.length} מילים`;
+function drawMap(force){const box=$('path'),w=box.clientWidth-32;if(w<=0||(!force&&w===lastW))return;lastW=w;
+  const n=ST.length,gap=150,amp=Math.max(0,Math.min(w/2-84,170));
+  const P=ST.map((_,i)=>({x:Math.round(16+w/2+Math.sin(i*1.1+.5)*amp),y:60+i*gap}));
+  const H=P[n-1].y+110;box.style.height=H+'px';
+  let d=`M${P[0].x} ${P[0].y}`;for(let i=1;i<n;i++){const a=P[i-1],b=P[i],m=(a.y+b.y)/2;d+=` C${a.x} ${m} ${b.x} ${m} ${b.x} ${b.y}`}
+  const nx=ST.findIndex((_,i)=>!S.done[i]);
+  box.innerHTML=`<svg width="${w+32}" height="${H}" aria-hidden="true"><path class="r1" d="${d}"/><path class="r2" d="${d}"/><path class="r3" d="${d}"/></svg>`+
+    ST.map((s,i)=>{const lk=!isOpen(i);return `<button class="stop${lk?' locked':''}${i===nx?' next':''}" style="left:${P[i].x}px;top:${P[i].y-44}px" data-i="${i}" aria-label="${s.n}${lk?', נעול':''}"><span class="ball">${pic(s.p)}${lk?`<span class="lock">${LOCK}</span>`:''}</span><span class="nm">${s.n}</span><span class="meta">${fromTxt(s)}${S.done[i]?` · <span class="stc">${stars(S.stars[i]||1)}</span>`:''}</span></button>`}).join('');
+  const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);
+  $('total').innerHTML=`<span class="stc">★</span> ${tot} כוכבים מתוך ${ST.length*3}`}
+function showMap(scroll){if(TTS)speechSynthesis.cancel();G=null;$('game').hidden=true;$('map').hidden=false;drawMap(true);
+  const nx=document.querySelector('.stop.next');if(scroll&&nx)nx.scrollIntoView({block:'center'});else window.scrollTo(0,0)}
+function updOpen(){const b=$('openall');b.setAttribute('aria-pressed',S.open);b.textContent=S.open?'חזרה לנעילה לפי הסדר':'פתיחת כל התחנות'}
+
+$('owlhome').innerHTML=owl(0);
+$('path').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;const i=+b.dataset.i;if(!isOpen(i)){toast('קודם מסיימים את התחנה הקודמת');return}startStation(i)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)say(b.dataset.s)});
+$('back').onclick=()=>showMap(true);
+$('spd').onclick=()=>{S.fast=!S.fast;$('spd').setAttribute('aria-pressed',!S.fast);save();toast(S.fast?'ההשמעה במהירות רגילה':'ההשמעה תהיה איטית')};
+$('openall').onclick=()=>{S.open=!S.open;updOpen();save();drawMap(true)};
+let armed=false;
+$('reset').onclick=()=>{const b=$('reset');if(!armed){armed=true;b.textContent='בטוח? לחיצה נוספת מאפסת';setTimeout(()=>{armed=false;b.textContent='איפוס ההתקדמות'},4000);return}
+  armed=false;b.textContent='איפוס ההתקדמות';S.done={};S.stars={};save();drawMap(true);toast('ההתקדמות אופסה')};
+const ro=new ResizeObserver(()=>{if(!$('map').hidden)drawMap()});ro.observe($('path'));
+
+function start(data){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)Object.assign(S,v)}catch(e){}
+  if(data&&data.done)Object.assign(S,data);
+  $('spd').setAttribute('aria-pressed',!S.fast);updOpen();if(!TTS)$('notts').hidden=false;showMap(false)}
+/* football game: its own file, opened by the card or by the link ending in #argentina */
+function fbRoute(){const on=location.hash==='#argentina',f=$('fb');if(on&&!f.firstChild){if(TTS)speechSynthesis.cancel();f.innerHTML='<iframe src="../english-argentina/index.html#in" title="נתן וארגנטינה"></iframe>'}
+  if(!on){if(f.firstChild&&TTS)speechSynthesis.cancel();f.innerHTML=''}f.hidden=!on;document.documentElement.style.overflow=on?'hidden':'';if(!on&&!$('map').hidden)drawMap()}
+$('gofb').onclick=()=>{location.hash='argentina';fbRoute()};
+addEventListener('hashchange',fbRoute);
+addEventListener('message',e=>{const i=$('fb').firstChild;if(i&&e.source===i.contentWindow&&e.data==='natan-unit1'){location.hash='unit1';fbRoute()}});
+fbRoute();
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>שרשרת התורה שבעל פה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+/* Layout: one narrow reading column; the summary is a vertical chain of links (חוליות), each era one link. Tabs switch summary / quiz / ordering game. */
+:root{
+  --bg:#EEF2F4;
+  --surface:#FFFFFF;
+  --ink:#16202B;
+  --muted:#5A6774;
+  --line:#CBD5DC;
+  --accent:#1D5C73;      /* ink-teal: headings, active tab, chain */
+  --accent-soft:#DCEAF0;
+  --gold:#A8741A;        /* chain links, book names */
+  --gold-soft:#F5EBD8;
+  --good:#2E7D4F; --good-soft:#E1F2E7;
+  --bad:#B23A35;  --bad-soft:#F8E3E1;
+  --display:"Frank Ruhl Libre","Times New Roman",serif;
+  --body:"Assistant","Arial Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10161C;--surface:#18212A;--ink:#E5ECF1;--muted:#9AA9B5;--line:#2C3A46;
+  --accent:#7DBFD8;--accent-soft:#1D3340;--gold:#D9A94E;--gold-soft:#33291A;
+  --good:#6CC793;--good-soft:#173324;--bad:#EE8580;--bad-soft:#3A1E1D;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161C;--surface:#18212A;--ink:#E5ECF1;--muted:#9AA9B5;--line:#2C3A46;
+  --accent:#7DBFD8;--accent-soft:#1D3340;--gold:#D9A94E;--gold-soft:#33291A;
+  --good:#6CC793;--good-soft:#173324;--bad:#EE8580;--bad-soft:#3A1E1D;color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding-inline:16px;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,7vw,42px);font-weight:900}
+h2{font-size:26px;font-weight:700;color:var(--accent)}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.lede{color:var(--muted);margin-top:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--gold)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;margin-top:22px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.tab{flex:1;font:inherit;font-weight:700;font-size:16px;padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tab:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section.panel{margin-top:26px;display:flex;flex-direction:column;gap:30px}
+section.panel[hidden]{display:none}
+
+/* why box */
+.why{display:flex;flex-direction:column;gap:14px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.ex b{color:var(--accent);white-space:nowrap}
+.verse{font-family:var(--display);font-weight:500}
+.src{color:var(--muted);font-size:14px}
+.bottom-line{background:var(--gold-soft);border-radius:12px;padding:14px 16px;font-weight:700}
+
+/* the chain */
+.chain{list-style:none;margin:0;padding:0;position:relative}
+.chain::before{content:"";position:absolute;inset-block:14px 14px;right:13px;border-right:3px dotted var(--gold)}
+.link{position:relative;padding-right:44px;padding-block:0 26px}
+.link:last-child{padding-bottom:0}
+.link::before{content:"";position:absolute;right:4px;top:6px;width:16px;height:22px;border:3px solid var(--gold);border-radius:10px;background:var(--bg)}
+.link .eyebrow{display:block}
+.link h3{margin-top:2px}
+.link p,.link ul{margin-top:6px}
+.link ul{padding-right:20px;display:flex;flex-direction:column;gap:4px}
+.book{color:var(--gold);font-weight:800}
+.who{font-weight:800}
+.note{font-size:15px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+.card h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+
+/* cheat table */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);letter-spacing:.04em}
+td:last-child{color:var(--gold);font-weight:800}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.qtext{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:right;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--ink);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opt:disabled{cursor:default}
+.explain{border-radius:10px;padding:12px 14px;font-size:16px}
+.explain.ok{background:var(--good-soft)}
+.explain.no{background:var(--bad-soft)}
+.explain strong{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:var(--accent);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.score{font-family:var(--display);font-size:48px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+
+/* order game */
+.pool,.answer{display:flex;flex-wrap:wrap;gap:8px}
+.answer{min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:12px;counter-reset:n}
+.chip{font:inherit;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);cursor:pointer}
+.answer .chip{counter-increment:n}
+.answer .chip::before{content:counter(n) ". ";color:var(--muted);font-weight:600}
+.chip.right{border-color:var(--good);background:var(--good-soft)}
+.chip.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.game{display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="he">
+<a href="../../../" target="_top" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:inherit;opacity:.8;text-decoration:none">→ כל המשחקים</a>
+  <header>
+    <span class="eyebrow">להלל · לקראת המבחן</span>
+    <h1>שרשרת התורה שבעל פה</h1>
+    <p class="lede">כל מה שיש במצגת ״מבוא לתורה שבעל פה״, בשלושה חלקים: סיכום לפי הסדר, חידון, ותרגיל של סידור השרשרת.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-sum" aria-selected="true" data-p="sum">סיכום</button>
+    <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-p="quiz">חידון</button>
+    <button class="tab" role="tab" id="t-order" aria-selected="false" data-p="order">סדר את השרשרת</button>
+  </nav>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section class="panel" id="p-sum">
+
+    <div class="why">
+      <h2>למה צריך תורה שבעל פה?</h2>
+      <p>התורה שבכתב רומזת לדינים שלא כתובים בה במפורש. בלי ההסבר שבעל פה לא היינו יודעים איך לקיים את המצוות.</p>
+      <div class="ex"><b>שחיטה</b><div><span class="verse">״וְזָבַחְתָּ... כַּאֲשֶׁר צִוִּיתִךָ״</span> <span class="src">(דברים יב, כא)</span><br>פרטי ההלכות לא כתובים בתורה. הם נמסרו למשה בסיני בעל פה.</div></div>
+      <div class="ex"><b>תפילין</b><div><span class="verse">״וְהָיָה לְךָ לְאוֹת עַל יָדְךָ וּלְזִכָּרוֹן בֵּין עֵינֶיךָ״</span><br>היכן מניחים? איזו צורה? איזה צבע? מה כתוב בהן? אין לכך תשובה בפסוק.</div></div>
+      <div class="ex"><b>ארבעת המינים</b><div><span class="verse">״פְּרִי עֵץ הָדָר כַּפֹּת תְּמָרִים...״</span> <span class="src">(ויקרא כג, מ)</span><br>איך יודעים שזה אתרוג, לולב, הדס וערבה? וגם דיני הכשרות שלהם לא כתובים.</div></div>
+      <div class="ex"><b>מלאכה בשבת</b><div><span class="verse">״לֹא תַעֲשֶׂה כָל מְלָאכָה״</span> <span class="src">(שמות כ, י)</span><br>לא כתוב מהן המלאכות האסורות. במשנה יש מסכת שלמה, <span class="book">מסכת שבת</span>, שמפרטת אותן.</div></div>
+      <div class="ex"><b>סתירה בפסוקים</b><div><span class="verse">״שִׁבְעַת יָמִים מַצּוֹת תֹּאכֵלוּ״</span> <span class="src">(שמות יב, טו)</span> מול <span class="verse">״שֵׁשֶׁת יָמִים תֹּאכַל מַצּוֹת״</span> <span class="src">(דברים טז, ח)</span><br>רק ההסבר של התורה שבעל פה מיישב את הסתירה.</div></div>
+      <p class="bottom-line">השורה התחתונה: בלי ההסברים של התורה שבעל פה אי אפשר להבין ולקיים את מצוות התורה שבכתב.</p>
+    </div>
+
+    <div>
+      <h2>השרשרת, חוליה אחרי חוליה</h2>
+      <p class="lede">כך עברה התורה שבעל פה מדור לדור. את הסדר הזה כדאי לדעת בעל פה.</p>
+    </div>
+
+    <ol class="chain">
+      <li class="link">
+        <span class="eyebrow">ההתחלה</span>
+        <h3>משה רבנו</h3>
+        <p>משה קיבל תורה מסיני. התורה שבכתב ניתנה <b>יחד עם הפירושים שלה בעל פה</b>.</p>
+      </li>
+      <li class="link">
+        <span class="eyebrow">מסירה בעל פה</span>
+        <h3>יהושע ← זקנים ← נביאים</h3>
+        <p>משה מסר ליהושע, יהושע לזקנים, הזקנים לנביאים, והנביאים מסרו לאנשי כנסת הגדולה.</p>
+      </li>
+      <li class="link">
+        <span class="eyebrow">ימי בית שני · החוליה האחרונה בשרשרת המסירה</span>
+        <h3>אנשי כנסת הגדולה</h3>
+        <ul>
+          <li>מועצה של <b>כ־120</b> נביאים וזקנים, בתחילת ימי בית שני. בראשם <span class="who">עזרא הסופר</span>.</li>
+          <li>חלק מהחברים: חגי, זכריה, מלאכי, דניאל, חנניה, מישאל, עזריה, נחמיה, זרובבל, ו<span class="who">מרדכי</span> (שידע 70 לשון).</li>
+          <li>ביניהם היו אחרוני הנביאים: <b>חגי, זכריה ומלאכי</b>.</li>
+          <li>פעלו לפחות כ־8 דורות. תיקנו תקנות וגזרות, וניסחו את התפילה.</li>
+        </ul>
+        <div class="card">
+          <h4>התקנות של אנשי כנסת הגדולה</h4>
+          <ul>
+            <li><b>נוסח תפילה אחיד</b>: כי העולים מהגלות לא ידעו לדבר טוב בלשון הקודש. קבעו את תפילת <b>שמונה עשרה</b>: 3 ברכות שבח בפתיחה, בקשות אישיות וציבוריות באמצע, ו־3 ברכות הודאה בסיום.</li>
+            <li><b>הבדלה</b> במוצאי שבת.</li>
+            <li><b>קריאת מגילת אסתר</b> בפורים.</li>
+            <li><b>קריאה בתורה בשני ובחמישי</b>, ולא רק בשבת.</li>
+            <li>וגם: סיימו את כתיבת התנ״ך וקבעו אילו ספרים ייכנסו אליו.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="link">
+        <span class="eyebrow">התנאים הראשונים</span>
+        <h3>הזוגות</h3>
+        <ul>
+          <li>נקראו ״זוגות״ כי <b>שניים</b> עמדו בראש הסנהדרין: אחד <b>נשיא</b> והשני <b>אב בית דין</b>.</li>
+          <li>היו <b>חמישה זוגות</b>, מאנטיגנוס ועד רבן יוחנן בן זכאי (בלי שניהם).</li>
+          <li>הזוג המפורסם ביותר הוא החמישי והאחרון: <span class="who">הלל ושמאי</span>, בימי המלך הורדוס. הזוגות ידועים במחלוקות רבות.</li>
+        </ul>
+      </li>
+      <li class="link">
+        <span class="eyebrow">חכמי המשנה</span>
+        <h3>התנאים</h3>
+        <ul>
+          <li>״תנא״ = <b>״שונה״</b>, כלומר לומד או מלמד. הכוונה ללימוד התורה שבעל פה.</li>
+          <li>הנשיאים נקראו <b>״רבן״</b> (רבן יוחנן בן זכאי). שאר התנאים נקראו <b>״רבי״</b>, והיו גם תנאים שנקראו בשמם בלבד (שמעון בן עזאי).</li>
+          <li>5 דורות, ועוד דור מעבר לאמוראים. הרמב״ם כותב שמוזכרים 128 תנאים: ל־91 יש הלכות בשמם, ו־37 מוזכרים על תקנות, גזרות וסיפורים.</li>
+        </ul>
+        <div class="card">
+          <h4>שלושה תנאים חשובים</h4>
+          <ul>
+            <li><span class="who">רבן יוחנן בן זכאי (ריב״ז)</span>: אחרי החורבן ייסד בית מדרש ב<b>יבנה</b>. תיקן תקנות לזכר המקדש, ולחיים רוחניים בלי מקדש (למשל: תקיעת שופר בשבת בבית דין, גם מחוץ למקדש). הסנהדרין עברה מירושלים ליבנה.</li>
+            <li><span class="who">רבי עקיבא</span>: התחיל לארגן ולמיין את החומר שהיה מפוזר. עליו נאמר: <b>״כל התורה טבעות טבעות״</b>.</li>
+            <li><span class="who">רבי יהודה הנשיא (״רבי״)</span>: תלמידם של תלמידי רבי עקיבא. ראו בחוליה הבאה.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="link">
+        <span class="eyebrow">כתיבה ראשונה</span>
+        <h3>רבי יהודה הנשיא כותב את <span class="book">המשנה</span></h3>
+        <ul>
+          <li>החליט לכתוב <b>חלק</b> מהתורה שבעל פה: <span class="book">המשנה</span>. ריכז וערך את כל החומר ההלכתי לספר אחד.</li>
+          <li>המשנה כתובה <b>בעברית</b>, ויש בה <b>שישה סדרים</b> שמקיפים כמעט את כל נושאי ההלכה. כל עם ישראל התאחד סביבה.</li>
+          <li class="note">טיפ: ״ש״ס״ = <b>ש</b>ישה <b>ס</b>דרים.</li>
+        </ul>
+        <div class="card">
+          <h4>למה הותר לכתוב את התורה שבעל פה?</h4>
+          <p>הרמב״ם מסביר: התלמידים התמעטו, הצרות התרבו, מלכות רומי התחזקה ועם ישראל התפזר. היה פחד <b>שהתורה שבעל פה תשתכח</b>. לכן עשו ספר אחד שיהיה בידי כולם. זו הייתה <b>״הוראת שעה״</b>: היתר מיוחד לשעת חירום.</p>
+        </div>
+      </li>
+      <li class="link">
+        <span class="eyebrow">חכמי הגמרא</span>
+        <h3>האמוראים</h3>
+        <p>למדו את המשנה בבתי מדרש <b>בבבל ובארץ ישראל</b>.</p>
+        <ul>
+          <li><span class="who">רבי יוחנן</span> כתב את הפירוש שנלמד בארץ ישראל: <span class="book">תלמוד ירושלמי</span>.</li>
+          <li><span class="who">רבינא ורב אשי</span> כתבו את הפירוש שנלמד בבבל: <span class="book">תלמוד בבלי</span>.</li>
+        </ul>
+      </li>
+      <li class="link">
+        <span class="eyebrow">אחרי התלמוד</span>
+        <h3>הסבוראים והגאונים</h3>
+        <p>המשיכו ללמוד משנה וגמרא וכתבו ספרים, למשל <span class="book">הלכות גדולות</span> (במצגת: רב האי גאון) ו<span class="book">אמונות ודעות</span> (רב סעדיה גאון).</p>
+      </li>
+      <li class="link">
+        <span class="eyebrow">לומדי התורה מתפזרים בעולם</span>
+        <h3>הראשונים</h3>
+        <ul>
+          <li><span class="who">רב אלפס</span>.</li>
+          <li><span class="who">רש״י</span>, רבי שלמה יצחקי: פירש את <b>התורה ואת הש״ס</b>.</li>
+          <li><span class="who">רמב״ם</span>, רבי משה בן מימון: כתב ספר הלכות <b>שלא לפי סדר הש״ס</b>: <span class="book">משנה תורה</span>.</li>
+          <li><span class="who">בעלי התוספות</span>: במשך כמאתיים שנה הרחיבו את הפירוש לתלמוד.</li>
+          <li><span class="who">הרא״ש</span> ו<span class="who">הטור</span>.</li>
+        </ul>
+      </li>
+      <li class="link">
+        <span class="eyebrow">ספר ההלכה</span>
+        <h3>רבי יוסף קארו</h3>
+        <ul>
+          <li>פירוש לרמב״ם: <span class="book">כסף משנה</span>.</li>
+          <li>פירוש לטור: <span class="book">בית יוסף</span>.</li>
+          <li>ולבסוף סיכם את ההלכות בספר משלו: <span class="book">שולחן ערוך</span>.</li>
+        </ul>
+      </li>
+      <li class="link">
+        <span class="eyebrow">מנהגי אשכנז</span>
+        <h3>הרמ״א</h3>
+        <p><span class="who">רבי משה איסרליס</span> כתב הערות לפי מנהגי אשכנז ופרסם אותן בשם <span class="book">המפה</span>, על השולחן ערוך.</p>
+      </li>
+      <li class="link">
+        <span class="eyebrow">סוף המצגת</span>
+        <h3>המשנה ברורה</h3>
+        <p>על השולחן ערוך נכתבו פירושים רבים. <span class="who">רבי ישראל מאיר מראדין</span> סיכם אותם בפירוש שלו: <span class="book">משנה ברורה</span>.</p>
+      </li>
+    </ol>
+
+    <div>
+      <h2>דף שינון: מי כתב מה</h2>
+      <div class="tablewrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th>מי</th><th>מה עשה</th><th>הספר</th></tr></thead>
+          <tbody>
+            <tr><td>רבי יהודה הנשיא</td><td>כתב חלק מהתורה שבעל פה</td><td>המשנה</td></tr>
+            <tr><td>רבי יוחנן</td><td>הפירוש שבארץ ישראל</td><td>תלמוד ירושלמי</td></tr>
+            <tr><td>רבינא ורב אשי</td><td>הפירוש שבבבל</td><td>תלמוד בבלי</td></tr>
+            <tr><td>רב סעדיה גאון</td><td>ספר מתקופת הגאונים</td><td>אמונות ודעות</td></tr>
+            <tr><td>רב האי גאון (לפי המצגת)</td><td>ספר מתקופת הגאונים</td><td>הלכות גדולות</td></tr>
+            <tr><td>רש״י</td><td>פירש את התורה והש״ס</td><td>פירוש רש״י</td></tr>
+            <tr><td>רמב״ם</td><td>ספר הלכות שלא לפי סדר הש״ס</td><td>משנה תורה</td></tr>
+            <tr><td>בעלי התוספות</td><td>הרחיבו את הפירוש לתלמוד</td><td>תוספות</td></tr>
+            <tr><td>רבי יוסף קארו</td><td>פירוש לרמב״ם</td><td>כסף משנה</td></tr>
+            <tr><td>רבי יוסף קארו</td><td>פירוש לטור</td><td>בית יוסף</td></tr>
+            <tr><td>רבי יוסף קארו</td><td>סיכום ההלכות</td><td>שולחן ערוך</td></tr>
+            <tr><td>הרמ״א, רבי משה איסרליס</td><td>הערות אשכנז על השולחן ערוך</td><td>המפה</td></tr>
+            <tr><td>רבי ישראל מאיר מראדין</td><td>סיכם את המפרשים על השולחן ערוך</td><td>משנה ברורה</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section class="panel" id="p-quiz" hidden>
+    <div>
+      <div class="qhead"><h2>חידון</h2><span class="muted" id="qcount"></span></div>
+      <div class="bar"><i id="qbar"></i></div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+  </section>
+
+  <!-- ===================== ORDER GAME ===================== -->
+  <section class="panel" id="p-order" hidden>
+    <div class="game" id="g1"></div>
+    <div class="game" id="g2"></div>
+  </section>
+</div>
+
+<script>
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tab')];
+function show(p){
+  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
+  ['sum','quiz','order'].forEach(x=>document.getElementById('p-'+x).hidden=x!==p);
+  window.scrollTo({top:0});
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.p)));
+if(['quiz','order'].includes(location.hash.slice(1))) show(location.hash.slice(1));
+
+/* ---------- quiz data: answer is always option 0, options get shuffled ---------- */
+const Q=[
+ ["מה קיבל משה בהר סיני?",["את התורה שבכתב יחד עם הפירושים שלה בעל פה","רק את התורה שבכתב","את המשנה כתובה","את השולחן ערוך"],"התורה שבכתב ניתנה יחד עם הפירושים שלה, שנמסרו בעל פה."],
+ ["למי מסר משה את התורה שבעל פה?",["ליהושע","לזקנים","לנביאים","לאנשי כנסת הגדולה"],"משה ← יהושע ← זקנים ← נביאים ← אנשי כנסת הגדולה."],
+ ["מי קיבלו את התורה שבעל פה מהנביאים?",["אנשי כנסת הגדולה","התנאים","הזקנים","האמוראים"],"הנביאים מסרו לאנשי כנסת הגדולה."],
+ ["מה הסדר הנכון של המסירה?",["משה, יהושע, זקנים, נביאים, אנשי כנסת הגדולה","משה, זקנים, יהושע, נביאים, אנשי כנסת הגדולה","משה, נביאים, יהושע, זקנים, אנשי כנסת הגדולה","משה, יהושע, נביאים, זקנים, אנשי כנסת הגדולה"],"משה ← יהושע ← זקנים ← נביאים ← אנשי כנסת הגדולה."],
+ ["על הפסוק ״וזבחת... כאשר צויתיך״: מה הוא מלמד על התורה שבעל פה?",["פרטי דיני השחיטה לא כתובים, הם נמסרו למשה בעל פה","שאסור לשחוט","שהשחיטה כתובה בפירוט בתורה","שדיני השחיטה נקבעו בימי הגאונים"],"״כאשר צויתיך״ רומז להלכות שנמסרו בסיני בעל פה."],
+ ["איך יודעים ש״פרי עץ הדר״ הוא אתרוג?",["מהתורה שבעל פה","זה כתוב במפורש בפסוק","מספר דניאל","מהתפילה של אנשי כנסת הגדולה"],"הפסוק לא אומר ״אתרוג״. ההסבר בא מהתורה שבעל פה."],
+ ["אילו שאלות על תפילין אין להן תשובה בפסוק?",["היכן מניחים, איזו צורה, איזה צבע ומה כתוב בהן","רק באיזה יום מניחים","רק מי חייב","לכל השאלות יש תשובה בפסוק"],"הפסוק ״והיה לך לאות על ידך״ לא מפרט שום דבר מאלה."],
+ ["איפה מפורטות המלאכות האסורות בשבת?",["במשנה, במסכת שלמה: מסכת שבת","בפסוק ״לא תעשה כל מלאכה״","במגילת אסתר","בספר אמונות ודעות"],"התורה לא מפרטת מה הן המלאכות. במשנה יש מסכת שלמה שמפרטת אותן."],
+ ["״שבעת ימים מצות תאכלו״ ו״ששת ימים תאכל מצות״. מה מיישב את הסתירה?",["ההסבר של התורה שבעל פה","פסוק שלישי בתורה","הנביאים","אין לזה הסבר"],"רק ההסבר שניתן כחלק מהתורה שבעל פה מיישב את הסתירה."],
+ ["מי עמד בראש אנשי כנסת הגדולה?",["עזרא הסופר","מרדכי","רבי יהודה הנשיא","הלל"],"אנשי כנסת הגדולה, כשבראשם עזרא הסופר."],
+ ["כמה חברים היו בכנסת הגדולה?",["כ־120","70","5","128"],"מועצה של 120 נביאים וזקנים בתחילת ימי בית שני."],
+ ["מי מחברי הכנסת הגדולה ידע 70 לשון?",["מרדכי","נחמיה","זרובבל","דניאל"],"מרדכי, שידע 70 לשון."],
+ ["מי היו אחרוני הנביאים, שהיו גם בכנסת הגדולה?",["חגי, זכריה ומלאכי","חנניה, מישאל ועזריה","עזרא ונחמיה","הלל ושמאי"],"בין אנשי כנסת הגדולה היו אחרוני הנביאים: חגי, זכריה ומלאכי."],
+ ["למה אנשי כנסת הגדולה קבעו נוסח תפילה אחיד?",["כי העולים מהגלות לא ידעו לדבר טוב בלשון הקודש","כי בית המקדש חרב","כי רומי אסרה להתפלל","כי רבי עקיבא ביקש"],"מכיוון שהעולים לא ידעו לדבר בלשון הקודש, צריך היה לקבוע להם נוסח אחד."],
+ ["מה המבנה של תפילת שמונה עשרה?",["3 ברכות שבח, בקשות באמצע, 3 ברכות הודאה","18 ברכות הודאה","3 בקשות ו־15 ברכות שבח","שבח בלבד"],"3 ברכות שבח בפתיחה, בקשות אישיות וציבוריות באמצע, ו־3 ברכות הודאה בסיום."],
+ ["מה מהבאים אינו תקנה של אנשי כנסת הגדולה?",["כתיבת המשנה","הבדלה במוצאי שבת","קריאת מגילת אסתר בפורים","קריאה בתורה בשני ובחמישי"],"את המשנה כתב רבי יהודה הנשיא, הרבה אחרי הכנסת הגדולה."],
+ ["באילו ימים תיקנו אנשי כנסת הגדולה לקרוא בתורה, נוסף על שבת?",["שני וחמישי","ראשון ורביעי","שלישי ושישי","רק בחגים"],"קריאה בתורה בשני ובחמישי, ולא רק בשבת."],
+ ["מה עוד עשו אנשי כנסת הגדולה עם התנ״ך?",["סיימו את כתיבתו וקבעו אילו ספרים ייכנסו אליו","תרגמו אותו לארמית","כתבו עליו פירוש","שינו את הסדר שלו"],"הם סיימו את כתיבת התנ״ך וקבעו אילו ספרים ייכנסו אליו."],
+ ["למה התנאים הראשונים נקראו ״זוגות״?",["כי שניים עמדו בראש הסנהדרין: נשיא ואב בית דין","כי תמיד למדו בחברותא","כי היו אחים","כי כתבו שני ספרים"],"אחד היה נשיא והשני אב בית דין."],
+ ["מי הזוג המפורסם ביותר?",["הלל ושמאי","רבינא ורב אשי","חגי וזכריה","רש״י ורמב״ם"],"הזוג החמישי והאחרון, בימי המלך הורדוס."],
+ ["כמה זוגות היו?",["חמישה","שניים","שבעה","עשרה"],"חמישה זוגות, מאנטיגנוס ועד רבן יוחנן בן זכאי."],
+ ["מה פירוש המילה ״תנא״?",["שונה: לומד או מלמד","כותב","שופט","נביא"],"״תנא״ = ״שונה״, כלומר לומד או מלמד את התורה שבעל פה."],
+ ["איזה תואר קיבלו הנשיאים מבין התנאים?",["רבן","רבי","רב","גאון"],"הנשיאים נקראו ״רבן״, כמו רבן יוחנן בן זכאי. שאר התנאים נקראו ״רבי״."],
+ ["איפה ייסד רבן יוחנן בן זכאי בית מדרש אחרי החורבן?",["ביבנה","בירושלים","בבבל","בצפת"],"ריב״ז ייסד את בית המדרש ביבנה, והסנהדרין עברה מירושלים ליבנה."],
+ ["איזו תקנה של ריב״ז מוזכרת במצגת?",["תקיעת שופר בשבת בבית דין, גם מחוץ למקדש","קריאת מגילה בפורים","הבדלה במוצאי שבת","קריאה בתורה בשני ובחמישי"],"תקנה לחיים רוחניים בלי מקדש. שאר התשובות הן תקנות של אנשי כנסת הגדולה."],
+ ["על מי נאמר ״כל התורה טבעות טבעות״?",["רבי עקיבא","רבי יהודה הנשיא","הלל","רבן יוחנן בן זכאי"],"רבי עקיבא התחיל לארגן ולמיין את החומר שהיה מפוזר."],
+ ["מי כתב את המשנה?",["רבי יהודה הנשיא","רבי עקיבא","רבי יוחנן","עזרא הסופר"],"רבי יהודה הנשיא (״רבי״), תלמידם של תלמידי רבי עקיבא."],
+ ["כמה סדרים יש במשנה?",["שישה","חמישה","שבעה","שמונה עשר"],"שישה סדרים. מכאן ״ש״ס״: שישה סדרים."],
+ ["באיזו שפה כתובה המשנה?",["עברית","ארמית","יוונית","ערבית"],"המשנה נכתבה בעברית."],
+ ["למה הותר לכתוב את התורה שבעל פה?",["מפחד שהיא תשתכח, בגלל הצרות והפיזור","כי היא נגמרה","כי כולם ביקשו","כי רומי ציוותה"],"הרמב״ם: התלמידים התמעטו, הצרות התרבו ועם ישראל התפזר. זו הייתה ״הוראת שעה״."],
+ ["איך נקרא ההיתר לכתוב את התורה שבעל פה?",["הוראת שעה","תקנת עזרא","גזרת חכמים","מנהג אשכנז"],"״הוראת שעה״: היתר מיוחד לשעת חירום, כדי לשמור על התורה."],
+ ["איפה למדו האמוראים את המשנה?",["בבבל ובארץ ישראל","רק בירושלים","במצרים","בספרד ובצרפת"],"האמוראים למדו בבתי מדרש בבבל ובארץ ישראל."],
+ ["מי כתב את התלמוד הירושלמי?",["רבי יוחנן","רבינא ורב אשי","רבי יהודה הנשיא","רב סעדיה גאון"],"רבי יוחנן כתב את הפירוש שבארץ ישראל."],
+ ["מי כתבו את התלמוד הבבלי?",["רבינא ורב אשי","רבי יוחנן","הלל ושמאי","בעלי התוספות"],"רבינא ורב אשי כתבו את הפירוש שבבל."],
+ ["איזה ספר כתב רב סעדיה גאון?",["אמונות ודעות","משנה תורה","בית יוסף","המפה"],"אמונות ודעות, מתקופת הגאונים."],
+ ["מי באו אחרי האמוראים והמשיכו ללמוד משנה וגמרא?",["הסבוראים והגאונים","התנאים","הזוגות","אנשי כנסת הגדולה"],"הסבוראים והגאונים המשיכו ללמוד משנה וגמרא וכתבו ספרים."],
+ ["מה מאפיין את תקופת הראשונים לפי המצגת?",["לומדי התורה התפזרו ברחבי העולם","כולם ישבו ביבנה","כתבו את המשנה","קבעו את נוסח התפילה"],"ראשונים: לומדי התורה התפזרו ברחבי העולם."],
+ ["מה השם המלא של רש״י, ומה פירש?",["רבי שלמה יצחקי, פירש את התורה ואת הש״ס","רבי שמעון יוחאי, פירש את הזוהר","רבי משה בן מימון, כתב משנה תורה","רבי שלמה ישראלי, פירש את השולחן ערוך"],"רש״י = רבי שלמה יצחקי, פירש את התורה ואת הש״ס."],
+ ["איזה ספר כתב הרמב״ם?",["משנה תורה","שולחן ערוך","משנה ברורה","כסף משנה"],"הרמב״ם, רבי משה בן מימון, כתב ספר הלכות שלא לפי סדר הש״ס: משנה תורה."],
+ ["מה מיוחד במשנה תורה של הרמב״ם?",["הוא ספר הלכות שלא לפי סדר הש״ס","הוא פירוש לתורה בלבד","הוא כתוב בארמית","הוא הערות על השולחן ערוך"],"ספר הלכות שלא לפי סדר הש״ס."],
+ ["מה עשו בעלי התוספות?",["הרחיבו את הפירוש לתלמוד, במשך כמאתיים שנה","כתבו את המשנה","כתבו את השולחן ערוך","תיקנו את תפילת שמונה עשרה"],"בעלי התוספות, בתקופה של כמאתיים שנה, הרחיבו את הפירוש לתלמוד."],
+ ["איך נקרא הפירוש של רבי יוסף קארו על הטור?",["בית יוסף","כסף משנה","המפה","משנה ברורה"],"על הטור: בית יוסף. על הרמב״ם: כסף משנה."],
+ ["איך נקרא הפירוש של רבי יוסף קארו על הרמב״ם?",["כסף משנה","בית יוסף","תוספות","הלכות גדולות"],"על הרמב״ם: כסף משנה. על הטור: בית יוסף."],
+ ["מי כתב את השולחן ערוך?",["רבי יוסף קארו","הרמ״א","הרמב״ם","רבי ישראל מאיר מראדין"],"רבי יוסף קארו סיכם את ההלכות בספר משלו: שולחן ערוך."],
+ ["מה כתב הרמ״א, רבי משה איסרליס?",["״המפה״: הערות אשכנז על השולחן ערוך","את המשנה ברורה","את בית יוסף","את משנה תורה"],"הרמ״א העיר את הערות אשכנז ופרסם אותן בשם ״המפה״ על השולחן ערוך."],
+ ["מי כתב את המשנה ברורה?",["רבי ישראל מאיר מראדין","רבי יוסף קארו","הרמ״א","רש״י"],"רבי ישראל מאיר מראדין סיכם את המפרשים על השולחן ערוך בפירושו ״משנה ברורה״."],
+ ["על איזה ספר נכתבו המפה והמשנה ברורה?",["על השולחן ערוך","על משנה תורה","על התלמוד הירושלמי","על ספר אמונות ודעות"],"שניהם נכתבו על השולחן ערוך."],
+];
+
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let order=[],idx=0,score=0,missed=[];
+
+function startQuiz(list){
+  order=shuffle(list);idx=0;score=0;missed=[];renderQ();
+}
+function renderQ(){
+  const total=order.length;
+  $('qcount').textContent=`שאלה ${Math.min(idx+1,total)} מתוך ${total}`;
+  $('qbar').style.width=(idx/total*100)+'%';
+  const card=$('qcard');
+  if(idx>=total){return renderEnd()}
+  const [q,opts,why]=Q[order[idx]];
+  const shuffled=shuffle(opts.map((o,i)=>({o,ok:i===0})));
+  card.innerHTML=`<p class="qtext"></p><div class="opts"></div><div id="fb"></div>`;
+  card.querySelector('.qtext').textContent=q;
+  const box=card.querySelector('.opts');
+  shuffled.forEach(s=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=s.o;
+    b.onclick=()=>{
+      box.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(shuffled[k].ok)x.classList.add('right')});
+      if(s.ok){score++}else{b.classList.add('wrong');missed.push(order[idx])}
+      const fb=$('fb');
+      fb.innerHTML=`<div class="explain ${s.ok?'ok':'no'}"><strong></strong><span></span></div><div class="row" style="margin-top:12px"><button class="btn" id="next">${idx+1<total?'לשאלה הבאה':'לתוצאה'}</button></div>`;
+      fb.querySelector('strong').textContent=s.ok?'נכון!':'לא בדיוק.';
+      fb.querySelector('span').textContent=why;
+      $('next').onclick=()=>{idx++;renderQ()};
+      $('next').focus();
+    };
+    box.appendChild(b);
+  });
+}
+function renderEnd(){
+  const total=order.length;
+  $('qcount').textContent='סיימת';
+  $('qbar').style.width='100%';
+  const pct=Math.round(score/total*100);
+  const msg=pct>=90?'מצוין, אתה מוכן למבחן.':pct>=70?'יפה מאוד. עבור שוב על הטעויות ותהיה מוכן.':'כדאי לקרוא שוב את הסיכום ולנסות שוב.';
+  $('qcard').innerHTML=`<span class="score">${score}/${total}</span><p>${msg}</p><div class="row"></div>`;
+  const row=$('qcard').querySelector('.row');
+  if(missed.length){const b=document.createElement('button');b.className='btn';b.textContent=`תרגל רק את הטעויות (${missed.length})`;const m=[...missed];b.onclick=()=>startQuiz(m);row.appendChild(b)}
+  const a=document.createElement('button');a.className='btn ghost';a.textContent='חידון חדש מההתחלה';a.onclick=()=>startQuiz(Q.map((_,i)=>i));row.appendChild(a);
+  const s=document.createElement('button');s.className='btn ghost';s.textContent='חזרה לסיכום';s.onclick=()=>show('sum');row.appendChild(s);
+}
+startQuiz(Q.map((_,i)=>i));
+
+/* ---------- ordering games ---------- */
+function game(el,title,hint,items){
+  el.innerHTML=`<h2></h2><p class="muted"></p><div class="answer" aria-label="הסדר שלך"></div><div class="pool"></div><div class="row"><button class="btn" data-a="check">בדוק</button><button class="btn ghost" data-a="reset">התחל מחדש</button><button class="btn ghost" data-a="show">הראה תשובה</button></div><p class="res"></p>`;
+  el.querySelector('h2').textContent=title;el.querySelector('p').textContent=hint;
+  const pool=el.querySelector('.pool'),ans=el.querySelector('.answer'),res=el.querySelector('.res');
+  function chip(t){const c=document.createElement('button');c.className='chip';c.textContent=t;c.onclick=()=>{c.classList.remove('right','wrong');(c.parentNode===pool?ans:pool).appendChild(c);res.textContent=''};return c}
+  function reset(list){pool.innerHTML='';ans.innerHTML='';res.textContent='';list.forEach(t=>pool.appendChild(chip(t)))}
+  reset(shuffle(items));
+  el.querySelector('[data-a=reset]').onclick=()=>reset(shuffle(items));
+  el.querySelector('[data-a=show]').onclick=()=>{reset([]);items.forEach(t=>ans.appendChild(chip(t)));res.textContent='זה הסדר הנכון. לחץ ״התחל מחדש״ ונסה לבד.'};
+  el.querySelector('[data-a=check]').onclick=()=>{
+    const got=[...ans.children];
+    if(pool.children.length){res.textContent='קודם תעביר את כל החוליות למעלה.';return}
+    let ok=0;got.forEach((c,i)=>{const r=c.textContent===items[i];c.classList.toggle('right',r);c.classList.toggle('wrong',!r);if(r)ok++});
+    res.textContent=ok===items.length?'מושלם! כל השרשרת במקום.':`${ok} מתוך ${items.length} במקום הנכון. לחץ על חוליה אדומה כדי להחזיר אותה למטה ונסה שוב.`;
+  };
+}
+game($('g1'),'סדר את השרשרת','לחץ על החוליות לפי הסדר, מהראשון לאחרון. לחיצה על חוליה למעלה מחזירה אותה למטה.',
+  ['משה','יהושע','זקנים','נביאים','אנשי כנסת הגדולה','הזוגות','התנאים','רבי יהודה הנשיא','האמוראים','הסבוראים והגאונים','הראשונים','רבי יוסף קארו','הרמ״א','רבי ישראל מאיר מראדין']);
+game($('g2'),'סדר את הספרים','מהספר הראשון שנכתב ועד האחרון במצגת.',
+  ['המשנה','תלמוד ירושלמי','תלמוד בבלי','משנה תורה','שולחן ערוך','המפה','משנה ברורה']);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<title>המשחקים שלנו</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🎲%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b2233;--soft:#566078;--line:#d5dbe8;--page:#fff;--field:#f3f5fa;
+  --go:#0b6b4f;--go-deep:#07503b;--go-soft:#e2f3ec;--bad:#a81f38;--bad-soft:#fdeaed;--wait:#7a4b00;--wait-soft:#fff1d1;
+  --display:Fredoka,"Arial Rounded MT Bold","Arial Hebrew",Arial,sans-serif;
+  --body:Assistant,"Arial Hebrew",Arial,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.5 var(--body);-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0}
+ul{list-style:none}
+fieldset{border:0}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #1557ff;outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+/* header */
+.top{padding:28px 0 20px}
+.top h1{font-size:clamp(36px,10vw,54px);font-weight:700}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;max-width:560px}
+.jump a{display:grid;place-items:center;min-height:52px;border-radius:14px;text-decoration:none;font:600 20px var(--display)}
+.jump .tamar{background:#e9e3fa;color:#3b2582}
+.jump .hillel{background:#0f1d44;color:#fff}
+.jump .natan{background:#bfe3fa;color:#0c3557}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:14px;border:2px solid transparent;font-weight:700;text-decoration:none}
+.btn.go{background:var(--go);color:#fff}
+.btn.go:hover{background:var(--go-deep)}
+.btn.line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.line:hover{border-color:var(--soft)}
+.btn.small{min-height:44px;padding:6px 16px;font-size:16px;border-radius:12px}
+.btn[disabled]{opacity:.55;cursor:default}
+.linkbtn{background:none;border:0;min-height:44px;padding:6px 4px;text-decoration:underline;text-underline-offset:3px;color:var(--soft);font-size:16px}
+
+/* parent area */
+.parent{margin-bottom:24px}
+.parent .new{width:100%;max-width:560px;min-height:64px;font:600 22px var(--display)}
+.reqs{margin-top:22px}
+.reqs h2{font-size:24px;font-weight:600}
+.reqs .how{color:var(--soft);font-size:16px;margin-top:4px;max-width:62ch}
+.reqlist{margin-top:10px;border-top:1px solid var(--line)}
+.req{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.req .what{font-weight:700;overflow-wrap:anywhere}
+.req .when{grid-column:1;color:var(--soft);font-size:15px}
+.req .note{grid-column:1/-1;font-size:16px;overflow-wrap:anywhere}
+.req .btn{grid-column:1/-1;justify-self:start}
+.chip{grid-column:2;grid-row:1/3;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;white-space:nowrap;background:var(--field);color:var(--soft)}
+.chip.queued{background:var(--wait-soft);color:var(--wait)}
+.chip.building{background:#e1ebff;color:#123f9e}
+.chip.done{background:var(--go-soft);color:var(--go-deep)}
+.chip.failed{background:var(--bad-soft);color:var(--bad)}
+.chip.building::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-inline-end:7px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.msg{border-radius:14px;padding:12px 16px;margin-bottom:18px;background:var(--wait-soft);color:#523200;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.msg.ok{background:var(--go-soft);color:var(--go-deep)}
+.msg button{background:none;border:0;min-width:44px;min-height:44px;font-size:22px;line-height:1}
+
+/* each child has a colour world that echoes the look of their own games */
+.kid{position:relative;border-radius:24px;padding:22px 16px 18px;margin-bottom:20px;scroll-margin-top:12px;overflow:hidden}
+.kid header{position:relative;display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.kid h2{font-size:38px;font-weight:700}
+.kid header span{font-size:17px}
+.games{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.card{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden}
+.card a{flex:1;display:grid;grid-template-columns:60px 1fr;gap:14px;padding:16px;text-decoration:none;border-radius:18px}
+.card a:focus-visible{outline-offset:-4px}
+.emoji{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:34px;line-height:1;background:var(--tile)}
+.card h3{font-size:22px;font-weight:600;overflow-wrap:anywhere}
+.card p{margin-top:3px;font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px;font-size:15px;color:var(--soft)}
+.meta b{color:var(--accent)}
+.fresh{color:#fff;background:var(--accent);border-radius:999px;padding:0 10px;font-weight:700}
+.chg{border:0;border-top:1px solid var(--line);background:none;min-height:46px;font-size:16px;font-weight:600;color:var(--accent)}
+.chg:hover{background:var(--tile)}
+.chg:focus-visible{outline-offset:-4px}
+.empty{position:relative;padding:6px 0 8px}
+.tamar.kid{background:#ede8fb;color:#2a1b5e;--accent:#5433b0;--tile:#f1edfc}
+.tamar h2{background:linear-gradient(transparent 62%,#ffe061 62%);padding:0 4px}
+.hillel.kid{background:#0f1d44;color:#fff;--accent:#b5122f;--tile:#eaedf7;padding-inline-start:44px}
+.hillel.kid::before{content:"";position:absolute;inset-block:0;inset-inline-start:12px;width:18px;background:#d3203f;border-inline:4px solid #fff}
+.natan.kid{color:#0c3557;--accent:#0a5f96;--tile:#e3f3fd;background:repeating-linear-gradient(90deg,#a9d8f5 0 44px,#d9effc 44px 88px)}
+.natan header{align-self:start;width:fit-content;background:#fff;border-radius:16px;padding:6px 16px}
+.natan .empty{background:#fff;border-radius:16px;padding:12px 16px}
+.state{padding:28px 0;color:var(--soft)}
+footer{color:var(--soft);font-size:16px;padding-top:4px}
+
+/* form sheet */
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(15,22,42,.6)}
+.sheet{height:100%;display:flex;flex-direction:column}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
+.shead h2{font-size:25px;font-weight:600}
+.x{border:0;background:var(--field);border-radius:50%;width:46px;height:46px;font-size:24px;line-height:1;flex:none}
+.sbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 24px;display:grid;gap:24px;align-content:start}
+.sfoot{border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff}
+.sfoot .btn{width:100%;min-height:56px;font-size:20px}
+.lab{display:block;font:600 20px var(--display);margin-bottom:8px;padding:0}
+.lab small,.hint{font:400 16px var(--body);color:var(--soft)}
+.hint{margin-top:6px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:grid;place-items:center;text-align:center;border:2px solid var(--line);border-radius:14px;min-height:48px;padding:6px 16px;font-weight:600}
+.pick .opt span{min-height:78px;font:600 23px/1.2 var(--display);padding:8px 4px;border-color:transparent}
+.pick small{display:block;font:400 15px var(--body)}
+.pick .tamar span{background:#e9e3fa;color:#3b2582}.pick .hillel span{background:#0f1d44;color:#fff}.pick .natan span{background:#bfe3fa;color:#0c3557}
+.pick .opt input:checked+span{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--go)}
+.pick .opt input:checked+span small::before{content:"✓ "}
+.chips .opt input:checked+span{background:var(--go);border-color:var(--go);color:#fff}
+.opt input:focus-visible+span{outline:3px solid #1557ff;outline-offset:7px}
+.chips .opt input:focus-visible+span{outline-offset:3px}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;font-size:18px}
+input[type=text]:focus,textarea:focus{border-color:var(--go);outline:0;box-shadow:0 0 0 3px var(--go-soft)}
+textarea{min-height:168px;resize:vertical;line-height:1.5}
+::placeholder{color:#68728a;opacity:1}
+.gap{margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:10px}
+.shots:empty{display:none}
+.shot{position:relative;aspect-ratio:1;border-radius:14px;background:var(--field);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot button{position:absolute;top:0;inset-inline-end:0;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.shot button i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#1b2233;color:#fff;display:grid;place-items:center;font-size:18px;line-height:1}
+.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;border:2px dashed #97a2ba;border-radius:14px;font-weight:700;background:var(--field)}
+.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.add:focus-within{outline:3px solid #1557ff;outline-offset:3px}
+.add.off{opacity:.55}.add.off input{pointer-events:none}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:600}
+.warn{color:var(--bad);font-weight:600;margin-top:8px}
+.prog{margin-bottom:10px;font-weight:600}
+.prog div{height:10px;border-radius:9px;background:var(--field);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:100%;background:var(--go);border-radius:9px;transform-origin:right;transform:scaleX(0);transition:transform .3s}
+.about{background:var(--field);border-radius:14px;padding:12px 16px}
+.about b{font:600 21px var(--display);display:block}
+.sent{padding:12vh 4px 0;display:grid;gap:12px;justify-items:start}
+.sent h3{font-size:34px;font-weight:700}
+@media(min-width:700px){
+  .top{padding-top:44px}
+  .kid{padding:28px 28px 26px}.hillel.kid{padding-inline-start:64px}.hillel.kid::before{inset-inline-start:22px}
+  dialog{margin:auto;width:620px;height:min(860px,calc(100dvh - 48px));border-radius:24px}
+  .sbody,.shead,.sfoot{padding-inline:26px}
+  .sent{padding-top:80px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>המשחקים שלנו</h1>
+    <nav class="jump" aria-label="מעבר לפי ילד">
+      <a class="tamar" href="#tamar">תמר</a><a class="hillel" href="#hillel">הלל</a><a class="natan" href="#natan">נתן</a>
+    </nav>
+  </header>
+  <div id="msg" role="status"></div>
+
+  <section class="parent" id="parent" aria-label="כלים להורים" hidden>
+    <button class="btn go new" id="newbtn" type="button">＋ משחק חדש</button>
+    <div class="reqs">
+      <h2>הבקשות שלי</h2>
+      <p class="how">המחשב שבונה את המשחקים בודק בקשות חדשות כל חצי שעה, ובנייה לוקחת בערך 10 עד 20 דקות. הוא עובד רק כשהוא דלוק, אז לפעמים צריך לחכות יותר.</p>
+      <ul class="reqlist" id="reqlist"></ul>
+      <p class="state" id="reqstate" hidden></p>
+      <button class="linkbtn" id="more" type="button" hidden></button>
+    </div>
+  </section>
+
+  <main id="kids"><p class="state">טוענים את המשחקים…</p></main>
+  <noscript><p>כדי לראות את המשחקים צריך להפעיל JavaScript בדפדפן.</p></noscript>
+  <footer><button class="linkbtn" id="leave" type="button" hidden>להסתיר את כלי ההורים במכשיר הזה</button></footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dtitle"></dialog>
+
+<script src="config.js"></script>
+<script>
+(() => {
+'use strict';
+const API = ((window.KG_CONFIG || {}).api || '').replace(/\/$/, '');
+const KIDS = [['tamar','תמר','כיתה ט׳'],['hillel','הלל','כיתה ז׳'],['natan','נתן','כיתה ד׳']];
+const KID = Object.fromEntries(KIDS.map(k => [k[0], k[1]]));
+const SUBJECTS = ['אנגלית','מתמטיקה','עברית/לשון','תנ״ך','תושב״ע','היסטוריה','מדעים','אחר'];
+const MAX_PHOTOS = 8, MAX_SIDE = 1800, MAX_BYTES = 2.3 * 1024 * 1024;
+const $ = id => document.getElementById(id);
+
+/* build DOM nodes; text always goes in as text, never as HTML */
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k === 'class') n.className = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...kids.flat().filter(x => x != null && x !== false));
+  return n;
+}
+
+/* storage that keeps working when the browser blocks localStorage */
+const mem = {};
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return k in mem ? mem[k] : null; },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} },
+  json(k) { try { return JSON.parse(this.get(k)) || {}; } catch (e) { return {}; } }
+};
+
+/* ---------- network ---------- */
+class ApiError extends Error { constructor(code, status, field) { super(code); this.code = code; this.status = status; this.field = field; } }
+async function request(url, opt, ms) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url, Object.assign({ signal: c.signal }, opt));
+    let d = null; try { d = await r.json(); } catch (e) { if (c.signal.aborted) throw e; }
+    if (!r.ok) throw new ApiError((d && typeof d.error === 'string' && d.error) || 'server', r.status, d && d.field);
+    if (!d) throw new ApiError('server', r.status);
+    return d;
+  } catch (e) {
+    throw e instanceof ApiError ? e : new ApiError('network', 0);
+  } finally { clearTimeout(t); }
+}
+const post = (fn, body, code) => request(API + '/' + fn, { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': code || store.get('kg_code') || '' }, body: JSON.stringify(body) }, 20000);
+const sendImage = (id, n, blob) => request(API + '/kg-submit?action=image&id=' + encodeURIComponent(id) + '&n=' + n, { method: 'POST', headers: { 'content-type': 'image/jpeg', 'x-family-code': store.get('kg_code') || '' }, body: blob }, 90000);
+
+const FIELD = { kid: 'צריך לבחור ילד.', subject: 'צריך לבחור מקצוע.', title: 'השם ארוך מדי. כדאי לקצר אותו.', instructions: 'צריך לכתוב מה ללמוד, או לצרף תמונה.' };
+function explain(e) {
+  switch (e.code) {
+    case 'bad_code': return 'הקישור האישי לא תקף יותר. כדאי לבקש מגיא קישור חדש.';
+    case 'rate_limited': return 'היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד שעה.';
+    case 'daily_limit': return 'הגענו למספר הבקשות המרבי ליום אחד. אפשר לשלוח שוב מחר.';
+    case 'invalid': return FIELD[e.field] || 'משהו בטופס לא התקבל. כדאי לבדוק את הפרטים ולשלוח שוב.';
+    case 'network': return 'אין כרגע חיבור. כדאי לבדוק את האינטרנט ולנסות שוב.';
+    default: return 'משהו השתבש אצלנו. כדאי לנסות שוב בעוד כמה דקות.';
+  }
+}
+function say(text, ok) {
+  $('msg').replaceChildren(...(text ? [el('div', { class: 'msg' + (ok ? ' ok' : '') }, el('span', {}, text), el('button', { type: 'button', 'aria-label': 'סגירת ההודעה', onclick: () => say('') }, '×'))] : []));
+}
+
+/* ---------- games ---------- */
+let games = [], gamesLoaded = false, parent = false;
+const day = s => String(s || '').slice(0, 10);
+const heDate = s => { const m = day(s).match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? `${+m[3]}.${+m[2]}.${m[1]}` : ''; };
+const gameUrl = g => g.path + (g.updated && g.updated !== g.created ? '?v=' + String(g.updated).replace(/\D/g, '') : '');
+
+async function loadGames() {
+  try {
+    const d = await request('games.json?t=' + Date.now(), { cache: 'no-store' }, 15000);
+    games = (Array.isArray(d.games) ? d.games : []).filter(g => g && KID[g.kid] && /^games\/[a-z0-9/-]+\/$/.test(g.path || ''))
+      .sort((a, b) => String(b.created).localeCompare(String(a.created)));
+    gamesLoaded = true; renderGames();
+  } catch (e) {
+    if (!gamesLoaded) $('kids').replaceChildren(el('div', { class: 'state' }, el('p', {}, 'לא הצלחנו לטעון את המשחקים.'), el('button', { class: 'btn line gap', type: 'button', onclick: loadGames }, 'לנסות שוב')));
+  }
+}
+function renderGames() {
+  const card = g => {
+    const fresh = (Date.now() - Date.parse(day(g.created))) < 7 * 864e5, changed = day(g.updated) > day(g.created);
+    return el('li', { class: 'card' },
+      el('a', { href: gameUrl(g) },
+        el('span', { class: 'emoji', 'aria-hidden': 'true' }, g.emoji || '🎲'),
+        el('div', {}, el('h3', {}, g.title || 'משחק'), g.description && el('p', {}, g.description),
+          el('div', { class: 'meta' }, fresh && el('span', { class: 'fresh' }, 'חדש'), g.subject && el('b', {}, g.subject), el('span', {}, changed ? 'עודכן ' + heDate(g.updated) : heDate(g.created))))),
+      parent && el('button', { class: 'chg', type: 'button', 'aria-label': 'בקשת שינוי במשחק ' + g.title, onclick: () => openForm(g) }, 'בקשת שינוי'));
+  };
+  $('kids').replaceChildren(...KIDS.map(([id, name, grade]) => {
+    const mine = games.filter(g => g.kid === id);
+    return el('section', { class: 'kid ' + id, id, 'aria-labelledby': 'h-' + id },
+      el('header', {}, el('h2', { id: 'h-' + id }, name), el('span', {}, grade)),
+      mine.length ? el('ul', { class: 'games' }, mine.map(card)) : el('p', { class: 'empty' }, 'עדיין אין כאן משחקים. הראשון יופיע כאן כשיהיה מוכן.'));
+  }));
+}
+
+/* ---------- parent mode ---------- */
+function setParent(on) {
+  parent = on; $('parent').hidden = $('leave').hidden = !on;
+  if (gamesLoaded) renderGames();
+  if (on) loadRequests(); else { clearTimeout(timer); reqs = null; }
+}
+function dropCode() { store.del('kg_code'); setParent(false); say('הקישור האישי לא תקף יותר, אז אפשר רק לשחק. כדי לבקש משחקים חדשים כדאי לבקש מגיא קישור חדש.'); }
+
+async function readKey() {
+  const m = location.hash.match(/^#(?:.*&)?k=([^&]+)/);
+  if (!m) return false;
+  let code = m[1]; try { code = decodeURIComponent(code); } catch (e) {}
+  code = code.trim();
+  history.replaceState(history.state, '', location.pathname + location.search);
+  if (!/^[\x21-\x7e]+$/.test(code)) { say(explain({ code: 'bad_code' })); return false; }
+  const before = store.get('kg_code');
+  store.set('kg_code', code);
+  try { await post('kg-submit', { action: 'check' }, code); }
+  catch (e) {
+    if (e.status === 401) { if (before && before !== code) store.set('kg_code', before); else { dropCode(); return true; } }
+    else say(explain(e));
+  }
+  setParent(true);
+  return true;
+}
+$('leave').onclick = () => {
+  if (!confirm('להסתיר את כלי ההורים במכשיר הזה? כדי להחזיר אותם צריך לפתוח שוב את הקישור האישי.')) return;
+  store.del('kg_code'); setParent(false); scrollTo(0, 0);
+};
+
+/* ---------- my requests ---------- */
+let reqs = null, timer = 0, showAll = false, loading = false;
+const LABEL = { uploading: 'מעלה…', queued: 'ממתין בתור', building: 'בבנייה עכשיו', done: 'מוכן', failed: 'לא הצליח' };
+const activeReq = r => r.status === 'queued' || r.status === 'building';
+const waitingForSite = r => r.status === 'done' && r.game_id && !games.some(g => g.id === r.game_id) && Date.now() - Date.parse(r.updated_at) < 36e5;
+
+async function loadRequests() {
+  if (!parent || loading) return;
+  loading = true; clearTimeout(timer);
+  try {
+    const d = await post('kg-status', { action: 'list' });
+    if (!parent) return;
+    const old = reqs || [], next = Array.isArray(d.requests) ? d.requests : [];
+    const justDone = next.filter(r => r.status === 'done' && old.some(o => o.id === r.id && o.status !== 'done'));
+    reqs = next;
+    if (justDone.length || reqs.some(waitingForSite)) await loadGames();
+    if (justDone.length) say(justDone.length === 1 ? `המשחק ״${reqName(justDone[0])}״ מוכן.` : 'המשחקים החדשים מוכנים.', true);
+    renderReqs();
+  } catch (e) {
+    if (e.status === 401) { loading = false; return dropCode(); }
+    renderReqs(explain(e));
+  } finally { loading = false; }
+  plan();
+}
+function plan() {
+  clearTimeout(timer);
+  if (parent && !document.hidden && (!reqs || reqs.some(r => activeReq(r) || waitingForSite(r)))) timer = setTimeout(loadRequests, 20000);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (parent && (!reqs || reqs.some(r => activeReq(r) || waitingForSite(r)))) loadRequests(); });
+
+const reqName = r => r.title || (r.subject ? 'משחק ב' + r.subject : 'משחק חדש');
+function when(s) {
+  const d = new Date(s); if (isNaN(d)) return '';
+  const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+  return (days === 0 ? 'היום' : days === 1 ? 'אתמול' : `${d.getDate()}.${d.getMonth() + 1}`) + ' ב‑' + hm;
+}
+function openUrl(r) {
+  const g = games.find(g => g.id === r.game_id);
+  if (g) return gameUrl(g);
+  try { const u = new URL(r.game_url); if (u.origin === 'https://guyshamir.github.io') return u.href; } catch (e) {}
+  return null;
+}
+function renderReqs(problem) {
+  const list = reqs || [], changes = store.json('kg_changes');
+  const shown = showAll ? list : list.filter((r, i) => i < 3 || activeReq(r));
+  $('reqlist').replaceChildren(...shown.map(r => {
+    const stale = r.status === 'uploading' && Date.now() - Date.parse(r.created_at) > 15 * 6e4;
+    const url = r.status === 'done' && openUrl(r);
+    let note = r.status === 'failed' ? (r.note || 'אפשר לשלוח את הבקשה שוב.') : r.status === 'done' ? r.note : '';
+    if (r.status === 'queued' && r.queue_position > 1) note = 'מקום ' + r.queue_position + ' בתור';
+    return el('li', { class: 'req' },
+      el('span', { class: 'what' }, (KID[r.kid] || '') + ': ' + (changes[r.id] ? 'שינוי ב״' + reqName(r) + '״' : reqName(r))),
+      el('span', { class: 'when' }, [r.title && r.subject, when(r.created_at)].filter(Boolean).join(', ')),
+      el('span', { class: 'chip ' + (stale ? 'failed' : LABEL[r.status] ? r.status : '') }, stale ? 'לא נשלח עד הסוף' : LABEL[r.status] || 'בטיפול'),
+      note && el('p', { class: 'note' }, note),
+      url && el('a', { class: 'btn go small', href: url }, 'פתיחת המשחק'));
+  }));
+  const st = $('reqstate'); st.hidden = !(problem || !list.length);
+  st.textContent = problem ? 'לא הצלחנו לבדוק את מצב הבקשות. ' + problem : 'עדיין אין בקשות. אחרי ששולחים, רואים כאן מה קורה איתן.';
+  $('more').hidden = !showAll && shown.length === list.length || list.length <= 3;
+  $('more').textContent = showAll ? 'הצגת הבקשות האחרונות בלבד' : `הצגת כל הבקשות (${list.length})`;
+}
+$('more').onclick = () => { showAll = !showAll; renderReqs(); };
+
+/* ---------- photos ---------- */
+async function decode(file) {
+  if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {} }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url;
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
+    return img;
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 5000); }
+}
+async function shrink(file) {
+  const src = await decode(file), w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+  if (!w || !h) throw new Error('unreadable');
+  let side = Math.min(MAX_SIDE, Math.max(w, h)), q = .82, blob;
+  const cv = document.createElement('canvas');
+  try {
+    for (let i = 0; i < 10; i++) {
+      const k = side / Math.max(w, h);
+      cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+      const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+      c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(src, 0, 0, cv.width, cv.height);
+      blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', q));
+      if (!blob || blob.type !== 'image/jpeg') throw new Error('encode');
+      if (blob.size <= MAX_BYTES) return blob;
+      if (q > .6) q -= .11; else side = Math.round(side * .8);
+    }
+    throw new Error('too big');
+  } finally { cv.width = cv.height = 0; if (src.close) src.close(); }
+}
+
+/* ---------- request form ---------- */
+const dlg = $('dlg');
+let form = null;
+$('newbtn').onclick = () => openForm(null);
+
+function openForm(game) {
+  const key = 'kg_draft_' + (game ? game.id : 'new');
+  form = { game, key, photos: [], pending: null, busy: false, reading: 0, d: Object.assign({ kid: '', subject: '', other: '', title: '', text: '' }, store.json(key)) };
+  drawForm();
+  dlg.showModal(); document.body.classList.add('locked');
+  history.pushState({ kgSheet: 1 }, '');
+  $('sbody').scrollTop = 0;
+}
+function closeForm() { if (form && form.busy) return; dlg.close(); }
+dlg.addEventListener('cancel', e => { if (form && form.busy) e.preventDefault(); });
+dlg.addEventListener('close', () => {
+  document.body.classList.remove('locked');
+  if (form) form.photos.forEach(p => URL.revokeObjectURL(p.url));
+  if (form && !form.busy) form = null;
+  dlg.replaceChildren();
+  if (history.state && history.state.kgSheet) history.back();
+});
+/* the phone's back button closes the form instead of leaving the site */
+addEventListener('popstate', () => {
+  if (!dlg.open) return;
+  if (form && form.busy) history.pushState({ kgSheet: 1 }, ''); else dlg.close();
+});
+addEventListener('beforeunload', e => { if (form && form.busy) { e.preventDefault(); e.returnValue = ''; } });
+
+function drawForm() {
+  const f = form, d = f.d, g = f.game;
+  const keep = () => store.set(f.key, JSON.stringify(d));
+  const radio = (name, value, cls, label) => el('label', { class: 'opt ' + (cls || '') },
+    el('input', { type: 'radio', name, value, checked: d[name] === value, onchange: () => { d[name] = value; keep(); if (name === 'subject') { $('f-other').hidden = value !== 'אחר'; if (value === 'אחר') $('f-other').focus(); } } }), el('span', {}, label));
+  const input = (id, prop, attrs, tag) => { const n = el(tag || 'input', Object.assign({ id, oninput: () => { d[prop] = n.value; keep(); } }, attrs)); n.value = d[prop]; return n; };
+
+  const body = g ? [
+    el('p', { class: 'about' }, el('b', {}, g.title), KID[g.kid] + ', ' + g.subject),
+    el('div', {}, el('label', { class: 'lab', for: 'f-text' }, 'מה לשנות או להוסיף'),
+      input('f-text', 'text', { maxlength: 4000, placeholder: 'למשל: התמונות לא מספיק ברורות, ויש הרבה טקסט בהתחלה. כדאי להוסיף גם את המילים מהעמוד שצירפתי.' }, 'textarea'))
+  ] : [
+    el('fieldset', { id: 'f-kid' }, el('legend', { class: 'lab' }, 'למי המשחק?'), el('div', { class: 'pick' }, KIDS.map(([id, n, gr]) => radio('kid', id, id, el('span', { style: 'all:unset' }, n, el('small', {}, gr)))))),
+    el('fieldset', { id: 'f-subject' }, el('legend', { class: 'lab' }, 'באיזה מקצוע?'), el('div', { class: 'chips' }, SUBJECTS.map(s => radio('subject', s, '', s))),
+      input('f-other', 'other', { type: 'text', class: 'gap', maxlength: 60, placeholder: 'שם המקצוע', 'aria-label': 'שם המקצוע', hidden: d.subject !== 'אחר' })),
+    el('div', {}, el('label', { class: 'lab', for: 'f-text' }, 'מה ללמוד ואיך'),
+      input('f-text', 'text', { maxlength: 4000, placeholder: 'למשל: יש מבחן על המילים בעמוד שצילמתי. בהתחלה מילים בודדות ואחר כך משפטים. חשוב שיהיה ויזואלי, ואם אפשר גם השמעה.' }, 'textarea')),
+    el('div', {}, el('label', { class: 'lab', for: 'f-title' }, 'שם למשחק ', el('small', {}, '(לא חובה)')), input('f-title', 'title', { type: 'text', maxlength: 80, autocomplete: 'off' }))
+  ];
+  const file = el('input', { type: 'file', id: 'f-file', accept: 'image/*', multiple: true, 'aria-describedby': 'f-photohint', onchange: () => { const fs = [...file.files]; file.value = ''; addPhotos(fs); } });
+  const photos = el('div', {}, el('h3', { class: 'lab' }, 'תמונות של החומר ', el('small', {}, '(לא חובה)')),
+    el('div', { class: 'shots', id: 'shots' }), el('label', { class: 'add', id: 'addbox' }, el('span', { id: 'addtext' }), file),
+    el('p', { class: 'hint', id: 'f-photohint' }, 'אפשר לצרף עד 8 תמונות. כדאי לצלם ישר, מקרוב ובאור טוב.'), el('p', { class: 'warn', id: 'photowarn', role: 'alert', hidden: true }));
+  body.splice(g ? 2 : 3, 0, photos);
+
+  dlg.replaceChildren(el('form', { class: 'sheet', novalidate: true, onsubmit: e => { e.preventDefault(); submit(); } },
+    el('div', { class: 'shead' }, el('h2', { id: 'dtitle', tabindex: '-1', autofocus: true, style: 'outline:0' }, g ? 'בקשת שינוי' : 'משחק חדש'), el('button', { class: 'x', type: 'button', 'aria-label': 'סגירה', id: 'x', onclick: closeForm }, '×')),
+    el('div', { class: 'sbody', id: 'sbody' }, body),
+    el('div', { class: 'sfoot' }, el('div', { id: 'ferr', role: 'alert' }), el('div', { class: 'prog', id: 'prog', hidden: true }, el('span', { id: 'progtext', role: 'status' }), el('div', {}, el('i', { id: 'progbar' }))),
+      el('button', { class: 'btn go', type: 'submit', id: 'send' }, 'שליחת הבקשה'))));
+  drawPhotos();
+}
+function drawPhotos() {
+  if (!form || !$('shots')) return;
+  const f = form, n = f.photos.length;
+  $('shots').replaceChildren(...f.photos.map((p, i) => el('div', { class: 'shot' }, el('img', { src: p.url, alt: 'תמונה ' + (i + 1) }),
+    el('button', { type: 'button', disabled: f.busy, 'aria-label': 'הסרת תמונה ' + (i + 1), onclick: () => { URL.revokeObjectURL(p.url); f.photos = f.photos.filter(x => x !== p); drawPhotos(); $('f-file').focus(); } }, el('i', {}, '×')))));
+  const off = f.busy || f.reading > 0 || n >= MAX_PHOTOS;
+  $('addbox').classList.toggle('off', off); $('f-file').disabled = off;
+  $('addtext').textContent = f.reading ? 'מכינים את התמונות…' : n >= MAX_PHOTOS ? 'צורפו 8 תמונות' : n ? 'הוספת תמונות (' + n + ' מתוך 8)' : 'צילום או בחירת תמונות';
+  $('send').disabled = f.busy || f.reading > 0;
+}
+async function addPhotos(files) {
+  const f = form; if (!f || f.busy || !files.length) return;
+  const room = MAX_PHOTOS - f.photos.length, extra = files.length - room;
+  let bad = 0; f.reading++; $('photowarn').hidden = true; drawPhotos();
+  for (const file of files.slice(0, room)) {
+    try { const blob = await shrink(file); if (form !== f) return; f.photos.push({ blob, url: URL.createObjectURL(blob), up: null }); }
+    catch (e) { bad++; }
+    if (form !== f) return;
+    drawPhotos();
+  }
+  f.reading--; drawPhotos();
+  const t = [bad === 1 ? 'תמונה אחת לא נפתחה ולא צורפה. אפשר לצלם את המסך שלה ולצרף את הצילום.' : bad > 1 ? bad + ' תמונות לא נפתחו ולא צורפו. אפשר לצלם את המסך שלהן ולצרף את הצילום.' : '', extra > 0 ? 'אפשר לצרף עד 8 תמונות, אז השאר לא נוספו.' : ''].filter(Boolean).join(' ');
+  $('photowarn').textContent = t; $('photowarn').hidden = !t;
+}
+function fail(text, focusId) {
+  $('ferr').replaceChildren(...(text ? [el('p', { class: 'err' }, text)] : []));
+  const n = focusId && $(focusId);
+  if (n) { n.scrollIntoView({ block: 'center' }); (n.matches('fieldset') ? n.querySelector('input') : n).focus({ preventScroll: true }); }
+}
+function progress(text, part) { $('prog').hidden = !text; $('progtext').textContent = text || ''; $('progbar').style.transform = `scaleX(${part || 0})`; }
+
+async function submit() {
+  const f = form; if (!f || f.busy || f.reading) return;
+  const d = f.d, g = f.game, text = d.text.trim();
+  const subject = g ? String(g.subject || '').slice(0, 60) : d.subject === 'אחר' ? d.other.trim() : d.subject;
+  if (!g && !d.kid) return fail('צריך לבחור למי המשחק.', 'f-kid');
+  if (!g && !subject) return d.subject === 'אחר' ? fail('צריך לכתוב את שם המקצוע.', 'f-other') : fail('צריך לבחור מקצוע.', 'f-subject');
+  if (!text && !f.photos.length) return fail(g ? 'צריך לכתוב מה לשנות, או לצרף תמונה.' : 'צריך לכתוב מה ללמוד, או לצרף תמונה.', 'f-text');
+
+  const body = { action: 'create', kid: g ? g.kid : d.kid, subject, title: (g ? g.title : d.title).trim().slice(0, 80), instructions: text, parent_game_id: g ? g.id : null, image_count: f.photos.length };
+  fail(''); f.busy = true;
+  const lock = on => { $('sbody').inert = on; $('x').disabled = on; $('send').textContent = on ? 'שולחים…' : 'לשלוח שוב'; drawPhotos(); };
+  lock(true);
+  try {
+    /* a retry after a failure continues the same request instead of opening a second one */
+    const sig = JSON.stringify(body) + f.photos.map(p => p.url).join();
+    if (!f.pending || f.pending.sig !== sig) {
+      progress('פותחים את הבקשה…', .04);
+      const r = await post('kg-submit', body);
+      f.pending = { sig, id: r.id }; f.photos.forEach(p => { p.up = null; });
+    }
+    const id = f.pending.id, total = f.photos.length;
+    for (let i = 0; i < total; i++) {
+      const p = f.photos[i]; if (p.up === id) continue;
+      progress(`מעלה תמונה ${i + 1} מתוך ${total}`, .08 + .84 * i / total);
+      for (let t = 0; t < 2 && p.up !== id; t++) {
+        try { await sendImage(id, i, p.blob); p.up = id; }
+        catch (e) { if (e.status === 401 || e.status === 429) throw e; if (!t) await new Promise(r => setTimeout(r, 1200)); }
+      }
+    }
+    const made = f.photos.filter(p => p.up === id).length;
+    if (total && !made && !text) throw new ApiError('nophotos', 0);
+    progress('מסיימים…', .96);
+    await commit(id);
+    if (g) { const c = store.json('kg_changes'); c[id] = 1; store.set('kg_changes', JSON.stringify(c)); }
+    store.del(f.key); f.busy = false; showSent(made, total); loadRequests();
+  } catch (e) {
+    f.busy = false;
+    if (!dlg.open) return;
+    progress(''); lock(false);
+    fail(e.code === 'nophotos' ? 'התמונות לא עלו. כדאי לבדוק את החיבור לאינטרנט ולשלוח שוב.' : explain(e) + (e.code === 'network' ? ' מה שכתבת נשמר.' : ''));
+  }
+}
+async function commit(id) {
+  for (let t = 0; ; t++) {
+    try { return await post('kg-submit', { action: 'commit', id }); }
+    catch (e) {
+      if (e.status === 401 || e.status === 429) throw e;
+      /* the answer may have been lost on the way although the request did arrive */
+      try { const s = await request(API + '/kg-status?id=' + encodeURIComponent(id), {}, 15000); if (s.status && s.status !== 'uploading') return s; } catch (x) {}
+      if (t) throw e;
+      await new Promise(r => setTimeout(r, 1200));
+    }
+  }
+}
+function showSent(made, total) {
+  if (!dlg.open) return;
+  const pics = !total ? '' : made === total ? (total === 1 ? 'התמונה עלתה.' : `כל ${total} התמונות עלו.`) : `עלו ${made} מתוך ${total} תמונות. אם חסר משהו חשוב, אפשר לשלוח אותו אחר כך כבקשת שינוי.`;
+  dlg.replaceChildren(el('div', { class: 'sheet' }, el('div', { class: 'sbody' }, el('div', { class: 'sent' },
+    el('h3', { id: 'dtitle', tabindex: '-1', style: 'outline:0' }, 'הבקשה נשלחה'), pics && el('p', {}, pics),
+    el('p', {}, 'המשחק ייבנה לפי התור. כשהמחשב שבונה אותו דלוק, הוא בדרך כלל מוכן בתוך שעה. אפשר לסגור את הדף ולחזור אחר כך. המצב מופיע תחת ״הבקשות שלי״.'),
+    el('button', { class: 'btn go', type: 'button', onclick: closeForm }, 'חזרה למשחקים')))));
+  $('dtitle').focus();
+}
+
+/* ---------- start ---------- */
+addEventListener('hashchange', readKey);
+loadGames();
+readKey().then(used => { if (!used && store.get('kg_code')) setParent(true); });
+})();
+</script>
+</body>
+</html>
