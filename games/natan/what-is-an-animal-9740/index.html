@@ -1,0 +1,268 @@
+<!DOCTYPE html><!-- kg:9740e40d-e8d5-471d-8bbc-e091a4b9a196 -->
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8" data-kg="charset"><meta name="robots" data-kg="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" data-kg="csp" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script data-kg="guard">(()=>{const K=["kgg_9740e40d"];for(const n of['localStorage','sessionStorage']){let s=null;try{s=window[n]}catch(e){}const f={};for(const m of['getItem','setItem','removeItem'])f[m]=(k,v)=>!s||!K.includes(String(k))?null:m==='setItem'?s.setItem(k,v):s[m](k);Object.defineProperty(window,n,{value:Object.freeze(f)})}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#bfe3f8;--card:#fff;--ink:#10243f;--soft:#3d5774;--main:#17548c;--go:#f6b40e;--line:#7fb3d8;
+  --good:#13854a;--good-bg:#d6f5e2;--bad:#b3203a;--bad-bg:#fde4e8;
+  --body:Heebo,system-ui,"Arial Hebrew",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#bfe3f8 0,#e9f6fd 60%,#fff 100%) fixed;color:var(--ink);font:18px/1.5 var(--body);-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid var(--main);outline-offset:2px}
+h1,h2,p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 72px}
+.all{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:inherit;opacity:.8;text-decoration:none}
+.hero{margin-top:8px;padding:18px 16px;border-radius:20px;background:repeating-linear-gradient(90deg,#fff 0 46px,#d4ecfa 46px 92px);box-shadow:inset 0 -6px 0 var(--go)}
+h1{font-size:44px;line-height:1.1;font-weight:800}
+.sub{color:var(--soft);margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:8px 20px;margin-top:14px;border-radius:14px;background:var(--go);font-weight:800;font-size:20px}
+.btn.alt{background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-weight:600;font-size:18px}
+.map{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.lvl{width:100%;min-height:68px;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:var(--card);text-align:start}
+.lvl:disabled{opacity:.55;cursor:default}
+.lvl .n{font-size:26px;font-weight:800;text-align:center;color:var(--main)}
+.lvl b{display:block}.lvl small{color:var(--soft);font-size:16px}
+.stars{color:#a86400;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.exit{width:48px;height:48px;border-radius:12px;background:var(--card);font-size:20px}
+.prog{flex:1;height:12px;border-radius:9px;background:var(--card);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.card{background:var(--card);border-radius:20px;padding:20px 16px;text-align:center}
+.ask{color:var(--soft);font-weight:700;font-size:19px}
+.pic{line-height:1.2;margin:6px 0}
+.pic .emo{font-size:104px}
+.pic .dog{width:100%;max-width:260px}
+.word{font-size:34px;font-weight:800;line-height:1.3}
+.note{font-size:19px;color:var(--soft);font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{position:relative;min-height:64px;padding:8px;border-radius:14px;background:#e6f2fb;font-size:24px;font-weight:700}
+.opt.pics{min-height:112px;line-height:1.2}
+.opt.pics .emo{font-size:64px}
+.opt.pics .dog{width:100%;max-width:150px;display:block;margin:0 auto}
+.opt.ok{background:var(--good-bg);box-shadow:inset 0 0 0 4px var(--good)}
+.opt.no{background:var(--bad-bg);box-shadow:inset 0 0 0 4px var(--bad)}
+.opt.ok::after,.opt.no::after{position:absolute;top:4px;inset-inline-start:6px;font-size:20px;font-weight:800}
+.opt.ok::after{content:"✓";color:var(--good)}
+.opt.no::after{content:"✗";color:var(--bad)}
+.opt:disabled{cursor:default;color:inherit}
+.fb{margin-top:16px;padding:12px;border-radius:14px;background:var(--good-bg)}
+.fb.bad{background:var(--bad-bg)}
+.fb b{font-size:22px;display:block}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.ball{display:inline-block;animation:roll .6s ease-out}
+@keyframes roll{0%{transform:translateX(60px) rotate(0)}100%{transform:translateX(0) rotate(-360deg)}}
+.big{font-size:52px;line-height:1.2}
+.rev{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.rev li{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700}
+.rev .emo{font-size:40px}
+.rev .dog{width:70px}
+.foot{margin-top:28px;font-size:15px;color:var(--soft);text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+
+<script>
+{
+/* ===== CONTENT ===== */
+const KEY = 'kgg_9740e40d';
+const TITLE = 'בדיקה', LINE = 'איזה בעל חיים זה? כל תשובה נכונה היא גול.';
+
+// Level 1: animals by name
+const ANIMALS = [
+  { id: 'dog', w: 'כלב', p: '🐕', line: 'זה כלב.' },
+  { id: 'cat', w: 'חתול', p: '🐈', line: 'זה חתול.' },
+  { id: 'horse', w: 'סוס', p: '🐎', line: 'זה סוס.' },
+  { id: 'cow', w: 'פרה', p: '🐄', line: 'זו פרה.' },
+  { id: 'bird', w: 'ציפור', p: '🐦', line: 'זו ציפור.' },
+  { id: 'fish', w: 'דג', p: '🐟', line: 'זה דג.' },
+];
+// Level 2: parts of the dog, shown on a drawing
+const PARTS = [
+  { id: 'ear', w: 'אוזן', svg: 1, line: 'זו האוזן של הכלב.' },
+  { id: 'nose', w: 'אף', svg: 1, line: 'זה האף של הכלב.' },
+  { id: 'eye', w: 'עין', svg: 1, line: 'זו העין של הכלב.' },
+  { id: 'leg', w: 'רגל', svg: 1, line: 'זו הרגל של הכלב.' },
+  { id: 'neck', w: 'צוואר', svg: 1, line: 'זה הצוואר של הכלב.' },
+];
+// Level 3: animal or not
+const THINGS = [
+  { id: 'dog', w: 'כלב', p: '🐕', animal: true, line: 'כלב הוא בעל חיים.' },
+  { id: 'cat', w: 'חתול', p: '🐈', animal: true, line: 'חתול הוא בעל חיים.' },
+  { id: 'bird', w: 'ציפור', p: '🐦', animal: true, line: 'ציפור היא בעל חיים.' },
+  { id: 'fish', w: 'דג', p: '🐟', animal: true, line: 'דג הוא בעל חיים.' },
+  { id: 'fly', w: 'פרפר', p: '🦋', animal: true, line: 'פרפר הוא בעל חיים.' },
+  { id: 'ant', w: 'נמלה', p: '🐜', animal: true, line: 'נמלה היא בעל חיים.' },
+  { id: 'flower', w: 'פרח', p: '🌷', animal: false, line: 'פרח הוא צמח, לא בעל חיים.' },
+  { id: 'tree', w: 'עץ', p: '🌳', animal: false, line: 'עץ הוא צמח, לא בעל חיים.' },
+  { id: 'ball', w: 'כדור', p: '⚽', animal: false, line: 'כדור הוא לא בעל חיים.' },
+  { id: 'book', w: 'ספר', p: '📕', animal: false, line: 'ספר הוא לא בעל חיים.' },
+  { id: 'car', w: 'מכונית', p: '🚗', animal: false, line: 'מכונית היא לא בעל חיים.' },
+];
+const T = id => THINGS.find(x => x.id === id);
+
+const LEVELS = [
+  { name: 'מי זה?', about: 'שישה בעלי חיים', steps: () => teach(ANIMALS, 'מי זה?') },
+  { name: 'חלקי הכלב', about: 'אוזן, אף, עין ועוד', steps: () => teach(PARTS, 'מה מסומן?') },
+  { name: 'בעל חיים או לא?', about: 'מי בעל חיים ומי לא', steps: sortSteps },
+];
+// Teach three, practise those three, then the next ones. In the end name every picture.
+function teach(items, ask) {
+  const s = [];
+  for (let i = 0; i < items.length; i += 3) {
+    const part = items.slice(i, i + 3);
+    part.forEach(it => s.push({ t: 'learn', it }));
+    shuffle(part).forEach(it => s.push({ t: 'pic', it, pool: items }));
+  }
+  shuffle(items).forEach(it => s.push({ t: 'word', it, pool: items, ask }));
+  return s;
+}
+function sortSteps() {
+  const s = [
+    { t: 'learn', it: T('dog'), note: '✓ בעל חיים' },
+    { t: 'learn', it: T('flower'), note: '✗ צמח, לא בעל חיים' },
+    { t: 'learn', it: T('ball'), note: '✗ לא בעל חיים' },
+  ];
+  shuffle(THINGS.filter(x => !['dog', 'flower', 'ball'].includes(x.id))).forEach(it => s.push({ t: 'yn', it }));
+  const not = THINGS.filter(x => !x.animal);
+  shuffle(THINGS.filter(x => x.animal)).slice(0, 3).forEach(it => s.push({ t: 'find', it, pool: not }));
+  return s;
+}
+
+/* ===== DRAWING: a dog seen from the side, one part marked in yellow with a red ring ===== */
+const RING = { ear: [66, 26, 22], nose: [10, 62, 15], eye: [44, 50, 13], leg: [73, 130, 25], neck: [78, 76, 22] };
+function dogSVG(hl) {
+  const f = (p, base) => hl === p ? 'fill="#f6b40e" stroke="#10243f" stroke-width="3"' : `fill="${base}"`;
+  const r = RING[hl];
+  return `<svg class="dog" viewBox="-10 0 210 160" aria-hidden="true">
+    <path d="M166 86 Q194 96 186 134" fill="none" stroke="#5a3a1e" stroke-width="10" stroke-linecap="round"/>
+    <rect x="148" y="108" width="14" height="42" rx="6" fill="#7a4a22"/>
+    <rect x="86" y="108" width="14" height="42" rx="6" fill="#7a4a22"/>
+    <ellipse cx="118" cy="95" rx="54" ry="27" fill="#b8763a"/>
+    <path d="M150 72 Q125 64 100 74" fill="none" stroke="#5a3a1e" stroke-width="12" stroke-linecap="round"/>
+    <rect x="130" y="108" width="14" height="42" rx="6" fill="#b8763a"/>
+    <rect x="66" y="108" width="15" height="42" rx="6" ${f('leg', '#b8763a')}/>
+    <path d="M48 62 L78 46 L102 84 L70 104 Z" ${f('neck', '#c98a4b')}/>
+    <path d="M54 44 L62 6 L80 40 Z" ${f('ear', '#5a3a1e')}/>
+    <ellipse cx="50" cy="56" rx="26" ry="20" fill="#b8763a"/>
+    <path d="M32 47 L8 57 L10 70 L36 70 Z" fill="#5a3a1e"/>
+    <circle cx="10" cy="62" r="6" ${f('nose', '#10243f')}/>
+    <circle cx="44" cy="50" r="5" ${f('eye', '#10243f')}/>
+    ${r ? `<circle cx="${r[0]}" cy="${r[1]}" r="${r[2]}" fill="none" stroke="#c01f3a" stroke-width="4" stroke-dasharray="7 4"/>` : ''}
+  </svg>`;
+}
+
+/* ===== HELPERS ===== */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const pic = it => it.svg ? dogSVG(it.id) : `<span class="emo">${it.p}</span>`;
+
+/* ===== PROGRESS ===== */
+const S = { best: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* start fresh */ }
+if (!S.best || typeof S.best !== 'object') S.best = {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* play without saving */ } };
+
+/* ===== HOME ===== */
+let G = null;
+function home() {
+  G = null;
+  const first = LEVELS.findIndex((_, i) => !S.best[i]);
+  const next = first < 0 ? 0 : first;
+  app.innerHTML = `<a class="all" href="../../../" target="_top">→ כל המשחקים</a>
+    <div class="hero"><h1>${esc(TITLE)} <span class="ball" aria-hidden="true">⚽</span></h1><p class="sub">${esc(LINE)}</p></div>
+    <button class="btn" data-level="${next}">⚽ ${Object.keys(S.best).length ? 'ממשיכים' : 'מתחילים'}</button>
+    <ol class="map">${LEVELS.map((l, i) => `<li><button class="lvl" data-level="${i}" ${i && !S.best[i - 1] ? 'disabled' : ''}>
+      <span class="n">${i + 1}</span><span><b>${esc(l.name)}</b><small>${esc(l.about)}</small></span>
+      <span class="stars" aria-label="${S.best[i] || 0} כוכבים מתוך 3">${stars(S.best[i] || 0)}</span></button></li>`).join('')}</ol>`;
+  scrollTo(0, 0);
+}
+
+/* ===== ENGINE: a wrong step goes to the end of the list and returns until it is right ===== */
+function start(i) {
+  G = { i, list: LEVELS[i].steps(), p: 0, miss: new Set(), done: false };
+  G.asked = G.list.filter(s => s.t !== 'learn').length;
+  step();
+}
+function step() {
+  if (G.p >= G.list.length) return results();
+  const s = G.list[G.p], it = s.it;
+  G.done = false;
+  let h = '';
+  if (s.t === 'learn') {
+    h = `<div class="pic pop">${pic(it)}</div><p class="word">${esc(it.w)}</p>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}<button class="btn" data-next>הבנתי</button>`;
+  } else if (s.t === 'pic') {               // word → choose the picture
+    G.opts = shuffle([it, ...shuffle(s.pool.filter(x => x !== it)).slice(0, 3)]); G.right = it;
+    h = `<p class="ask">איזו תמונה מתאימה?</p><p class="word">${esc(it.w)}</p>
+      <div class="opts">${G.opts.map((x, k) => `<button class="opt pics" data-opt="${k}" aria-label="תמונה ${k + 1}">${pic(x)}</button>`).join('')}</div>`;
+  } else if (s.t === 'word') {              // picture → choose the word
+    G.opts = shuffle([it, ...shuffle(s.pool.filter(x => x !== it)).slice(0, 3)]); G.right = it;
+    h = `<p class="ask">${esc(s.ask)}</p><div class="pic">${pic(it)}</div>
+      <div class="opts">${G.opts.map((x, k) => `<button class="opt" data-opt="${k}">${esc(x.w)}</button>`).join('')}</div>`;
+  } else if (s.t === 'yn') {                // animal or not
+    G.opts = [true, false]; G.right = it.animal;
+    h = `<p class="ask">זה בעל חיים?</p><div class="pic">${pic(it)}</div><p class="word">${esc(it.w)}</p>
+      <div class="opts"><button class="opt" data-opt="0">✓ כן</button><button class="opt" data-opt="1">✗ לא</button></div>`;
+  } else {                                  // find the animal among things
+    G.opts = shuffle([it, ...shuffle(s.pool).slice(0, 3)]); G.right = it;
+    h = `<p class="ask">מי בעל החיים?</p>
+      <div class="opts">${G.opts.map((x, k) => `<button class="opt pics" data-opt="${k}" aria-label="${esc(x.w)}">${pic(x)}</button>`).join('')}</div>`;
+  }
+  app.innerHTML = `<div class="bar"><button class="exit" data-home aria-label="יציאה למפה">✕</button>
+    <div class="prog" aria-hidden="true"><i style="width:${Math.round(G.p / G.list.length * 100)}%"></i></div></div>
+    <section class="card">${h}<div id="fb" role="status"></div></section>`;
+  scrollTo(0, 0);
+}
+function answer(ok) {
+  const s = G.list[G.p];
+  if (!ok) { G.miss.add(s.t + s.it.id); G.list.push(s); }
+  app.querySelectorAll('.opt').forEach(b => { b.disabled = true; });
+  document.getElementById('fb').innerHTML = `<div class="fb pop${ok ? '' : ' bad'}"><b>${ok ? '✓ ⚽ ' + pick(['גול!', 'בפנים!', 'איזה יופי!']) : '✗ השוער עצר. התשובה:'}</b><span>${esc(s.it.line)}</span></div><button class="btn" data-next>הלאה</button>`;
+  const n = app.querySelector('#fb [data-next]'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' });
+}
+function results() {
+  const bad = G.asked ? G.miss.size / G.asked : 0, n = bad <= .1 ? 3 : bad <= .35 ? 2 : 1, i = G.i;
+  S.best[i] = Math.max(S.best[i] || 0, n); save();
+  const seen = new Set(), review = [];
+  G.list.forEach(s => { if (G.miss.has(s.t + s.it.id) && !seen.has(s.it.id)) { seen.add(s.it.id); review.push(s.it); } });
+  app.innerHTML = `<section class="card"><div class="pic pop"><span class="emo">🏆</span></div><p class="big stars" aria-label="${n} כוכבים מתוך 3">${stars(n)}</p>
+    <h2>${G.asked - G.miss.size} מתוך ${G.asked} בניסיון הראשון</h2>
+    ${review.length ? `<p class="ask">שווה לחזור על:</p><ul class="rev">${review.map(it => `<li>${pic(it)} ${esc(it.w)}</li>`).join('')}</ul>` : '<p class="note">בלי טעויות. אלוף!</p>'}
+    ${LEVELS[i + 1] ? `<button class="btn" data-level="${i + 1}">לשלב הבא</button>` : ''}
+    <button class="btn alt" data-level="${i}">שוב</button><button class="btn alt" data-home>למפה</button></section>`;
+  scrollTo(0, 0);
+}
+
+/* ===== ONE CLICK HANDLER ===== */
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if ('home' in d) home();
+  else if (d.level) start(+d.level);
+  else if ('next' in d) { G.p++; step(); }
+  else if (d.opt) {
+    if (G.done) return; G.done = true;
+    const ok = G.opts[+d.opt] === G.right;
+    app.querySelector(`[data-opt="${G.opts.indexOf(G.right)}"]`).classList.add('ok');
+    if (!ok) b.classList.add('no');
+    answer(ok);
+  }
+});
+home();
+}
+</script>
+</body>
+</html>
