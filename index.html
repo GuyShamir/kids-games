@@ -48,6 +48,8 @@ a{color:inherit}
 .btn.go:hover{background:var(--go-deep)}
 .btn.line{background:#fff;border-color:var(--line);color:var(--ink)}
 .btn.line:hover{border-color:var(--soft)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.bad:hover{background:#87162b}
 .btn.small{min-height:44px;padding:6px 16px;font-size:16px;border-radius:12px}
 .btn[disabled]{opacity:.55;cursor:default}
 .linkbtn{background:none;border:0;min-height:44px;padding:6px 4px;text-decoration:underline;text-underline-offset:3px;color:var(--soft);font-size:16px}
@@ -90,9 +92,14 @@ a{color:inherit}
 .meta{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px;font-size:15px;color:var(--soft)}
 .meta b{color:var(--accent)}
 .fresh{color:#fff;background:var(--accent);border-radius:999px;padding:0 10px;font-weight:700}
-.chg{border:0;border-top:1px solid var(--line);background:none;min-height:46px;font-size:16px;font-weight:600;color:var(--accent)}
-.chg:hover{background:var(--tile)}
-.chg:focus-visible{outline-offset:-4px}
+.acts{display:flex;border-top:1px solid var(--line)}
+.acts button{border:0;background:none;min-height:46px;font-size:16px}
+.acts button:hover{background:var(--tile)}
+.acts button:focus-visible{outline-offset:-4px}
+.chg{flex:1;font-weight:600;color:var(--accent)}
+.acts .del{padding:0 20px;border-inline-start:1px solid var(--line);color:var(--bad)}
+.going a{opacity:.45}
+.going .acts{align-items:center;justify-content:center;min-height:47px;font-size:16px;font-weight:600;color:var(--soft)}
 .empty{position:relative;padding:6px 0 8px}
 .tamar.kid{background:#ede8fb;color:#2a1b5e;--accent:#5433b0;--tile:#f1edfc}
 .tamar h2{background:linear-gradient(transparent 62%,#ffe061 62%);padding:0 4px}
@@ -114,6 +121,8 @@ dialog.login label.show{display:flex;align-items:center;gap:10px;font-weight:400
 dialog.login label.show input{width:22px;height:22px;accent-color:var(--go)}
 .lbtns{display:flex;gap:10px;margin-top:14px}
 .lbtns .btn{flex:1}
+.which{margin:12px 0;font-size:20px;overflow-wrap:anywhere}
+.which b{font-weight:700}
 .sheet{height:100%;display:flex;flex-direction:column}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
 .shead h2{font-size:25px;font-weight:600}
@@ -202,7 +211,7 @@ textarea{min-height:168px;resize:vertical;line-height:1.5}
 <dialog id="login" class="login" aria-labelledby="ltitle">
   <form id="lform" novalidate>
     <h2 id="ltitle">כניסת הורים</h2>
-    <p class="hint">אחרי הכניסה אפשר לבקש משחק חדש או שינוי במשחק קיים.</p>
+    <p class="hint">אחרי הכניסה אפשר לבקש משחק חדש, לבקש שינוי במשחק קיים או למחוק משחק.</p>
     <div id="lerr" class="err" role="alert" hidden></div>
     <label for="luser">שם משתמש</label>
     <input type="text" id="luser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">
@@ -211,6 +220,14 @@ textarea{min-height:168px;resize:vertical;line-height:1.5}
     <label class="show" for="lshow"><input type="checkbox" id="lshow"> להציג את הסיסמה</label>
     <div class="lbtns"><button class="btn go" id="lgo" type="submit">כניסה</button><button class="btn line" id="lcancel" type="button">ביטול</button></div>
   </form>
+</dialog>
+
+<dialog id="deldlg" class="login" aria-labelledby="deltitle" aria-describedby="delwhich delhint">
+  <h2 id="deltitle">למחוק את המשחק?</h2>
+  <p class="which" id="delwhich"></p>
+  <p class="hint" id="delhint">המשחק יוסר מהאתר בתוך כמה דקות. אם זו טעות, גיא יכול לשחזר אותו.</p>
+  <div id="delerr" role="alert"></div>
+  <div class="lbtns"><button class="btn bad" id="delgo" type="button">מחיקה</button><button class="btn line" id="delcancel" type="button" autofocus>ביטול</button></div>
 </dialog>
 
 <script src="config.js"></script>
@@ -296,16 +313,19 @@ async function loadGames() {
 }
 function renderGames() {
   const card = g => {
+    const going = parent && delState(g.id) === 'pending';
     const fresh = (Date.now() - Date.parse(day(g.created))) < 7 * 864e5, changed = day(g.updated) > day(g.created);
-    return el('li', { class: 'card' },
-      el('a', { href: gameUrl(g) },
+    return el('li', { class: 'card' + (going ? ' going' : '') },
+      el('a', going ? { role: 'link', 'aria-disabled': 'true' } : { href: gameUrl(g) },
         el('span', { class: 'emoji', 'aria-hidden': 'true' }, g.emoji || '🎲'),
         el('div', {}, el('h3', {}, g.title || 'משחק'), g.description && el('p', {}, g.description),
           el('div', { class: 'meta' }, fresh && el('span', { class: 'fresh' }, 'חדש'), g.subject && el('b', {}, g.subject), el('span', {}, changed ? 'עודכן ' + heDate(g.updated) : heDate(g.created))))),
-      parent && el('button', { class: 'chg', type: 'button', 'aria-label': 'בקשת שינוי במשחק ' + g.title, onclick: () => openForm(g) }, 'בקשת שינוי'));
+      going ? el('p', { class: 'acts' }, 'נמחק בקרוב…') : parent && el('div', { class: 'acts' },
+        el('button', { class: 'chg', type: 'button', 'aria-label': 'בקשת שינוי במשחק ' + g.title, onclick: () => openForm(g) }, 'בקשת שינוי'),
+        el('button', { class: 'del', type: 'button', 'aria-label': 'מחיקת המשחק ' + g.title, onclick: () => openDelete(g) }, 'מחיקה')));
   };
   $('kids').replaceChildren(...KIDS.map(([id, name, grade]) => {
-    const mine = games.filter(g => g.kid === id);
+    const mine = games.filter(g => g.kid === id && delState(g.id) !== 'done');
     return el('section', { class: 'kid ' + id, id, 'aria-labelledby': 'h-' + id },
       el('header', {}, el('h2', { id: 'h-' + id }, name), el('span', {}, grade)),
       mine.length ? el('ul', { class: 'games' }, mine.map(card)) : el('p', { class: 'empty' }, 'עדיין אין כאן משחקים. הראשון יופיע כאן כשיהיה מוכן.'));
@@ -315,8 +335,9 @@ function renderGames() {
 /* ---------- parent mode ---------- */
 function setParent(on) {
   parent = on; $('parent').hidden = $('leave').hidden = !on; $('enter').hidden = on;
+  if (!on) { clearTimeout(timer); reqs = null; dels = dels.filter(d => d.status === 'done'); }
   if (gamesLoaded) renderGames();
-  if (on) loadRequests(); else { clearTimeout(timer); reqs = null; }
+  if (on) loadRequests();
 }
 function dropCode() { store.del('kg_code'); setParent(false); say('כדי לבקש משחקים חדשים צריך להיכנס שוב, ב״כניסת הורים״ בתחתית הדף.'); }
 
@@ -373,6 +394,50 @@ $('leave').onclick = () => {
   store.del('kg_code'); setParent(false); scrollTo(0, 0);
 };
 
+/* ---------- deleting a game ---------- */
+/* newest first: { id, game_id, status, note }. A finished one stays here, so the card stays hidden while the site itself still updates. */
+let dels = [], doomed = null, deleting = false;
+const delState = id => (dels.find(d => d.game_id === id) || {}).status;
+const delPending = () => dels.some(d => d.status === 'pending');
+const gameName = id => (games.find(g => g.id === id) || {}).title;
+
+function openDelete(g) {
+  doomed = g; $('delerr').replaceChildren();
+  $('delwhich').replaceChildren(el('b', {}, g.title), ', ' + KID[g.kid]);
+  $('deldlg').showModal(); $('delcancel').focus();
+}
+$('delcancel').onclick = () => $('deldlg').close();
+$('deldlg').addEventListener('cancel', e => { if (deleting) e.preventDefault(); });
+$('delgo').onclick = async () => {
+  const g = doomed; if (!g || deleting) return;
+  const busy = on => { deleting = on; $('delgo').disabled = $('delcancel').disabled = on; $('delgo').textContent = on ? 'שולחים…' : 'מחיקה'; };
+  busy(true); $('delerr').replaceChildren();
+  try {
+    const d = await post('kg-submit', { action: 'delete', game_id: g.id });
+    dels = [{ id: d.id, game_id: g.id, status: 'pending', at: Date.now() }, ...dels.filter(x => x.id !== d.id)];
+    $('deldlg').close(); renderGames(); plan();
+  } catch (e) {
+    if (e.status === 401) { $('deldlg').close(); dropCode(); }
+    else if ($('deldlg').open) $('delerr').replaceChildren(el('p', { class: 'err', style: 'margin:14px 0 0' }, explain(e)));
+    else say(explain(e));
+  } finally { busy(false); }
+};
+/* takes the list from the server; `asked` is when we asked, so an older answer cannot undo a delete that was just sent */
+async function updateDeletes(list, asked) {
+  const old = dels, next = (Array.isArray(list) ? list : []).filter(d => d && d.id && d.game_id);
+  dels = [...old.filter(d => !next.some(n => n.id === d.id) && (d.status === 'done' || d.at > asked)), ...next];
+  /* told once per device, also when the page was closed in the meantime */
+  const told = store.json('kg_del_told'), news = next.filter(d => d.status !== 'pending' && !told[d.id]);
+  const names = news.map(d => gameName(d.game_id));
+  if (news.length) store.set('kg_del_told', JSON.stringify(Object.fromEntries(next.filter(d => d.status !== 'pending').map(d => [d.id, 1]))));
+  if (next.some(d => d.status === 'done' && !old.some(o => o.id === d.id && o.status === 'done'))) await loadGames();
+  else if (gamesLoaded && JSON.stringify(old.map(d => [d.game_id, d.status])) !== JSON.stringify(dels.map(d => [d.game_id, d.status]))) renderGames();
+  const bad = news.findIndex(d => d.status === 'failed' && delState(d.game_id) === 'failed');
+  if (bad >= 0) say((names[bad] ? `המשחק ״${names[bad]}״: ` : '') + (news[bad].note || 'לא הצלחנו למחוק את המשחק. אפשר לנסות שוב בעוד כמה דקות.'));
+  else if (news.length === 1 && names[0]) say(`המשחק ״${names[0]}״ נמחק.`, true);
+  else if (news.length > 1) say('המשחקים נמחקו.', true);
+}
+
 /* ---------- my requests ---------- */
 let reqs = null, timer = 0, showAll = false, loading = false;
 const LABEL = { uploading: 'מעלה…', queued: 'ממתין בתור', building: 'בבנייה עכשיו', done: 'מוכן', failed: 'לא הצליח' };
@@ -383,8 +448,9 @@ async function loadRequests() {
   if (!parent || loading) return;
   loading = true; clearTimeout(timer);
   try {
-    const d = await post('kg-status', { action: 'list' });
+    const asked = Date.now(), d = await post('kg-status', { action: 'list' });
     if (!parent) return;
+    await updateDeletes(d.deletes, asked);
     const old = reqs || [], next = Array.isArray(d.requests) ? d.requests : [];
     const justDone = next.filter(r => r.status === 'done' && old.some(o => o.id === r.id && o.status !== 'done'));
     reqs = next;
@@ -397,11 +463,12 @@ async function loadRequests() {
   } finally { loading = false; }
   plan();
 }
+const busyNow = () => !reqs || delPending() || reqs.some(r => activeReq(r) || waitingForSite(r));
 function plan() {
   clearTimeout(timer);
-  if (parent && !document.hidden && (!reqs || reqs.some(r => activeReq(r) || waitingForSite(r)))) timer = setTimeout(loadRequests, 20000);
+  if (parent && !document.hidden && busyNow()) timer = setTimeout(loadRequests, 20000);
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (parent && (!reqs || reqs.some(r => activeReq(r) || waitingForSite(r)))) loadRequests(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (parent && busyNow()) loadRequests(); });
 
 const reqName = r => r.title || (r.subject ? 'משחק ב' + r.subject : 'משחק חדש');
 function when(s) {
