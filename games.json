@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T06:39:08Z",
+  "updated": "2026-12-31T08:45:11Z",
   "games": [
     { "id": "tamar-history", "kid": "tamar", "title": "ההיסטוריה של תמר", "subject": "היסטוריה", "description": "מיציאת מצרים ועד ערב המרד החשמונאי: 11 פרקים קצרים, כרטיסיות ומבחן", "emoji": "🏛️", "path": "games/tamar/history/", "created": "2026-12-18", "updated": "2026-12-23", "source": "legacy", "request_id": null },
     { "id": "tamar-korean", "kid": "tamar", "title": "הקוריאנית של תמר", "subject": "קוריאנית", "description": "קריאה, 80 מילים ודקדוק בסיסי, עם השמעה ומבחן מסכם", "emoji": "🇰🇷", "path": "games/tamar/korean/", "created": "2026-12-18", "updated": "2026-12-18", "source": "legacy", "request_id": null },
@@ -8,6 +8,7 @@
     { "id": "natan-english-unit1", "kid": "natan", "title": "האנגלית של נתן", "subject": "אנגלית", "description": "מסלול תחנות עם ינשוף המילים: מילים, משפטים ושאלות מ‑Unit 1", "emoji": "🦉", "path": "games/natan/english-unit1/", "created": "2026-12-13", "updated": "2026-12-13", "source": "legacy", "request_id": null },
     { "id": "hillel-torah-shebeal-pe", "kid": "hillel", "title": "שרשרת התורה שבעל פה", "subject": "תושב״ע", "description": "סיכום לפי הסדר, חידון ותרגיל של סידור השרשרת", "emoji": "📜", "path": "games/hillel/torah-shebeal-pe/", "created": "2026-10-04", "updated": "2026-10-04", "source": "legacy", "request_id": null },
     { "id": "natan-who-at-the-park-846f", "kid": "natan", "title": "מי בפארק?", "subject": "אנגלית", "description": "מילים, פעלים ומשפטים מהסיפור Who Is at the Park, עם תמונות והקראה", "emoji": "🪁", "path": "games/natan/who-at-the-park-846f/", "created": "2026-12-30", "updated": "2026-12-30", "source": "request", "request_id": "846f0df8-7d2e-4867-82e9-5cf004c35d9c" },
-    { "id": "natan-what-is-an-animal-9740", "kid": "natan", "title": "בדיקה", "subject": "מדעים", "description": "מזהים בעלי חיים, את חלקי הכלב, ומבחינים בין בעל חיים לצמח ולחפץ", "emoji": "🐕", "path": "games/natan/what-is-an-animal-9740/", "created": "2026-12-31", "updated": "2026-12-31", "source": "request", "request_id": "9740e40d-e8d5-471d-8bbc-e091a4b9a196" }
+    { "id": "natan-what-is-an-animal-9740", "kid": "natan", "title": "בדיקה", "subject": "מדעים", "description": "מזהים בעלי חיים, את חלקי הכלב, ומבחינים בין בעל חיים לצמח ולחפץ", "emoji": "🐕", "path": "games/natan/what-is-an-animal-9740/", "created": "2026-12-31", "updated": "2026-12-31", "source": "request", "request_id": "9740e40d-e8d5-471d-8bbc-e091a4b9a196" },
+    { "id": "natan-sky-nature-words-bc6a", "kid": "natan", "title": "בדיקת מחיקה", "subject": "אנגלית", "description": "מתאימים חמש מילים באנגלית לתרגום שלהן בעברית", "emoji": "☀️", "path": "games/natan/sky-nature-words-bc6a/", "created": "2026-12-31", "updated": "2026-12-31", "source": "request", "request_id": "bc6a6ac1-95ed-43d4-a3ec-1bba3348d69c" }
   ]
 }
